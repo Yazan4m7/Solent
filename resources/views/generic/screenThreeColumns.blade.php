@@ -1,3 +1,4 @@
+@push('theme-scopes') generic-screenthreecolumns @endpush
 @extends('layout.mainlayout_blank')
 
 @section('title')
@@ -7,113 +8,7 @@
 @section('head')
 <!-- Responsive and DataTables -->
 <meta http-equiv="refresh" content="10">
-<style>
-    .body-content{
-    box-sizing: border-box;
-    padding : 10px !important;
-    width: 100%;
-    }
-    .page-head,.dataTables_info , .dataTables_paginate , .paging_simple_numbers{
-        display:none;
-    }
-    .body-content{
-        margin-left:0px !important;
-    }
-    .portlet .portlet-heading {
-        padding: 10px 24px !important;
-    }
-    .tooltipX {
-        position: relative;
-        display: inline-block;
-    }
-    p{
-        font-size:13px !important;
-        margin-bottom: 3px !important;
-        margin-top: 13px !important;
-    }
-    th{
-        font-size:13px !important;
-    }
-    section{
-        height:100% !important;
-    }
 
-    /* Tooltip text */
-    .tooltipX .tooltiptext {
-        padding:5px;
-        visibility: hidden;
-        display:none;
-        /* width: 120px;*/
-        background-color: var(--color-card, #FFFFFF);
-        color: #fff;
-        text-align: center;
-        border-radius: 6px;
-        border: 1px solid #000000;
-        position: absolute;
-        z-index: 1;
-        top: -5px;
-        right: 110%;
-    }
-    .tooltipX .tooltiptext::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 100%;
-        margin-top: -5px;
-        border-width: 5px;
-        border-style: solid;
-        border-color:transparent transparent transparent black;
-    }
-    /* Show the tooltip text when you mouse over the tooltip container */
-    .tooltipX:hover .tooltiptext {
-        visibility: visible;
-    }
-    .hiddenByDefault{
-        /*display:none;*/
-    }
-    .actionsBtn{
-        height:20px;white-space: normal;
-    }
-    .actionsBtn::after{
-        display: table !important;
-    }
-    th,td,tr,html{
-        white-space: nowrap;
-    }
-    table.dataTable tbody th, table.dataTable tbody td {
-        padding: 4px 5px;
-
-    }
-    .dataTables_paginate{
-        padding: 0.1em 0.3em;
-    }
-
-    .paginate_button , .previous
-    {height: 90%;}
-
-    body{
-        line-height: 0.5;
-    }
-    .lastRefresh{
-        position: absolute;
-        top:12px;
-        right:0;
-        font-size:12px;
-        color:#1b1e21;
-    }
-    .portlet{
-        height:48vh;
-    }
-    .dataTables_wrapper , .portlet-body {
-
-    height: 41vh;}
-    .dataTables_scrollBody{
-        max-height: 35vh !important;
-        height: 39vh !important;
-        overflow-x:hidden   !important;
-        overflow-y:hidden  !important;}
-
-</style>
 @endsection
 
 @section('content')
@@ -138,11 +33,11 @@
                             <div class="portlet" id="accordion{{$stage}}">
                                 <div class="portlet-heading bg-info">
                                     <div class="row" style="justify-content:space-between;;">
-                                    <div class="col-11 col-sm-2 pull-left " style="text-align: left">
+                                    <div class="su-99ff2f677f col-11 col-sm-2 pull-left " >
 
                                             <h3 class="portlet-title text-white">{{$stageTitle}}</h3>
                                         </div>
-                                    <div class="col-1 col-sm-2 pull-right "  style="text-align: right">
+                                    <div class="su-30489cbd39 col-1 col-sm-2 pull-right "  >
                                         <h3 class="portlet-title text-white">{{$filteredCases->count()}}</h3>
                                         </div></div>
                                     <div class="portlet-widgets">
@@ -160,8 +55,8 @@
                                                 <th class="idColumn">ID</th>
                                                 <th>Doctor</th>
                                                 <th>Patient</th>
-                                                <th style="width:6%;text-align:center">Deliv. Date</th>
-                                                <th style="width:3%;text-align:center">#</th>
+                                                <th style="width:6%;" class="su-91a87015f4">Deliv. Date</th>
+                                                <th style="width:3%;" class="su-91a87015f4">#</th>
                                     <th class="solent-case-status-column">Status</th>
                                                <!--  <th>Actions</th> -->
                                             </tr>
@@ -184,13 +79,12 @@
                                                 <tr class="">
                                                     <td class="idColumn"><p class="text-primary">{{$case->id}}</p></td>
                                                     <td><p class="">{{$case->client->name}}</p></td>
-                                                    <td style="padding:0"><p class="">{{$case->patient_name}}@if($notReady) <span style="float:right; line-height: 1;color:#ffa400;font-size: 9px;">
-                                                                            Not <br>
-                                                                            Ready
+                                                    <td style="padding:0"><p class="">{{$case->patient_name}}@if($notReady) <span style="float:right;line-height: 1;" class="su-ce47d0dcec">
+                                                                            {{ __('ui.dom.Not Ready') }}
                                                                             </span>
                                                             @endif</p></td>
-                                                    <td  style="width:6%;text-align:center;padding:0px"><p class="">{{date_format(date_create($case->initDeliveryDate()),"d-M") }}</p></td>
-                                                    <td><p class="" style="text-align:center">{{$case->unitsAmount($stage)}}</p></td>
+                                                    <td  style="width:6%;padding:0px;" class="su-91a87015f4"><p class="">{{date_format(date_create($case->initDeliveryDate()),"d-M") }}</p></td>
+                                                    <td><p class="su-91a87015f4 " >{{$case->unitsAmount($stage)}}</p></td>
                                         <td class="solent-case-status-column">
 
                                                         @if(str_contains($case->statusAt($stage), "In-Progress") || str_contains($case->statusAt($stage), "Active") )
@@ -207,8 +101,8 @@
                                                                <span> {{$employee != null ? $employee->name_initials : "N/A"}}
                                                                </span></span>
                                                         @elseif(str_contains($case->statusAt($stage), "Assigned"))
-                                                            <span style="width:auto; margin: auto; text-align: center"
-                                                                  class="badge badge-warning solent-case-status-badge">
+                                                            <span style="width:auto;margin: auto;"
+                                                                  class="su-65f9d5a3d9 badge badge-warning solent-case-status-badge">
                                                         Assigned</span>
 
                                                         @elseif(str_contains($case->statusAt($stage), "Waiting"))
@@ -304,7 +198,6 @@
                 },timeToWaitOnTop + speedOfScrollingUp + speedOfScrollingDown + timeToWaitOnBottom);
 
             });
-
 
 
             // First scroll to bottom [ONCE]

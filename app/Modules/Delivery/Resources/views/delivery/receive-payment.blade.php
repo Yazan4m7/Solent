@@ -76,7 +76,7 @@
             <div class=" m-b-30">
                 <div class=" table-responsive">
                     <h5 class="header-title">Total Amount</h5>
-                    <h2 style=""><span style="font-weight: bold;color:#a13030">{{number_format($payments->sum('amount'))}}</span> <span style="font-weight: bold;font-size:18px;">{{ $currencyLabel }}</span></h2>
+                    <h2 style=""><span  class="su-ccff0e815e">{{number_format($payments->sum('amount'))}}</span> <span  class="su-88b4d731d5">{{ $currencyLabel }}</span></h2>
                     <p class="text-muted"></p>
                     <div class="table-odd">
                         <div id="datatable_wrapper" class=""><div class="row"><div class="col-sm-12">

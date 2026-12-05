@@ -1,30 +1,8 @@
+@push('theme-scopes') clients-clients-index @endpush
 @extends('layouts.app', ['pageSlug' => $clientTitle . "'s List"])
 
 @section('content')
-    <style>
-        .dropdown-toggle::after {
-            display: inline-block !important;
-        }
 
-        .dropdown-menu {
-            color: inherit;
-        }
-
-        .modal-footer {
-            padding: 0 !important;
-        }
-
-        @media screen and (max-width: 768px) {
-            #my-table {
-                table-layout: fixed;
-                width: 100% !important;
-            }
-
-            #my-table .doctor-table__mobile-hidden {
-                display: none;
-            }
-        }
-    </style>
 
     @php
         $permissions = Cache::get('user' . Auth()->user()->id);
@@ -32,10 +10,7 @@
     @php($currencyLabel = (string) ($currencyContext['display'] ?? $currencyContext['code'] ?? 'JOD'))
     @php($clientsUi = trans('ui.dom'))
 
-    <div class="row">
-        <div class="col-lg-12 col-sm-12">
-            <div class="m-b-30">
-                <div class="">
+    <div class="clients-index-page">
                     <form class="kt-form list-filter-shell" method="GET" action="{{ route('clients-index') }}">
                         <div class="row">
                             <div class="col-12 col-sm-6 col-md-3 my-1">
@@ -56,7 +31,7 @@
 
                             <div class="col-12 col-sm-6 col-md-3 my-1">
                                 <label class="solent-filter-label" for="doctor-filter"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span>Doctor:</span></label>
-                                <select style="width:100%" class="selectpicker form-control clearOnAll" multiple name="doctor[]"
+                                <select style="width:100%" class="selectpicker clearOnAll" multiple name="doctor[]"
                                     id="doctor-filter" data-live-search="true" title="All" data-hide-disabled="true">
                                     <option value="all"
                                         {{ isset($selectedClients) && in_array('all', $selectedClients) ? 'selected' : '' }}>
@@ -71,7 +46,7 @@
                                 </select>
                             </div>
 
-                            <div class="col-12 col-sm-6 col-md-3 my-1" style="text-align: right">
+                            <div class="su-30489cbd39 col-12 col-sm-6 col-md-3 my-1" >
                                 @if (($permissions && $permissions->contains('permission_id', 107)) || Auth()->user()->is_admin)
                                     <a href="{{ route('new-dentist-view') }}">
                                         <button type="button" class="btn btn-secondary">
@@ -97,15 +72,14 @@
                         </div>
                     @endif
 
-                    <p class="text-muted"></p>
                     <div class="list-results-shell">
-                        <table class="table-striped table-bordered compact sunriseTable" id="my-table" style="width:100%">
+                        <table class="table-striped table-bordered compact sunriseTable solent-monitor-table" id="my-table" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th class="doctor-table__mobile-hidden" style="font-weight: bold">ID</th>
-                                    <th style="font-weight: bold">Name</th>
-                                    <th style="font-weight: bold">Personal Phone</th>
-                                    <th class="doctor-table__mobile-hidden" style="font-weight: bold">Clinic Phone</th>
+                                    <th class="su-21a1be8a0d doctor-table__mobile-hidden" >ID</th>
+                                    <th  class="su-21a1be8a0d">Name</th>
+                                    <th  class="su-21a1be8a0d">Personal Phone</th>
+                                    <th class="su-21a1be8a0d doctor-table__mobile-hidden" >Clinic Phone</th>
                                     @if (($permissions && $permissions->contains('permission_id', 107)) || Auth()->user()->is_admin)
                                         <th>Balance</th>
                                     @endif
@@ -164,7 +138,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body">
-                                                            <h4 style="color:#ff0000"><b>{{ $client->name }}</b></h4>
+                                                            <h4  class="su-14805dafbc"><b>{{ $client->name }}</b></h4>
                                                             <label>Payment amount</label>
                                                             <input type="number" class="form-control" name="amount" required>
                                                             <br />
@@ -276,15 +250,12 @@
                                                     <button type="button" class="close solent-record-actions-modal__close"
                                                         data-dismiss="modal"
                                                         aria-label="{{ $clientsUi['Close'] ?? 'Close' }}">
-                                                        {{ $clientsUi['Close'] ?? 'Close' }}
+                                                        <span aria-hidden="true">&times;</span>
                                                     </button>
                                                 </div>
 
                                                 <div class="modal-body">
                                                     <div class="solent-record-actions-modal__summary">
-                                                        <div class="solent-record-actions-modal__avatar" aria-hidden="true">
-                                                            {{ mb_strtoupper(mb_substr(trim($client->name), 0, 1)) }}
-                                                        </div>
                                                         <div class="solent-record-actions-modal__identity">
                                                             <span>{{ $clientsUi['Doctor ID'] ?? 'Doctor ID' }} #{{ $client->id }}</span>
                                                             <strong>{{ $client->name }}</strong>
@@ -393,9 +364,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-            </div>
-        </div>
     </div>
 @endsection
 

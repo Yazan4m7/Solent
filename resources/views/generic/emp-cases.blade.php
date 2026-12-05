@@ -1,3 +1,4 @@
+@push('theme-scopes') generic-emp-cases @endpush
 @extends('layouts.app' ,[ 'pageSlug' => "Cases ( Legacy ) " ])
 @php
     $title="Cases List";
@@ -30,25 +31,6 @@
 @endphp
 @section('head')
 
-<style>
-    @media (max-width: 768px) {
-        .idColumn, .dataTables_length {
-            display: none;
-        }
-        .card{
-            padding:0px !important;
-        }
-        .stuffContainer{
-            padding-right: 5px !important;
-            padding-left: 5px !important;
-        }
-        .card-body{
-            padding-left: 0.25rem !important;
-            padding-right: 0.25rem !important;
-        }
-    }
-
-</style>
 
 @endsection
 @section('title')
@@ -79,7 +61,7 @@ $permissions = Cache::get('user'.Auth()->user()->id);
                             <div class="card bg-white m-b-30">
                                 <div class="card-body color-table">
                                     <div class="card-title border-b mb-4">
-                                        <h5 style="color:steelblue"><b>Active Cases</b></h5>
+                                        <h5  class="su-a88aa0f517"><b>Active Cases</b></h5>
                                     </div>
                                     <table class="table display responsive"  style="width:100%">
                                         <thead >
@@ -254,7 +236,7 @@ $permissions = Cache::get('user'.Auth()->user()->id);
 
                                                                 @foreach($case->notes as $note)
 
-                                                                    <div class="form-control" style="height:fit-content;width:80%;background-color: #dcecfd59;margin-bottom: 5px; color:black;font-size:12px" disabled>
+                                                                    <div class="su-3ed28a7e17 form-control" style="height:fit-content;width:80%;margin-bottom: 5px;" disabled>
 
                                                                         <span class="noteHeader">{{'['. substr( $note->created_at,0,16) . '] [' . $note->writtenBy->first_name . '] : ' }}</span><br> <span class="noteText">{{$note->note}}</span>
                                                                     </div>
@@ -268,7 +250,6 @@ $permissions = Cache::get('user'.Auth()->user()->id);
                                                                     <div class="col-6 " style="width:100%"> <button type="submit" class="btn btn-primary" style="width:100%">Complete</button></div>
                                                                     <div class="col-3 " style="width:100%"> <button type="button" class="btn btn-danger" data-dismiss="modal" style="width:100%">Cancel</button></div>
                                                                 </div>
-
 
 
                                                             </div>
@@ -295,7 +276,7 @@ $permissions = Cache::get('user'.Auth()->user()->id);
                             <div class="card bg-white m-b-30">
                                 <div class="card-body color-table">
                                     <div class="card-title border-b mb-4">
-                                        <h5 style="color:indianred"><b>Waiting Cases</b></h5>
+                                        <h5  class="su-509574f35e"><b>Waiting Cases</b></h5>
                                     </div>
                                     <table class="table display responsive"  style="width:100%">
                                         <thead>
@@ -322,9 +303,9 @@ $permissions = Cache::get('user'.Auth()->user()->id);
                                             <tr class="" style="">
                                                 <td class="idColumn"><p class="text-primary">{{$case->id}}</p></td>
                                                 <td><p class="">{{$case->client->name}}</p></td>
-                                                <td><p class="">{{$case->patient_name}}  <span style="color:red">{{$tag}}</span></p></td>
+                                                <td><p class="">{{$case->patient_name}}  <span  class="su-90ad96210e">{{$tag}}</span></p></td>
                                                 <td><p class="">{{str_replace('T', "     ",$case->initial_delivery_date)}}</p></td>
-                                                <td style="text-align: center"><p class="">{{$case->unitsAmount($stage)}}</p></td>
+                                                <td  class="su-65f9d5a3d9"><p class="">{{$case->unitsAmount($stage)}}</p></td>
                                                 <td>
 
                                                     @foreach($case->tags as $tag)

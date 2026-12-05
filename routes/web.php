@@ -46,6 +46,8 @@ Route::middleware(['web', 'auth'])->group(function (): void {
             Route::get('/tenants/create', [App\Modules\System\Http\Controllers\TenantController::class, 'create'])->name('tenants.create');
             Route::post('/tenants', [App\Modules\System\Http\Controllers\TenantController::class, 'store'])->name('tenants.store');
             Route::get('/tenants/{tenant}/logo', [App\Modules\System\Http\Controllers\TenantController::class, 'editLogo'])->name('tenants.logo.edit');
+            Route::get('/tenants/{tenant}/colors', [App\Modules\System\Http\Controllers\TenantController::class, 'editColors'])->name('tenants.colors.edit');
+            Route::put('/tenants/{tenant}/colors', [App\Modules\System\Http\Controllers\TenantController::class, 'updateColors'])->name('tenants.colors.update');
             Route::put('/tenants/{tenant}/logo', [App\Modules\System\Http\Controllers\TenantController::class, 'updateLogo'])->name('tenants.logo.update');
             Route::post('/tenants/{tenant}/disable', [App\Modules\System\Http\Controllers\TenantController::class, 'disable'])->name('tenants.disable');
             Route::post('/tenants/{tenant}/enable', [App\Modules\System\Http\Controllers\TenantController::class, 'enable'])->name('tenants.enable');
@@ -312,6 +314,14 @@ Route::middleware(['web', 'auth'])->group(function (): void {
         Route::get('/users/edit/{id}', [App\Modules\Users\Http\Controllers\UserController::class, 'edit'])->name('edit-user-view');
         Route::post('/users/edit', [App\Modules\Users\Http\Controllers\UserController::class, 'update'])->name('edit-user');
         Route::get('/users/delete/{id}', [App\Modules\Users\Http\Controllers\UserController::class, 'softDelete'])->name('soft-delete-user');
+        Route::resource('permission-presets', App\Modules\Users\Http\Controllers\PermissionPresetController::class)
+            ->parameters(['permission-presets' => 'preset'])
+            ->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::get('/shades', [App\Modules\Cases\Http\Controllers\ShadeController::class, 'index'])->name('shades.index');
+        Route::post('/shades', [App\Modules\Cases\Http\Controllers\ShadeController::class, 'store'])->name('shades.store');
+        Route::patch('/shades/{shade}', [App\Modules\Cases\Http\Controllers\ShadeController::class, 'update'])->name('shades.update');
+        Route::delete('/shades/{shade}', [App\Modules\Cases\Http\Controllers\ShadeController::class, 'archive'])->name('shades.archive');
+        Route::post('/shades/{id}/restore', [App\Modules\Cases\Http\Controllers\ShadeController::class, 'restore'])->name('shades.restore');
 // Clients Routes
         Route::get('/dentists/new', [App\Modules\Clients\Http\Controllers\ClientsController::class, 'returnCreate'])->name('new-dentist-view');
         Route::post('/dentists/new-post', [App\Modules\Clients\Http\Controllers\ClientsController::class, 'create'])->name('new-dentist');
@@ -364,6 +374,7 @@ Route::middleware(['web', 'auth'])->group(function (): void {
 
     // CASES ROUTES
     Route::get('view-case/{id}/{stage?}', [App\Modules\Cases\Http\Controllers\CaseController::class, 'view'])->name('view-case');
+    Route::get('/case/{id}/box-sticker', [App\Modules\Cases\Http\Controllers\CaseController::class, 'printBoxSticker'])->name('case.box-sticker');
     Route::get('case/{id}/print-invoice', [App\Modules\Cases\Http\Controllers\CaseController::class, 'printInvoice'])->name('print-invoice');
     Route::get('/case/delete{id}', [App\Modules\Cases\Http\Controllers\CaseController::class, 'deleteCase'])->name('delete-case');
 
@@ -416,12 +427,7 @@ Route::middleware(['web', 'auth'])->group(function (): void {
 Route::get('/create-invoice', [App\Modules\Cases\Http\Controllers\CaseController::class, 'createInvoice'])->name('create-invoice');
 });
 
-Route::prefix('portal')->name('portal.')->group(function () {
-    Route::get('/login', [App\Modules\Portal\Http\Controllers\PortalController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [App\Modules\Portal\Http\Controllers\PortalController::class, 'login']);
-    Route::post('/logout', [App\Modules\Portal\Http\Controllers\PortalController::class, 'logout'])->name('logout');
-    Route::get('/dashboard', [App\Modules\Portal\Http\Controllers\PortalController::class, 'dashboard'])->name('dashboard')->middleware(App\Http\Middleware\AuthenticateClient::class);
-});
+Route::prefix('portal')->group(base_path('routes/partners.php'));
 
 Route::fallback(function () {
     return response()->view('errors.generic', ['statusCode' => 404], 404);

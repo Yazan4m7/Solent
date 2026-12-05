@@ -72,7 +72,7 @@
             <div class=" m-b-30">
                 <div class=" table-responsive">
                     <h5 class="header-title">Payments list</h5>
-                    <h2 style=""><span style="font-weight: bold;color:#a13030">{{ number_format($paymentsTotal, 2) }}</span> <span style="font-weight: bold;font-size:18px;">{{ $currencyLabel }}</span></h2>
+                    <h2 style=""><span  class="su-ccff0e815e">{{ number_format($paymentsTotal, 2) }}</span> <span  class="su-88b4d731d5">{{ $currencyLabel }}</span></h2>
                     <p class="text-muted"></p>
                     <div class="table-odd">
  <table id="datatable" class="table sunriseTable order-column  display nowrap compact cell-border dataTable no-footer" role="grid" aria-describedby="datatable_info">

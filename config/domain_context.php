@@ -17,7 +17,7 @@ return [
         'demo.solentjo.com' => [
             'country_code' => 'DEMO',
             'country_name' => 'Demo',
-            'database' => env('DEMO_DB_DATABASE'),
+            'database' => env('DEMO_CLEAN_DB_DATABASE') ?: env('DEMO_DB_DATABASE'),
             'currency_code' => env('DEMO_APP_CURRENCY_CODE', 'JOD'),
             'currency_display' => env('DEMO_APP_CURRENCY_DISPLAY', env('DEMO_APP_CURRENCY_CODE', 'JOD')),
             'currency_symbol' => env('DEMO_APP_CURRENCY_SYMBOL', 'JOD'),
@@ -73,6 +73,7 @@ return [
     'demo' => [
         'enabled' => env('DEMO_MODE_ENABLED', true),
         'read_only' => env('DEMO_READ_ONLY', false),
+        'clean_database' => env('DEMO_CLEAN_DB_DATABASE'),
         'database' => env('DEMO_DB_DATABASE'),
         'hosts' => array_filter([
             'demo.solentjo.com',

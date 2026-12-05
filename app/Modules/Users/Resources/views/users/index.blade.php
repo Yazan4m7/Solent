@@ -14,6 +14,7 @@
                     <div class="row">
                         <!-- Add User Button on the right -->
                         <div class="col-12 solent-config-create-row">
+                            <a class="btn btn-secondary" href="{{ route('permission-presets.index') }}">{{ __('Role Presets') }}</a>
                             <a href="{{ route('new-user-view') }}">
                                 <button type="button" class="btn btn-secondary">
                                     <i class="fa fa-plus-circle"></i> Add User

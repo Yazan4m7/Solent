@@ -1,0 +1,19 @@
+/* Standalone errors and workspace status use the shared design system. */
+body.solent-status { min-height: 100vh; margin: 0; padding: 20px; display: grid; place-items: center; }
+.solent-status *, .solent-status *::before, .solent-status *::after { box-sizing: border-box; }
+.solent-status .wrapper, .solent-status .page { width: 100%; display: flex; justify-content: center; padding: 0; }
+.solent-status .card, .solent-status .panel, .solent-status > main { width: 100%; max-width: 620px; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-panel); text-align: start; }
+.solent-status h1, .solent-status .title { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+.solent-status p, .solent-status .message, .solent-status .msg { font-size: 14px; line-height: 1.6; color: var(--text-2); overflow-wrap: anywhere; }
+.solent-status .status { color: var(--danger); font-size: 32px; font-weight: 600; margin: 0 0 12px; }
+.solent-status .eyebrow, .solent-status .badge { color: var(--accent); font-size: 11px; font-weight: 600; }
+.solent-status .dev-hint { padding: 12px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-control); font-size: 13px; overflow-wrap: anywhere; }
+.solent-status .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.solent-status .btn, .solent-status button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; font: inherit; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--text-1); text-decoration: none; cursor: pointer; }
+.solent-status .btn.primary, .solent-status button[type="submit"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.solent-status .host { overflow-wrap: anywhere; font-family: var(--font-family-monospace); }
+.solent-status .options { display: grid; gap: 8px; margin-top: 20px; }
+.solent-status .option { display: flex; align-items: center; min-height: 44px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-control); text-decoration: none; overflow-wrap: anywhere; }
+.solent-status .option-country { color: var(--text-1); margin: 0; }
+.solent-status .option-domain { font-size: 12px; margin: 4px 0 0; }
+@media (max-width: 575.98px) { body.solent-status { padding: 12px; } .solent-status .card, .solent-status .panel, .solent-status > main { padding: 20px; } }

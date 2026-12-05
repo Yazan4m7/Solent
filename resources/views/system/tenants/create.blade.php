@@ -2,13 +2,9 @@
 
 @section('content')
     <div class="container-fluid py-3">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-            <div>
-                <h1 class="h3 mb-1">Create Tenant</h1>
-                <div class="text-muted">Provision isolated database and first admin</div>
-            </div>
+        <x-page-header title="Create Tenant" subtitle="Provision isolated database and first admin">
             <a href="{{ route('system.tenants.index') }}" class="btn btn-outline-secondary">Back</a>
-        </div>
+        </x-page-header>
 
         <form method="POST" action="{{ route('system.tenants.store') }}" class="card p-3">
             @csrf
@@ -30,11 +26,14 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="domain">Primary domain</label>
-                    <input id="domain" name="domain" value="{{ old('domain') }}" class="form-control" required>
+                    <input id="domain" name="domain" value="{{ old('domain') }}" class="form-control" placeholder="Leave blank to use the slug and default domain">
                 </div>
                 <div class="form-group col-md-6">
                     <label for="database">Database name</label>
-                    <input id="database" name="database" value="{{ old('database') }}" class="form-control" placeholder="Leave blank for xlab_kordent">
+                    <input id="database" name="database" value="{{ old('database') }}" class="form-control" placeholder="Leave blank to generate from the slug">
+                    @if (config('tenancy.provisioning.database_prefix'))
+                        <small class="form-text text-muted">Solent adds the {{ config('tenancy.provisioning.database_prefix') }} prefix if it is missing.</small>
+                    @endif
                 </div>
             </div>
 
@@ -54,7 +53,7 @@
                 </div>
                 <div class="form-group col-md-3">
                     <label for="admin_password">Admin password</label>
-                    <input id="admin_password" type="password" name="admin_password" class="form-control" required minlength="8">
+                    <input id="admin_password" type="password" name="admin_password" class="form-control" required>
                 </div>
             </div>
 
@@ -74,7 +73,7 @@
                 </div>
                 <div class="form-group col-md-3">
                     <label for="client_password">Client password</label>
-                    <input id="client_password" type="password" name="client_password" class="form-control" minlength="8">
+                    <input id="client_password" type="password" name="client_password" class="form-control">
                 </div>
             </div>
 

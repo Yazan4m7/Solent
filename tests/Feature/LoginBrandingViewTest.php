@@ -16,9 +16,9 @@ class LoginBrandingViewTest extends TestCase
         $this->assertStringContainsString('<title>Solent |', $html);
         $this->assertStringContainsString('class="login-card"', $html);
         $this->assertStringContainsString('Solent branding', $html);
-        $this->assertStringContainsString('class="brand-logo"', $html);
+        $this->assertStringContainsString('class="brand-logo brand-logo--solent"', $html);
         $this->assertStringContainsString('images/brands/solent/solent_ui_icon.png', $html);
-        $this->assertStringContainsString('filter: brightness(4);', $html);
+        $this->assertStringContainsString('<bdi class="login-product-name">Solent</bdi>', $html);
         $this->assertStringNotContainsString('@php', $html);
     }
 }

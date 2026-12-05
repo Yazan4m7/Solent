@@ -10,6 +10,12 @@ class AuthenticateClient
     public function handle($request, Closure $next)
     {
         $guard = Auth::guard('clients');
+        if ($request->hasSession() && $request->session()->has('partners_master_until')
+            && $request->session()->get('partners_master_until') <= now()->timestamp) {
+            $guard->logoutCurrentDevice();
+            $request->session()->forget('partners_master_until');
+            $request->session()->regenerate(true);
+        }
         $client = $guard->user();
 
         if (!$client) {

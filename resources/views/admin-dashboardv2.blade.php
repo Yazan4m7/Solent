@@ -1139,8 +1139,7 @@
                                                         @if ($notReadyA)
                                                             <span
                                                                 style="margin: 4px 16px 1px 1px;float:right; line-height: 1;color:#ffa400;font-size: 10px;">
-                                                                    Not <br>
-                                                                    Ready
+                                                                    {{ __('ui.dom.Not Ready') }}
                                                                 </span>
                                                         @endif
                                                         @if (!$abutmentsReceived)
@@ -1515,8 +1514,7 @@
                                                             @if ($notReadyA)
                                                                 <span
                                                                     style="float:right;margin-left: 5px; line-height: 1;color:#ffa400;font-size: 9px;">
-                                                                        Not <br>
-                                                                        Ready
+                                                                        {{ __('ui.dom.Not Ready') }}
                                                                     </span>
                                                             @endif
 

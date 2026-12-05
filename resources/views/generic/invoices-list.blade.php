@@ -1,3 +1,4 @@
+@push('theme-scopes') generic-invoices-list @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Invoices List' ])
 
 
@@ -6,147 +7,7 @@
     <head>
 
     </head>
-<style>
-    .invoice-page .card-body{
-        padding: 0;
-    }
-    .invoice-page .row, .invoice-page .container-fluid{
-        padding-left:0px;
-        padding-right:0px;
-    }
-    /*.col-sm-12 {*/
-        /*padding-right:0px;*/
-        /*padding-left:0px;*/
-    /*}*/
-    .invoice-page tr { cursor: pointer; }
-    .invoice-page td {border : 0 !important;}
 
-    .invoice-page {
-        --invoice-accent: #6366f1;
-        --invoice-border: #dfe4ec;
-        --invoice-muted: #64748b;
-        --invoice-text: #0f172a;
-        display: grid;
-        width: calc(100% - 24px);
-        max-width: 1500px;
-        gap: 18px;
-        margin: 20px auto 40px;
-    }
-
-    .invoice-panel {
-        min-width: 0;
-        padding: 20px;
-        background: var(--color-card, #ffffff) !important;
-        border: 1px solid var(--invoice-border);
-        border-inline-start: 4px solid var(--invoice-accent);
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    .invoice-filter-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        align-items: end;
-        gap: 14px;
-    }
-
-    .invoice-filter-field {
-        min-width: 0;
-    }
-
-    .invoice-filter-field .form-control,
-    .invoice-filter-field .bootstrap-select,
-    .invoice-filter-field .bootstrap-select > .dropdown-toggle {
-        width: 100% !important;
-        min-width: 0;
-        max-width: 100%;
-        min-height: 44px;
-        margin: 0;
-        border-radius: 10px;
-    }
-
-    .invoice-table {
-        min-width: 640px;
-    }
-
-    .invoice-table th:first-child,
-    .invoice-table td:first-child {
-        min-width: 64px;
-        white-space: nowrap;
-    }
-
-    .invoice-filter-actions .btn {
-        width: 100%;
-        min-height: 44px;
-        margin: 0;
-        border-radius: 10px;
-        font-weight: 800;
-    }
-
-    .invoice-results-summary {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin-block-end: 16px;
-        padding-block-end: 14px;
-        border-block-end: 1px solid var(--invoice-border);
-    }
-
-    .invoice-results-summary .header-title {
-        margin: 0;
-        color: var(--invoice-muted);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-    }
-
-    .invoice-results-summary h2 {
-        margin: 0;
-        color: var(--invoice-text);
-        font-size: 28px;
-        font-weight: 800;
-    }
-
-    .invoice-results-summary h2 span:first-child {
-        color: var(--invoice-text) !important;
-    }
-
-    @media (max-width: 991.98px) {
-        .invoice-filter-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 575.98px) {
-        .invoice-page {
-            width: 100%;
-            gap: 12px;
-            margin-block: 12px 28px;
-        }
-
-        .invoice-panel {
-            padding: 14px;
-            border-radius: 14px;
-        }
-
-        .invoice-filter-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .invoice-filter-field--doctor,
-        .invoice-filter-actions {
-            grid-column: 1 / -1;
-        }
-
-        .invoice-results-summary {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-    }
-</style>
 <div class="invoice-page solent-table-frame">
     <section class="invoice-panel invoice-panel--filters" aria-label="Invoice filters">
     @if(isset($clients))
@@ -195,7 +56,7 @@
     <section class="invoice-panel invoice-panel--results" aria-label="Invoice results">
             <div class="invoice-results-summary">
                 <h5 class="header-title">Total Amount:</h5>
-                <h2 style=""><span style="font-weight: bold;color:#a13030">{{number_format($invoices->sum('amount'))}}</span> <span style="font-weight: bold;font-size:18px;">{{ $currencyLabel }}</span></h2>
+                <h2 style=""><span  class="su-ccff0e815e">{{number_format($invoices->sum('amount'))}}</span> <span  class="su-88b4d731d5">{{ $currencyLabel }}</span></h2>
             </div>
                                 <table id="datatable" class="dataTable no-footer order-column display compact cell-border sunriseTable invoice-table" role="grid" aria-describedby="datatable_info">
                                     <thead>
@@ -235,12 +96,7 @@
 </div>
 
 
-
-
-
     @endsection
-
-
 
 
 @push('js')

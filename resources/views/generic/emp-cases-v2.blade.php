@@ -34,9 +34,6 @@
     );
 @endphp
 
-@push('css')
-    <link href="{{ asset('assets/css/employee-production-board-v2.css') }}?v=20260823-2" rel="stylesheet">
-@endpush
 
 @section('content')
     <main class="epb-board"

@@ -1,24 +1,14 @@
+@push('theme-scopes') cases-cases-view-edit-case @endpush
 @extends('layouts.app' ,[ 'pageSlug' => $editCase])
 
 @section('content')
+    @php
+        $shadeCodes = \App\Models\Shade::options();
+    @endphp
     <link rel="stylesheet" href="{{asset('assets/css/lightgallery.css')}}" />
     <link rel="stylesheet" href="{{asset('assets/css/jquery.imagesloader.css')}}" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css" rel="stylesheet">
-
-
-    <style>
-        .checked {
-            filter: invert(26%) sepia(73%) saturate(492%) hue-rotate(133deg) brightness(94%) contrast(86%);
-        }
-        .hidden{
-            display:none;
-        }
-        .noteHeader{color: #525252; font-size: 12px;}
-        .noteText{color:black;font-weight: 500;}
-
-    </style>
-
 
 
     <form style="padding:10px" class="kt-form card" method="POST" enctype="multipart/form-data"   action="#">
@@ -121,7 +111,7 @@
                                 @php
                                     $unit = explode(', ',$job->unit_num);
                                 @endphp
-                            <div data-repeater-item class="form-group row align-items-center row-item" style="border: 1px solid #ccc;border-radius: 16px;padding:5px">
+                            <div data-repeater-item class="su-b818736b47 form-group row align-items-center row-item" style="padding:5px;">
 
 
                                 <div class="col-md-2"> <div class="">
@@ -174,27 +164,7 @@
                                         </div>
                                         <div class="kt-form__control">
                                             <select class="form-control" id="color" name="color" disabled>
-                                                <option value="0" {{$job->color == '0' ? 'selected' : ''}}>None</option>
-                                                <option value="A1" {{$job->color == 'A1' ? 'selected' : ''}}>A1</option>
-                                                <option value="A2" {{$job->color == 'A2' ? 'selected' : ''}}>A2</option>
-                                                <option value="A3" {{$job->color == 'A3' ? 'selected' : ''}}>A3</option>
-                                                <option value="A3.5" {{$job->color == 'A3.5' ? 'selected' : ''}}>A3.5</option>
-                                                <option value="A4" {{$job->color == 'A4' ? 'selected' : ''}}>A4</option>
-                                                <option value="B1" {{$job->color == 'B1' ? 'selected' : ''}}>B1</option>
-                                                <option value="B2" {{$job->color == 'B2' ? 'selected' : ''}}>B2</option>
-                                                <option value="B3" {{$job->color == 'B3' ? 'selected' : ''}}>B3</option>
-                                                <option value="B4" {{$job->color == 'B4' ? 'selected' : ''}}>B4</option>
-                                                <option value="C1" {{$job->color == 'C1' ? 'selected' : ''}}>C1</option>
-                                                <option value="C2" {{$job->color == 'C2' ? 'selected' : ''}}>C2</option>
-                                                <option value="C3" {{$job->color == 'C3' ? 'selected' : ''}}>C3</option>
-                                                <option value="C4" {{$job->color == 'C4' ? 'selected' : ''}}>C4</option>
-                                                <option value="D2" {{$job->color == 'D2' ? 'selected' : ''}}>D2</option>
-                                                <option value="D3" {{$job->color == 'D3' ? 'selected' : ''}}>D3</option>
-                                                <option value="D4" {{$job->color == 'D4' ? 'selected' : ''}}>D4</option>
-                                                <option value="BL1" {{$job->color == 'BL1' ? 'selected' : ''}}>BL1</option>
-                                                <option value="BL2" {{$job->color == 'BL2' ? 'selected' : ''}}>BL2</option>
-                                                <option value="BL3" {{$job->color == 'BL3' ? 'selected' : ''}}>BL3</option>
-                                                <option value="BL4" {{$job->color == 'BL4' ? 'selected' : ''}}>BL4</option>
+                                                @include('cases.partials.shade-options', ['selectedShade' => $job->color])
                                             </select>
                                         </div>
 
@@ -207,7 +177,7 @@
                                         </div>
                                         <div class="kt-radio-inline">
                                             @if($job->style == "None")
-                                                <label class="kt-radio" style="font-weight: 800">None</label>
+                                                <label class="su-21a1be8a0d kt-radio" >None</label>
                                             @else
                                             <label class="kt-radio">
                                                 <input type="radio" class="bridge" name="style" value="Bridge" {{$job->style == "Bridge" ? 'checked' : '' }} disabled> Bridge
@@ -229,7 +199,7 @@
                                             <label></label>
                                         </div>
                                         <div class="kt-form__control">
-                                            <b style="color:#2b7b7d">{{$job->status()}}</b>
+                                            <b  class="su-96139094e9">{{$job->status()}}</b>
                                         </div>
                                     </div>
                                 </div>
@@ -243,7 +213,6 @@
                 <i class="fa fa-plus-square"></i> Add
             </a> -->
         </div>
-
 
 
         <!-- NOTES SECTION -->
@@ -262,7 +231,7 @@
 
             @foreach($case->notes as $note)
 
-                <div class="form-control" style="height:fit-content;width:80%;background-color: #dcecfd59;margin-bottom: 5px; color:black" disabled>
+                <div class="su-fef940482a form-control" style="height:fit-content;width:80%;margin-bottom: 5px;" disabled>
 
                     <span class="noteHeader">{{'['. substr( $note->created_at,0,16) . '] [' . $note->writtenBy->name_initials . '] : ' }}</span><br> <span class="noteText">{{$note->note}}</span>
                 </div>
@@ -352,7 +321,6 @@
                         <h2 style="padding-left:300%" id="teethSelectedH2"></h2>
 
 
-
                         <img class="teeth" alt="38" src="/assets/teethPics/17.png" height={{$imageSizeL}}px style="  position: absolute; top: {{$startingPosition + 0 }}px;left: {{272+  $leftPadding}}px;">
                         @php $teeth = 1; @endphp
                         <img class="teeth" alt ="37" src="/assets/teethPics/18.png" height={{$imageSizeL+2}}px style="  position: absolute; top: {{$startingPosition+ 41 }}px;left:{{ 272+  $leftPadding}}px;">
@@ -422,9 +390,6 @@
                 <div class="modal-body">
 
 
-
-
-
                 </div>
                 <div class="modal-footer" name ="model-footer">
 
@@ -434,8 +399,6 @@
             </div>
         </div>
     </div>
-
-
 
 
 @endsection
@@ -643,4 +606,3 @@
     <script src="{{asset('assets/js/jquery.repeater.min.js')}}" defer></script>
     <script src="{{asset('assets/js/lightgallery.js')}}"></script>
 @endpush
-

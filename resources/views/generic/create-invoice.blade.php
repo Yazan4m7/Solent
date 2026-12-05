@@ -1,12 +1,8 @@
+@push('theme-scopes') generic-create-invoice @endpush
 @extends('layouts.app')
 
 @section('content')
-    <style>
-        #case-section.disabled {
-            opacity: 0.4;
-            pointer-events: none;
-        }
-    </style>
+
 
     <div class="container">
         <div class="row justify-content-center">

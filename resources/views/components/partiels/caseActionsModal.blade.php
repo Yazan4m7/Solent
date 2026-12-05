@@ -33,13 +33,13 @@
 @endphp
 
 <div class="modal fade solent-case-actions-modal" id="{{ $modalId }}" tabindex="-1" role="dialog"
-     aria-labelledby="{{ $modalId }}-title" aria-hidden="true">
+     aria-labelledby="{{ $modalId }}-title {{ $modalId }}-case-id" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <div>
-                    <span class="solent-case-actions-modal__eyebrow">Case details</span>
-                    <h5 class="modal-title" id="{{ $modalId }}-title">{{ $case->case_id ?: 'Case #' . $case->id }}</h5>
+                    <bdi class="solent-case-actions-modal__eyebrow" id="{{ $modalId }}-case-id" dir="ltr">#{{ $case->id }}</bdi>
+                    <h5 class="modal-title" id="{{ $modalId }}-title">{{ $case->case_id ?: (trans('ui.dom')['Case'] ?? 'Case') }}</h5>
                 </div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>

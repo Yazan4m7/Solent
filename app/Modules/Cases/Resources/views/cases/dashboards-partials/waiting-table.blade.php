@@ -50,8 +50,7 @@
                 data-target="#waitingDialog{{$key. $case->id}}">
                 <p class="">{{$case->patient_name}} @if ($key == "Finishing")
                     @if($notReadyA) <span style="margin: 4px 16px 1px 1px;float:right; line-height: 1;color:#ffa400;font-size: 10px;">
-                        Not <br>
-                        Ready
+                        {{ __('ui.dom.Not Ready') }}
                     </span> @endif
                     @if(!$abutmentsReceived) <span style="margin: 4px 16px 1px 1px;float:right; line-height: 1;color:#ffa400;font-size: 10px;">
                         Abutment <br>

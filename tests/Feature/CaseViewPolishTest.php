@@ -8,14 +8,14 @@ class CaseViewPolishTest extends TestCase
 {
     public function test_case_actions_modal_uses_a_complete_border_and_distinct_action_hovers(): void
     {
-        $modal = file_get_contents(resource_path('views/components/partiels/caseActionsModal.blade.php'));
-        $css = file_get_contents(public_path('assets/css/solent-demo.css'));
+        $modal = \Tests\Support\ThemeSources::read(resource_path('views/components/partiels/caseActionsModal.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/solent-demo.css'));
 
         $this->assertStringContainsString('solent-case-action--lock', $modal);
         $this->assertStringContainsString('solent-case-action--edit', $modal);
         $this->assertStringContainsString('solent-case-action--repeat', $modal);
         $this->assertStringContainsString('body.white-content .solent-case-actions-modal__actions .solent-case-action--lock:hover', $css);
-        $this->assertStringContainsString('background: #111827 !important;', $css);
+        $this->assertStringContainsString('background: var(--text-1) !important;', $css);
         $this->assertStringContainsString('body.white-content .solent-case-actions-modal__section {', $css);
         $this->assertDoesNotMatchRegularExpression(
             '/body\.white-content \.solent-case-actions-modal__section\s*\{[^}]*border-inline-start/s',
@@ -25,7 +25,7 @@ class CaseViewPolishTest extends TestCase
 
     public function test_view_case_contains_its_history_and_keeps_the_job_information_block(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/viewOnly.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/viewOnly.blade.php'));
 
         $this->assertStringContainsString('card solent-view-case', $view);
         $this->assertStringContainsString('solent-view-case__details-grid', $view);
@@ -45,8 +45,8 @@ class CaseViewPolishTest extends TestCase
 
     public function test_view_case_always_receives_a_jobs_collection(): void
     {
-        $controller = file_get_contents(base_path('app/Modules/Cases/Http/Controllers/CaseController.php'));
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/viewOnly.blade.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Http/Controllers/CaseController.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/viewOnly.blade.php'));
 
         $this->assertStringContainsString('$jobs = ($stage == -2 || $stage > 5)', $controller);
         $this->assertStringContainsString("'stage', 'jobs'", $controller);
@@ -55,7 +55,7 @@ class CaseViewPolishTest extends TestCase
 
     public function test_case_printing_uses_the_external_asset_instead_of_inline_document_markup(): void
     {
-        $printingPartial = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/partials/case-printing.blade.php'));
+        $printingPartial = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/partials/case-printing.blade.php'));
 
         $this->assertStringContainsString("asset('assets/js/case-printing.js')", $printingPartial);
         $this->assertStringNotContainsString('printWindow.document.write', $printingPartial);

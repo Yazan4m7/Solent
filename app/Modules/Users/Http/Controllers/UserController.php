@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\User;
 use App\UserPermission;
 use App\Permission;
+use App\Models\PermissionPreset;
 use App\Support\Tenancy\TenantStorage;
 use DB;
 use Hash;
@@ -43,7 +44,9 @@ return view('users.index')->with('users', $users)->with('status',$status)->with(
         public function returnCreate()
     {
         $permissions = Permission::all();
-        return view('users.create')->with('permissions', $permissions);
+        $permissionPresets = PermissionPreset::orderBy('name')->get();
+
+        return view('users.create', compact('permissions', 'permissionPresets'));
     }
 
     public function create(Request $request)

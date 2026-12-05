@@ -9,6 +9,7 @@
             </div>
             <div class="d-flex flex-wrap" style="gap:8px;">
                 <a href="{{ route('system.tenants.logo.edit', $tenant) }}" class="btn btn-outline-primary">Edit logos</a>
+                <a href="{{ route('system.tenants.colors.edit', $tenant) }}" class="btn btn-outline-primary">Colors</a>
                 @if($tenant->status === 'active')
                     <form method="POST" action="{{ route('system.tenants.disable', $tenant) }}" onsubmit="return confirm('Disable access to this tenant?');">
                         @csrf

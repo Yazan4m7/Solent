@@ -2,7 +2,6 @@
 
 @push('css')
     <link rel="stylesheet" href="{{ asset('assets/css/jquery.imagesloader.css') }}"/>
-    <link rel="stylesheet" href="{{ asset('assets/css/elegant-dashboard.css') }}"/>
     <style>
         .create-shell {
             background: linear-gradient(180deg, #f7f9fb 0%, #eef3f6 100%);

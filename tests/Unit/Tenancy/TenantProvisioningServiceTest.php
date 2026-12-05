@@ -9,6 +9,57 @@ use Tests\TestCase;
 
 class TenantProvisioningServiceTest extends TestCase
 {
+    /** @dataProvider shortCredentialProvider */
+    public function test_it_accepts_nonempty_short_credentials(string $username, string $password): void
+    {
+        $service = new TenantProvisioningService(new TenantDatabaseManager());
+        $method = (new ReflectionClass($service))->getMethod('normalizePayload');
+        $method->setAccessible(true);
+
+        $payload = $method->invoke($service, [
+            'slug' => 'skillslab',
+            'domain' => 'skillslab.korviongroup.com',
+            'admin_username' => $username,
+            'admin_email' => 'admin@skillslab.test',
+            'admin_password' => $password,
+            'client_username' => $username,
+            'client_password' => $password,
+        ]);
+
+        $this->assertSame($username, $payload['admin_username']);
+        $this->assertSame($password, $payload['admin_password']);
+        $this->assertSame($password, $payload['client_password']);
+    }
+
+    public function shortCredentialProvider(): array
+    {
+        return [['skillslab', '9090'], ['a', '0']];
+    }
+
+    /** @dataProvider emptyPasswordProvider */
+    public function test_it_still_rejects_empty_passwords(array $credentials, string $message): void
+    {
+        $service = new TenantProvisioningService(new TenantDatabaseManager());
+        $method = (new ReflectionClass($service))->getMethod('normalizePayload');
+        $method->setAccessible(true);
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage($message);
+        $method->invoke($service, array_merge([
+            'slug' => 'skillslab',
+            'domain' => 'skillslab.korviongroup.com',
+            'admin_email' => 'admin@skillslab.test',
+            'admin_password' => '9090',
+        ], $credentials));
+    }
+
+    public function emptyPasswordProvider(): array
+    {
+        return [
+            [['admin_password' => ''], 'Admin password is required.'],
+            [['client_username' => 'a', 'client_password' => ''], 'Client password is required.'],
+        ];
+    }
+
     public function test_it_generates_default_database_name_from_slug_with_kordent_suffix(): void
     {
         $service = new TenantProvisioningService(new TenantDatabaseManager());
@@ -45,6 +96,30 @@ class TenantProvisioningServiceTest extends TestCase
         $this->assertContains('0001_01_01_000000_create_users_table', $migrations);
         $this->assertContains('0001_01_01_000002_create_jobs_table', $migrations);
         $this->assertContains('2019_12_14_000001_create_personal_access_tokens_table', $migrations);
+    }
+
+    /** @dataProvider databaseOverrideProvider */
+    public function test_it_adds_the_configured_prefix_once_to_a_database_override(string $database): void
+    {
+        config(['tenancy.provisioning.database_prefix' => 'solent_']);
+        $service = new TenantProvisioningService(new TenantDatabaseManager());
+        $method = (new ReflectionClass($service))->getMethod('normalizePayload');
+        $method->setAccessible(true);
+
+        $payload = $method->invoke($service, [
+            'slug' => 'vip-lab',
+            'domain' => 'vip-lab.solentjo.test',
+            'database' => $database,
+            'admin_email' => 'admin@vip-lab.test',
+            'admin_password' => 'password123',
+        ]);
+
+        $this->assertSame('solent_vip_sa_t', $payload['database']);
+    }
+
+    public function databaseOverrideProvider(): array
+    {
+        return [['vip_sa_t'], ['solent_vip_sa_t']];
     }
 
     public function test_it_splits_base_schema_sql_into_individual_statements(): void

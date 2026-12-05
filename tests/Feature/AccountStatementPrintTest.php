@@ -8,17 +8,17 @@ class AccountStatementPrintTest extends TestCase
 {
     public function test_account_statement_uses_a_dedicated_a4_print_document(): void
     {
-        $statement = file_get_contents(base_path('app/Modules/Clients/Resources/views/clients/statement.blade.php'));
-        $controller = file_get_contents(base_path('app/Modules/Clients/Http/Controllers/ClientsController.php'));
-        $printLayout = file_get_contents(resource_path('views/layouts/print.blade.php'));
+        $statement = \Tests\Support\ThemeSources::read(base_path('app/Modules/Clients/Resources/views/clients/statement.blade.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Clients/Http/Controllers/ClientsController.php'));
+        $printLayout = \Tests\Support\ThemeSources::read(resource_path('views/layouts/print.blade.php'));
 
         $this->assertStringContainsString("? 'layouts.print' : 'layouts.app'", $statement);
         $this->assertStringContainsString("'print' => 1", $statement);
         $this->assertStringContainsString('target="_blank"', $statement);
         $this->assertStringContainsString('size: A4 portrait;', $statement);
         $this->assertStringContainsString("$" . "brandingLogoPath ?? config('branding.defaults.logo_path')", $statement);
-        $this->assertStringContainsString('background: #ffffff;', $statement);
-        $this->assertStringContainsString('max-height: 36px;', $statement);
+        $this->assertStringContainsString('background: var(--surface);', $statement);
+        $this->assertStringContainsString('max-height: 44px;', $statement);
         $this->assertStringNotContainsString('brandingMarkPath', $statement);
         $this->assertStringNotContainsString('radial-gradient', $statement);
         $this->assertStringNotContainsString('linear-gradient', $statement);
@@ -44,14 +44,16 @@ class AccountStatementPrintTest extends TestCase
             'printMode' => true,
         ])->render();
 
-        $this->assertStringContainsString('<body class="print-document">', $html);
+        $this->assertStringContainsString('<body class="print-document solent-theme"', $html);
         $this->assertStringContainsString('<html lang="ar" dir="rtl">', $html);
         $this->assertStringContainsString('كشف الحساب', $html);
         $this->assertStringContainsString('سجل الحركات', $html);
         $this->assertStringContainsString('الرصيد الختامي', $html);
         $this->assertStringNotContainsString('>Account Statement<', $html);
-        $this->assertStringContainsString('text-align: start;', $html);
-        $this->assertStringContainsString('direction: ltr;', $html);
+        $styles = \Tests\Support\ThemeSources::read(base_path('app/Modules/Clients/Resources/views/clients/statement.blade.php'));
+        $this->assertStringContainsString('text-align: start;', $styles);
+        $this->assertStringContainsString('direction: ltr;', $styles);
+        $this->assertStringContainsString('data-theme-screens=', $html);
         $this->assertStringContainsString('window.print();', $html);
         $this->assertStringNotContainsString('layouts.navbars.leftsidebar', $html);
         $this->assertStringNotContainsString('<div class="solent-floating-topbar"', $html);

@@ -471,11 +471,11 @@
     </script>
 
     <div class="copyright">
-        <span class="solent-app-release" dir="ltr" style="margin-inline-end: 12px; color: #8a8f98; font-size: 11px; white-space: nowrap;">
-            Version 1.1 &middot; Updated Aug 2026
+        <span class="su-690ecd693d solent-app-release" dir="ltr" style="margin-inline-end: 12px;white-space: nowrap;">
+            Version 1.3 &middot; Updated Nov 2026
         </span>
         {{ now()->year }}
-        <a target="_blank">©  <b style="color: var(--brand-primary, #c89b3c)"> Korvion </b></a>
+        <a target="_blank">©  <b  class="su-86d1edcf8c"> Korvion </b></a>
 
     </div>
     <script>

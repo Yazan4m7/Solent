@@ -8,8 +8,9 @@
     <style>
 
     </style>
+    <link href="{{ asset(mix('assets/css/solent-theme.css')) }}" rel="stylesheet">
 </head>
-<body class="sticky-header">
+<body class="sticky-header solent-theme" data-theme-screens="@stack('theme-scopes')">
 
 <section>
 @include('layout.partials.KorvexSidebar')

@@ -1,3 +1,4 @@
+@push('theme-scopes') cases-cases-viewonly @endpush
 @extends('layouts.app' ,[ 'pageSlug' => $viewCase])
 
 @section('content')
@@ -12,294 +13,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/jquery.imagesloader.css')}}" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css" rel="stylesheet">
-        <style>
-            @media print {
-                @page {
-                    size: 14in 20in landscape; /* 14-inch width, 20-inch height */
-                    margin: 0.5in; /* Adjust if you need less/more margin */
-                }
 
-                html, body {
-                    width: 14in;
-                    height: 20in;
-                    margin: 0;
-                    padding: 0;
-                }
-
-                /* Optional: hide unnecessary UI when printing */
-                .btn, .btnsRow, .navbar, .sidebar, .footer {
-                    display: none !important;
-                }
-
-                /* Make sure main printable area fits the custom size */
-                .card, .container, .printable-area {
-                    width: 100%;
-                    height: 100%;
-                    page-break-after: always;
-                }
-            }
-        </style>
-
-    <style>
-        .solent-view-case {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-            max-width: 100%;
-            padding: clamp(12px, 2vw, 24px);
-        }
-
-        .solent-view-case #kt_repeater_1 {
-            max-width: 100%;
-            padding-inline: 15px;
-        }
-
-        .solent-view-case .noteform {
-            padding: 10px;
-        }
-
-        .solent-view-case__toolbar {
-            align-items: center;
-            background: transparent;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: flex-start;
-            margin-bottom: 16px;
-            padding: 0;
-        }
-
-        .solent-view-case__toolbar .btn {
-            align-items: center;
-            background: #0f766e !important;
-            border-color: #0f766e !important;
-            display: inline-flex;
-            gap: 8px;
-            justify-content: center;
-            margin: 0;
-            min-height: 42px;
-            padding: 9px 16px;
-        }
-
-        .solent-view-case__toolbar .btn:hover,
-        .solent-view-case__toolbar .btn:focus-visible {
-            background: #115e59 !important;
-            border-color: #115e59 !important;
-            color: #ffffff !important;
-        }
-
-        .solent-view-case__details-grid {
-            background: #f8fafc !important;
-            border: 1px solid #e2e8f0;
-            box-shadow: none !important;
-            display: grid !important;
-            gap: 14px;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin-bottom: 12px !important;
-            padding: 14px !important;
-        }
-
-        .solent-view-case__details-grid > [class*="col-"] {
-            flex: none;
-            max-width: none;
-            min-width: 0;
-            padding: 0;
-            width: auto;
-        }
-
-        .solent-view-case__details-grid > [class*="col-"] > [class*="col-"] {
-            max-width: 100%;
-            padding-inline: 0;
-        }
-
-        .solent-view-case__details-grid label {
-            color: #334155;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .solent-view-case__details-grid .form-control,
-        .solent-view-case__details-grid .bootstrap-select,
-        .solent-view-case__details-grid select {
-            max-width: 100%;
-            width: 100% !important;
-        }
-
-        .solent-view-case .kt-portlet__head {
-            align-items: center;
-            display: flex;
-            margin-top: 18px;
-            min-height: 36px;
-        }
-
-        .solent-view-case .kt-portlet__head-title {
-            align-items: center;
-            color: #0f172a;
-            display: flex;
-            font-size: 16px;
-            font-weight: 800;
-            gap: 8px;
-            margin: 0;
-        }
-
-        .solent-view-case hr {
-            border-color: #e2e8f0;
-            margin: 8px 0 14px;
-        }
-
-        .checked {
-            filter: invert(26%) sepia(73%) saturate(492%) hue-rotate(133deg) brightness(94%) contrast(86%);
-        }
-        .hidden{
-            display:none;
-        }
-        .noteHeader{color: #525252; font-size: 12px;}
-        .noteText{color:black;font-weight: 500;}
-        .bootstrap-select>.dropdown-toggle.bs-placeholder{
-            color: #1a000d !important;
-
-        }
-        .solent-view-case .historyTable {
-            display: none;
-            max-width: 100%;
-            overflow-x: auto;
-            overscroll-behavior-inline: contain;
-            padding: 0;
-        }
-
-        .solent-view-case .historyTable table {
-            margin: 0;
-            min-width: 620px;
-        }
-
-        .solent-view-case__timeline-scroll {
-            direction: ltr;
-            max-width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
-            overscroll-behavior-inline: contain;
-            padding: 4px 0 12px;
-        }
-
-        .solent-view-case .solent-view-case__timeline-scroll .Timeline {
-            box-sizing: border-box;
-            direction: ltr;
-            display: flex;
-            min-width: 1050px;
-            padding-inline: 28px;
-            width: max-content;
-        }
-
-        .solent-view-case__additional {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-        }
-
-        .solent-view-case__note {
-            background: #ffffff !important;
-            border: 1px solid #dbe4ee;
-            color: #0f172a !important;
-            height: fit-content !important;
-            margin-bottom: 8px;
-            width: 100% !important;
-        }
-
-        .solent-view-case__note-form-row {
-            align-items: stretch;
-            background: transparent !important;
-            display: flex;
-            gap: 10px;
-            padding: 0 !important;
-        }
-
-        .solent-view-case__note-form-row > [class*="col-"] {
-            max-width: none;
-            padding: 0;
-        }
-
-        .solent-view-case__note-form-row > :first-of-type {
-            flex: 1 1 auto;
-        }
-
-        .solent-view-case__note-form-row > :last-child {
-            flex: 0 0 auto;
-        }
-
-        .solent-view-case__note-form-row .btn {
-            height: 100%;
-            margin: 0;
-        }
-
-        .solent-view-case .demo-gallery .row {
-            background: transparent;
-            gap: 10px;
-            padding: 0;
-        }
-
-        .solent-view-case .demo-gallery img {
-            border-radius: 10px;
-            display: block;
-            height: auto;
-            max-width: 100%;
-        }
-
-        @media screen and (max-width:760px) {
-            .solent-view-case__details-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .solent-view-case .historyTable {
-                display: block;
-            }
-
-            .solent-view-case__timeline-scroll {
-                display: none !important;
-            }
-
-            .solent-view-case .Timeline {
-                display: none !important;
-            }
-
-            .solent-view-case .noteform {
-                padding: 0;
-            }
-
-            .solent-view-case #kt_repeater_1 {
-                padding-inline: 0;
-            }
-
-            .solent-view-case__note-form-row {
-                flex-direction: column;
-            }
-
-            .solent-view-case__note-form-row > :last-child,
-            .solent-view-case__note-form-row .btn {
-                width: 100%;
-            }
-        }
-
-        @media screen and (max-width:575.98px) {
-            .solent-view-case {
-                border-radius: 14px;
-                padding: 12px;
-            }
-
-            .solent-view-case__toolbar {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .solent-view-case__toolbar .btn {
-                width: 100%;
-            }
-        }
-
-    </style>
-    <link href="{{ asset('assets') }}/css/timeline.css" rel="stylesheet"/>
 
     @php
         $jobs = $jobs ?? (($stage == -2 || $stage > 5) ? $case->jobs : $case->jobs->where('stage', $stage));
@@ -335,6 +49,10 @@
             <i class="fa-solid fa-tag" aria-hidden="true"></i>
             {{ $ui['Print Label'] ?? 'Print Label' }}
         </button>
+        <a class="btn btn-secondary" href="{{ route('case.box-sticker', $case->id) }}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            {{ app()->getLocale() === 'ar' ? 'طباعة ملصق الصندوق' : 'Print Box Sticker' }}
+        </a>
     </div>
 
     <div class="kt-form noteform solent-view-case__body">
@@ -452,7 +170,7 @@
                                         <td data-priority="3" colspan="1" data-columns="tech-companies-1-col-4">{{$job->color =='0' ? "No color":$job->color}}</td>
                                         <td data-priority="3" colspan="1" data-columns="tech-companies-1-col-5">{{$job->style }}</td>
                                         <td data-priority="3" colspan="1" data-columns="tech-companies-1-col-5">
-                                            <b style="color:#2b7b7d">{{$job->status()}}</b>
+                                            <b  class="su-96139094e9">{{$job->status()}}</b>
                                         </td>
                                         <td data-priority="6" colspan="1" data-columns="tech-companies-1-col-6">
                                             @if(isset($job->abutmentDelivery))
@@ -480,11 +198,11 @@
                                            @if(isset($job->abutmentR)  && $job->jobType->id ==6)
                                                 <span>   Abutment Type:  {{$job->abutmentR->name}} <br></span>
                                             @endif
-                                        @if($job->has_been_rejected) <span style="color:red;font-size: 10px"><b>PARTIALLY/ FULLY</b></span> <span style="color:red"><b>REJECTED</b></span> @endif
-                                                @if($job->is_repeat)  <span style="color:red"><b>REPEAT</b></span> @endif
-                                                @if($job->is_modification)<span style="color:red"><b>MODIFICATION</b></span>@endif
-                                                @if($job->is_redo)<span style="color:red"><b>REDO</b></span>@endif
-                                        @if(isset($job->redone_job_id))<span style="color:red"><b>HAS A REDO JOB BELOW</b></span>@endif
+                                        @if($job->has_been_rejected) <span  class="su-3a81ea3f00"><b>PARTIALLY/ FULLY</b></span> <span  class="su-90ad96210e"><b>REJECTED</b></span> @endif
+                                                @if($job->is_repeat)  <span  class="su-90ad96210e"><b>REPEAT</b></span> @endif
+                                                @if($job->is_modification)<span  class="su-90ad96210e"><b>MODIFICATION</b></span>@endif
+                                                @if($job->is_redo)<span  class="su-90ad96210e"><b>REDO</b></span>@endif
+                                        @if(isset($job->redone_job_id))<span  class="su-90ad96210e"><b>HAS A REDO JOB BELOW</b></span>@endif
                                         </td>
                                         @if($job->is_rejection) <td class="reOverlay">REJECTION</td> @endif
                                         @if(isset($job->modified_job_id)) <td class="reOverlay">COMPLETED & UNDER MODIFICATION BELOW</td> @endif
@@ -770,9 +488,6 @@
         </div>
 
 
-
-
-
         <!-- NOTES SECTION -->
         <br>
         <div class="kt-portlet__head">
@@ -848,16 +563,20 @@
     </div>
 
 
-
-
-
 @endsection
-@push('js')
-    <script>
-        $(document).ready(function () {
-            $('#lightgallery').lightGallery();
-        });
-        window.casePrintData = @json($printLabelData);
-    </script>
+@push('js')
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#lightgallery').lightGallery();
+
+        });
+
+        window.casePrintData = @json($printLabelData);
+
+    </script>
+
     @include('cases.partials.case-printing')
 @endpush

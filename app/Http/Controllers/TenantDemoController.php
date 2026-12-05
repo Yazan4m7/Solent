@@ -20,7 +20,9 @@ class TenantDemoController extends Controller
                 $service->verify($real);
             } catch (\Throwable $exception) {
                 report($exception);
-                return redirect()->route('home')->with('error', 'Sample data is not ready for this website yet. Your real data has not changed.');
+                // A stale page may outlive preview availability. Keep the current mode
+                // and let the dashboard show the now-disabled preview control.
+                return redirect()->route('home');
             }
         }
         $key = $service->sessionKey($real, $request->user());

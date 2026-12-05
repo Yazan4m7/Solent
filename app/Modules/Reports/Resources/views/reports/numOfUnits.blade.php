@@ -1,84 +1,13 @@
+@push('theme-scopes') reports-reports-numofunits @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Number of units Report'])
 
 @section('content')
-    <link href="{{asset('assets/css/picker.css')}}" rel="stylesheet">
-
-
-   <!-- styles to carry on while printing -->
+    <!-- styles to carry on while printing -->
 <div id="style">
-    <style>
-        @media print {
-        .KorvexPanel {
-            padding-bottom:10px;
-            padding-top:10px;
-            margin-bottom:15px;
-            margin-top:15px;
-            background-color: white;
-        }
-        .row {
-            background-color: transparent;
-        }
-            .no-left-top-border {
-            border-top-color: transparent;
-            border-top-style: solid;
-            border-top-width: 1px;
 
-            border-left-color: transparent;
-            border-left-style: solid;
-            border-left-width: 1px;
-        }
-        td, tr {
-            width: fit-content;
-            height: fit-content;
-        }
-
-        th, td {
-            /*text-align: left;*/
-            padding: 0px;
-        }
-
-        .dataRow:nth-child(even) {
-            background-color: #d0d0d0
-        }
-        table, th, td {
-            border-collapse: collapse;
-            padding:4px;
-        }
-
-
-        .tableHeaderRow{
-            background-color: #f1f7ed;
-            font-weight: 700;
-        }
-        .subHeaderRow{
-            font-weight: 500;
-            text-align:center;
-            /*background-color: #8e8e8e;*/
-            color:white;
-            padding-top:5px;
-            padding-botton:5px;
-        }
-        .totalsCol{
-            color:black;background-color:#f1f7ed;border-bottom: solid 1px #ddd; padding-left:15px;padding-right:15px;text-align: center;
-        }
-        .totalsRow{
-            color: #404040;
-            text-align: left;
-            border-top: 1px solid #ddd;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        .doctorName{
-            font-weight: bold;
-        }
-        }
-    </style>
 </div>
     <!-- styles for the view only -->
-    <style>
-      table{
-          margin-bottom:5vh;}
-    </style>
+
     @include('reports.partials.report-ui')
 
     <div class="solent-report-page">
@@ -209,7 +138,7 @@
 
 @push('js')
 <script src="{{asset('assets/js/tether.min.js')}}"></script>
-<script src="{{asset('assets/js/datePicker.js')}}"></script>
+<script src="{{asset(mix('assets/js/datePicker.js'))}}"></script>
 
 <script>
     $(document).ready(function () {

@@ -6,6 +6,7 @@
 
 @php
     $selectedPermissionIds = array_map('strval', (array) old('permission', []));
+    $selectedPresetIds = array_map('strval', (array) old('permission_presets', []));
     $isAdminChecked = old('form_submitted') ? old('is_admin') !== null : false;
     $statusChecked = old('form_submitted') ? old('status') !== null : true;
 @endphp
@@ -32,7 +33,7 @@
                             <label for="first_name">User first name</label>
                             <input type="text" class="form-control user-text-control" id="first_name" name="first_name" placeholder="Enter the first name" value="{{ old('first_name') }}">
                             @if ($errors->has('first_name'))
-                                <span class="help-block" style="color: red">{{ $errors->first('first_name') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('first_name') }}</span>
                             @endif
                         </div>
 
@@ -40,7 +41,7 @@
                             <label for="last_name">User last name</label>
                             <input type="text" class="form-control user-text-control" id="last_name" name="last_name" placeholder="Enter the last name" value="{{ old('last_name') }}">
                             @if ($errors->has('last_name'))
-                                <span class="help-block" style="color: red">{{ $errors->first('last_name') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('last_name') }}</span>
                             @endif
                         </div>
 
@@ -55,7 +56,7 @@
                             <label for="username">Username</label>
                             <input type="text" class="form-control user-text-control" id="username" name="username" placeholder="Enter the username" value="{{ old('username') }}" autocomplete="username">
                             @if ($errors->has('username'))
-                                <span class="help-block" style="color: red">{{ $errors->first('username') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('username') }}</span>
                             @endif
                         </div>
 
@@ -69,7 +70,7 @@
                                 <span class="user-toggle-panel__text">Active account</span>
                             </label>
                             @if ($errors->has('status'))
-                                <span class="help-block" style="color: red">{{ $errors->first('status') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('status') }}</span>
                             @endif
                         </div>
 
@@ -83,7 +84,7 @@
                                 <span class="user-toggle-panel__text">Grant administrator access</span>
                             </label>
                             @if ($errors->has('is_admin'))
-                                <span class="help-block" style="color: red">{{ $errors->first('is_admin') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('is_admin') }}</span>
                             @endif
                         </div>
                     </div>
@@ -95,7 +96,7 @@
                                 <label for="password">Password</label>
                                 <input type="password" class="form-control user-text-control" id="password" name="password" placeholder="Enter password" autocomplete="new-password">
                                 @if ($errors->has('password'))
-                                    <span class="help-block" style="color: red">{{ $errors->first('password') }}</span>
+                                    <span class="su-43fe289185 help-block" >{{ $errors->first('password') }}</span>
                                 @endif
                             </div>
 
@@ -103,7 +104,7 @@
                                 <label for="password_confirmation">Confirm Password</label>
                                 <input type="password" class="form-control user-text-control" id="password_confirmation" name="password_confirmation" placeholder="Confirm password" autocomplete="new-password">
                                 @if ($errors->has('password_confirmation'))
-                                    <span class="help-block" style="color: red">{{ $errors->first('password_confirmation') }}</span>
+                                    <span class="su-43fe289185 help-block" >{{ $errors->first('password_confirmation') }}</span>
                                 @endif
                             </div>
                         </div>
@@ -111,6 +112,24 @@
 
                     <section class="user-form-section" id="disable" aria-labelledby="create-user-permissions-title">
                         <h4 class="user-form-section__title" id="create-user-permissions-title">Permissions</h4>
+                        <fieldset class="mb-3" data-role-presets>
+                            <legend class="h6">{{ __('Role Presets') }}</legend>
+                            <div class="d-flex flex-wrap">
+                                @foreach ($permissionPresets as $preset)
+                                    <label class="form-check form-check-inline mb-2">
+                                        <input class="form-check-input" type="checkbox" name="permission_presets[]"
+                                            value="{{ $preset->id }}" data-permissions="{{ implode(',', $preset->permission_ids) }}"
+                                            {{ in_array((string) $preset->id, $selectedPresetIds, true) ? 'checked' : '' }}>
+                                        <span>{{ $preset->name }}</span>
+                                    </label>
+                                @endforeach
+                                <label class="form-check form-check-inline mb-2">
+                                    <input class="form-check-input" type="checkbox" data-custom-permissions {{ empty($selectedPresetIds) ? 'checked' : '' }}>
+                                    <span>{{ __('Custom') }}</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                        <a class="d-inline-block mb-2" href="{{ route('permission-presets.index') }}">{{ __('Manage Role Presets') }}</a>
                         @include('users._permissions-box', ['permissionInputPrefix' => 'create-user'])
                     </section>
 
@@ -130,7 +149,7 @@
                             </div>
                             <div class="preview-container mt-3" style="display: none;">
                                 <label>Preview:</label>
-                                <div class="driver-image-preview" style="max-width: 150px; max-height: 150px; overflow: hidden; border-radius: 50%;">
+                                <div class="su-fb292c12f2 driver-image-preview" style="max-width: 150px;max-height: 150px;overflow: hidden;">
                                     <img id="driver-image-preview" style="width: 100%; height: auto;" src="" alt="Driver image preview">
                                 </div>
                             </div>

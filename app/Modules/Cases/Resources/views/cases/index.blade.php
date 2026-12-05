@@ -1,229 +1,8 @@
+@push('theme-scopes') cases-cases-index @endpush
 @extends('layouts.app' ,[ 'pageSlug' => "Cases List"])
 @section('content')
 
-    <style>
-        .content{
 
-        }
-        /* Tooltip styling */
-        .tooltiptext {
-            display: none;
-        }
-
-        /* Case preview action hover states */
-        .solent-case-actions-modal__actions .btn-primary:hover,
-        .solent-case-actions-modal__actions .btn-primary:focus-visible,
-        .solent-case-actions-modal__actions .btn-outline-primary:hover,
-        .solent-case-actions-modal__actions .btn-outline-primary:focus-visible,
-        .solent-case-actions-modal__actions .btn-outline-secondary:hover,
-        .solent-case-actions-modal__actions .btn-outline-secondary:focus-visible {
-            background: #4f46e5 !important;
-            border-color: #4f46e5 !important;
-            color: #ffffff !important;
-        }
-
-        .solent-case-actions-modal__actions .btn-outline-danger:hover,
-        .solent-case-actions-modal__actions .btn-outline-danger:focus-visible {
-            background: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-        }
-
-        .solent-case-actions-modal__actions .btn-light:hover,
-        .solent-case-actions-modal__actions .btn-light:focus-visible {
-            background: #334155 !important;
-            border-color: #334155 !important;
-            color: #ffffff !important;
-        }
-
-        /* Filter section improvements */
-        .kt-subheader__search label {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #495057;
-        }
-
-        .kt-subheader__search .form-control {
-            border-radius: 4px;
-            border: 1px solid #ced4da;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,.075);
-        }
-
-        .kt-subheader__search .form-control:focus {
-            border-color: #80bdff;
-            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
-        }
-
-        /* Filter container with subtle shadow and border */
-        .container.full-width {
-            background-color: #f8f9fa;
-            border-radius: 5px;
-            /*padding: 4px;*/
-            box-shadow: 0 1px 3px rgba(0,0,0,.1);
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
-        }
-
-        /* Better spacing */
-        .filter-section {
-            margin-bottom: 1.5rem;
-        }
-
-        .cases-filter-tools {
-            display: flex;
-            align-items: stretch;
-            justify-content: flex-end;
-            gap: 8px;
-        }
-
-        .cases-filter-tools .btn-group {
-            min-width: 0;
-        }
-
-        .cases-filter-tools .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 44px;
-            margin: 0;
-        }
-
-        .cases-filter-tools .btn > i {
-            position: static;
-            margin: 0;
-        }
-
-        .cases-filter-tools .cases-columns-menu {
-            width: 220px;
-            max-width: calc(100vw - 32px);
-            max-height: min(440px, calc(100dvh - 32px));
-            overflow-y: auto;
-            padding: 8px;
-        }
-
-        .cases-columns-menu .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 40px;
-            margin: 0;
-            padding: 8px 12px;
-            white-space: normal;
-            text-align: start;
-        }
-
-        .cases-columns-menu .form-check-input {
-            position: static;
-            flex: 0 0 16px;
-            width: 16px;
-            height: 16px;
-            margin: 0;
-        }
-
-        .cases-results #casesTable {
-            min-width: 700px;
-            table-layout: auto;
-        }
-
-        /* Table actions styling */
-        .table-actions {
-            margin-bottom: 15px;
-        }
-
-        /* Responsive adjustments */
-        @media screen and (max-width: 768px) {
-            .content {
-                padding-left: 10px !important;
-                padding-right: 10px !important;
-            }
-
-            .row {
-                padding: 3px;
-            }
-
-            .pagination {
-                flex-wrap: wrap;
-            }
-
-            /* Better button display on mobile */
-            .cases-filter-actions .btn-primary {
-                width: 100%;
-                min-height: 44px;
-                margin: 0;
-            }
-
-            /* Fix filter layout on mobile */
-            .justify-content-end {
-                justify-content: space-between !important;
-            }
-
-            /* Make action buttons more visible on mobile */
-            .btn-sm {
-                padding: 0.375rem 0.75rem;
-                font-size: 1rem;
-            }
-
-            .bootstrap-select ul.dropdown-menu li:first-child {
-                display: none;
-            }
-
-            body.white-content .cases-results .dataTables_length {
-                display: none;
-            }
-
-            body.white-content .cases-results .solent-datatable-toolbar {
-                justify-content: flex-end;
-            }
-
-            body.white-content .cases-results .dataTables_filter {
-                width: auto;
-                max-width: 100%;
-                margin: 0;
-                float: none;
-                text-align: end;
-            }
-
-            body.white-content .cases-results .dataTables_filter label {
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-                gap: 8px;
-                width: auto;
-            }
-
-            body.white-content .cases-results .dataTables_filter input {
-                width: 160px;
-                height: 40px;
-                min-height: 40px;
-                padding: 6px 10px;
-                font-size: 16px;
-            }
-
-            /* Responsive button group on mobile */
-            .cases-filter-tools > .btn-group,
-            .cases-filter-tools > a {
-                flex: 1 1 0;
-            }
-
-            .cases-filter-tools .btn-group,
-            .cases-filter-tools .dropdown-toggle {
-                width: 100%;
-            }
-
-            .cases-filter-tools .cases-columns-menu {
-                left: 0 !important;
-                right: auto !important;
-                transform: translate3d(0, 44px, 0) !important;
-            }
-
-            .cases-results > .row,
-            .cases-results > .row > .col-12 {
-                margin: 0;
-                padding: 0;
-            }
-        }
-    </style>
     @php
         $permissions = Cache::get('user'.Auth()->user()->id);
 
@@ -267,7 +46,7 @@
                                     <!-- Doctor selection -->
                                     <div class="col-6 col-sm-6 col-md-3 mb-3">
                                         @if(isset($clients))
-                                            <div class="dropdown" style="text-align: left;">
+                                            <div class="su-99ff2f677f dropdown" >
                                                 <label class="solent-filter-label"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span>Doctor:</span></label>
                                                 <br>
                                                 <select style="width:100%" class="selectpicker clearOnAll greyBG"
@@ -376,7 +155,7 @@
                             <div class="col-12">
                                 <br>
                                 <table id="casesTable"
-                                       class="table-striped compact sunriseTable"
+                                       class="table-striped compact sunriseTable solent-monitor-table"
                                        role="grid"
                                        style="width:100%">
                                     <thead>
@@ -417,23 +196,23 @@
                                                     <span class="badge badge-success solent-case-status-badge">
                                                                            {{$case->status()}} </span>
                                                 @elseif(str_contains($case->status(), "In-Progress") || str_contains($case->status(), "Active"))
-                                                    <span style="width:auto; margin: auto; text-align: center"
-                                                          class="badge badge-primary solent-case-status-badge">
+                                                    <span style="width:auto;margin: auto;"
+                                                          class="su-65f9d5a3d9 badge badge-primary solent-case-status-badge">
                                                                            <span class="tooltipX"> {{str_replace("Active in","",$case->status())}}
                                                                                <span
                                                                                    class="tooltiptext">{!!  $case->getStatusToolTipHTML() !!}</span>
                                                                 </span></span>
                                                 @elseif(str_contains($case->status(), "Waiting"))
-                                                    <span style="width:auto; margin: auto; text-align: center"
-                                                          class="badge badge-danger solent-case-status-badge">
+                                                    <span style="width:auto;margin: auto;"
+                                                          class="su-65f9d5a3d9 badge badge-danger solent-case-status-badge">
                                                                 @php
                                                                     $status =  preg_replace('/' . "in" . '/', "", str_replace("Waiting","",$case->status()), 1);
                                                                 @endphp
 
                                                         {{$status}} </span>
                                                 @else
-                                                    <span style="width:auto; margin: auto; text-align: center"
-                                                          class="badge badge-warning solent-case-status-badge">
+                                                    <span style="width:auto;margin: auto;"
+                                                          class="su-65f9d5a3d9 badge badge-warning solent-case-status-badge">
                                                                            <span class="tooltipX"> {{$case->status()}}
                                                                                <span
                                                                                    class="tooltiptext">{!!  $case->getStatusToolTipHTML() !!}</span>
@@ -504,8 +283,8 @@
                                                             <hr>
                                                             <label><b>Notes:</b></label><br>
                                                             @foreach($case->notes as $note)
-                                                                <div class="form-control"
-                                                                     style="height:fit-content;width:80%;background-color: #dcecfd59;margin-bottom: 5px; color:black;font-size:12px"
+                                                                <div class="su-3ed28a7e17 form-control"
+                                                                     style="height:fit-content;width:80%;margin-bottom: 5px;"
                                                                      disabled>
 
                                                                     <span
@@ -714,7 +493,7 @@
                                 </table>
 
                             </div>
-                            <div style="text-align:right">
+                            <div  class="su-54c2afb7ba">
 
                             </div>
                         </div>
@@ -798,4 +577,3 @@
 
 
                 @endsection
-

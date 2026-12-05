@@ -8,10 +8,11 @@
     @include('layout.partials.header')
 
 
+    <link href="{{ asset(mix('assets/css/solent-theme.css')) }}" rel="stylesheet">
 </head>
 
 
-<body>
+<body class="solent-theme" data-theme-screens="@stack('theme-scopes')">
 @include('layout.partials.KorvexSidebar')
 
 <!-- body content start-->

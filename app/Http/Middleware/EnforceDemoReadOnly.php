@@ -105,7 +105,7 @@ class EnforceDemoReadOnly
 
     private function isAllowedWrite(Request $request): bool
     {
-        if (in_array($request->route()?->getName(), ['login', 'logout', 'tenant-demo.update'], true)) {
+        if (in_array($request->route()?->getName(), ['login', 'logout', 'portal.login.store', 'portal.logout', 'tenant-demo.update'], true)) {
             return true;
         }
 

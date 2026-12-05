@@ -52,9 +52,6 @@
     $initialStatus = request()->query('status') === 'waiting' ? 'waiting' : 'active';
 @endphp
 
-@push('css')
-    <link href="{{ asset('assets/css/admin-production-control-v2.css') }}?v=20260901-4" rel="stylesheet">
-@endpush
 
 @section('content')
     <main class="pc-board"

@@ -4,6 +4,8 @@ return [
     'direction' => 'ltr',
     'locale' => 'en-GB',
     'dom' => [
+        'Not Ready' => 'Not Ready',
+        'AI Agent' => 'Robik (AI agent)',
         'Account Statement' => 'Account Statement',
         'Statement Of Account' => 'Statement Of Account',
         'From date' => 'From date',

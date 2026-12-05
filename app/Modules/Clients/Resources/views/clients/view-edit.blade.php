@@ -43,7 +43,7 @@
                         <input type="text" class="form-control" id="name" name="name" placeholder="Enter the doctors full name" value="{{$user->name}}">
                     </div>
                     @if ($errors->has('first_name'))
-                        <span class="help-block" style="color: red">{{ $errors->first('name') }}</span>
+                        <span class="su-43fe289185 help-block" >{{ $errors->first('name') }}</span>
                     @endif
                 </div>
                 <div class="form-group row">
@@ -52,7 +52,7 @@
                         <input type="text" class="form-control" id="address" name="address" placeholder="Enter the doctors address" value="{{$user->address}}">
                     </div>
                     @if ($errors->has('address'))
-                        <span class="help-block" style="color: red">{{ $errors->first('address') }}</span>
+                        <span class="su-43fe289185 help-block" >{{ $errors->first('address') }}</span>
                     @endif
                 </div>
                 <div class="form-group row">

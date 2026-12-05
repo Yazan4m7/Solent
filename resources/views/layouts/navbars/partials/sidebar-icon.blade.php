@@ -1,5 +1,11 @@
 <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     @switch($name)
+        @case('agent')
+            <rect x="4" y="7" width="16" height="13" rx="3"/>
+            <path d="M12 3v4M2 12v4M22 12v4M8 16h8"/>
+            <circle cx="8.5" cy="12" r=".75"/>
+            <circle cx="15.5" cy="12" r=".75"/>
+            @break
         @case('home')
             <path d="M3 11.5 12 4l9 7.5"/>
             <path d="M5.5 10v9h13v-9M9.5 19v-5h5v5"/>

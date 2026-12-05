@@ -1,11 +1,10 @@
+@push('theme-scopes') tags-tags-edit @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Edit Tag'  ])
 
 
 @section('content')
     <link href="{{asset('assets/css/fontawesome-browser.css')}}" rel="stylesheet">
-    <style>
-        .fa-browser-container{z-index:999999}
-    </style>
+
     <form  method="POST" action="{{route('edit-tag')}}" class="card">
         @csrf
         <div class="kt-portlet__head">
@@ -48,7 +47,6 @@
         <br/>
 
         <hr style="margin-top: 0;">
-
 
 
         <br/>

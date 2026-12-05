@@ -1,38 +1,8 @@
+@push('theme-scopes') system-tenants-index @endpush
 @extends('layouts.app', ['pageSlug' => 'Tenants', 'platformAdminPage' => true])
 
 @section('content')
-    <style>
-        .tenant-logo-cell {
-            min-width: 120px;
-            width: 150px;
-        }
 
-        .tenant-logo-cell__image {
-            background: #f8fafc;
-            border-radius: 10px;
-            display: block;
-            height: 44px;
-            object-fit: contain;
-            padding: 4px;
-            width: 112px;
-        }
-
-        .tenant-logo-cell__fallback {
-            align-items: center;
-            background: #e2e8f0;
-            border-radius: 10px;
-            color: #334155;
-            display: inline-flex;
-            font-size: 13px;
-            font-weight: 700;
-            justify-content: center;
-            line-height: 1.2;
-            min-height: 44px;
-            padding: 7px 10px;
-            text-align: center;
-            width: 112px;
-        }
-    </style>
 
     <div class="container-fluid py-3">
         <div class="d-flex align-items-center justify-content-between mb-3">
@@ -41,7 +11,7 @@
                 <div class="d-flex align-items-center" style="gap:8px;">
                     <span class="text-muted">Landlord registry</span>
                     @if($showDisabled)
-                        <a href="{{ route('system.tenants.index') }}" class="text-muted" style="font-size:11px; text-decoration:underline;">Back to tenants</a>
+                        <a href="{{ route('system.tenants.index') }}" class="su-115b73d67a text-muted" >Back to tenants</a>
                     @else
                         <a href="{{ route('system.tenants.index', ['status' => 'disabled']) }}" class="text-muted" style="font-size:11px; text-decoration:underline;">View disabled</a>
                     @endif
@@ -109,6 +79,7 @@
                             <td class="text-right">
                                 <div class="d-flex flex-wrap justify-content-end" style="gap:6px;">
                                     <a href="{{ route('system.tenants.logo.edit', $tenant) }}" class="btn btn-sm btn-outline-secondary">Edit logos</a>
+                                    <a href="{{ route('system.tenants.colors.edit', $tenant) }}" class="btn btn-sm btn-outline-secondary">Colors</a>
                                     <a href="{{ route('system.tenants.show', $tenant) }}" class="btn btn-sm btn-outline-primary">Open</a>
                                     @if($tenant->status === 'active')
                                         <form method="POST" action="{{ route('system.tenants.disable', $tenant) }}" onsubmit="return confirm('Disable access to this tenant?');">
