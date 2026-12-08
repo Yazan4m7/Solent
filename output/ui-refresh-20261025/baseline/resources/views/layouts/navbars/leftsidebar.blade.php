@@ -1,0 +1,301 @@
+<div class="sidebar">
+    @php
+        $permissions = Cache::get('user' . Auth()->user()->id);
+        $isPlatformAdminPage = !empty($platformAdminPage);
+        $sidebarBrandName = $brandingName ?? config('branding.defaults.name', 'Solent');
+        $sidebarBrandMarkFallback = asset(config('branding.defaults.sidebar_mark_path'));
+        $sidebarBrandMark = asset($brandingSidebarMarkPath ?? config('branding.defaults.sidebar_mark_path'));
+        $sidebarUser = Auth()->user();
+        $sidebarProfileName = trim(implode(' ', array_filter([
+            $sidebarUser->first_name ?? null,
+            $sidebarUser->last_name ?? null,
+        ])));
+        $sidebarProfileName = $sidebarProfileName !== '' ? $sidebarProfileName : ($sidebarUser->name ?? $sidebarUser->email ?? __('User'));
+        $sidebarProfileInitials = mb_strtoupper(mb_substr(preg_replace('/\s+/', '', $sidebarProfileName), 0, 2));
+        $sidebarProfileInitials = $sidebarProfileInitials !== '' ? $sidebarProfileInitials : 'U';
+        $sidebarProfileRole = ($sidebarUser->is_admin ?? false) ? __('Administrator') : __('Regular User');
+        $currentRoute = Route::currentRouteName();
+        $hideUsersSidebar = strtolower((string) request()->getHost()) === 'demo.solentjo.com';
+        $canAccessSidebar = static function (int $permissionId) use ($permissions, $sidebarUser): bool {
+            return (bool) ($sidebarUser->is_admin ?? false)
+                || ($permissions && $permissions->contains('permission_id', $permissionId));
+        };
+        $reportsRoutes = ['num-of-units-report', 'job-types-report', 'QC-report', 'repeats-report', 'materials-report'];
+        $billingRoutes = ['invoices-index', 'payments-index'];
+        $settingsRoutes = ['material-index', 'job-type-index', 'users-index', 'implants-index', 'tags-index', 'f-causes-index'];
+        $reportsExpanded = in_array($currentRoute, $reportsRoutes, true);
+        $billingExpanded = in_array($currentRoute, $billingRoutes, true);
+        $settingsExpanded = in_array($currentRoute, $settingsRoutes, true);
+        $showWorkspace = $canAccessSidebar(103)
+            || $canAccessSidebar(113)
+            || $canAccessSidebar(109)
+            || $canAccessSidebar(107);
+        $showOverview = $canAccessSidebar(123) || $canAccessSidebar(106);
+        $showBilling = $canAccessSidebar(104) || $canAccessSidebar(121);
+        $showManagement = $canAccessSidebar(120) || $showBilling || (bool) ($sidebarUser->is_admin ?? false);
+        $ui = trans('ui.dom');
+    @endphp
+    <div class="korvion-sidebar-brand">
+        <a class="korvion-sidebar-logo" href="{{ $isPlatformAdminPage ? route('system.tenants.index') : route('home') }}"
+            aria-label="{{ $isPlatformAdminPage ? 'Platform administration' : $sidebarBrandName . ' home' }}">
+            @if ($isPlatformAdminPage)
+                <strong style="line-height:1.25;" class="su-0c4c804e40">Platform<br>Administration</strong>
+            @else
+                <img class="korvion-sidebar-logo-full{{ !empty($brandingSidebarLogoForceWhite) ? ' korvion-sidebar-logo-full--white' : '' }}{{ str_contains($sidebarBrandMark, 'images/brands/solent/') ? ' korvion-sidebar-logo-full--solent' : '' }}" src="{{ $sidebarBrandMark }}" alt="{{ $sidebarBrandName }} sidebar logo" onerror="this.onerror=null;this.src='{{ $sidebarBrandMarkFallback }}';">
+            @endif
+        </a>
+        <button type="button" class="solent-sidebar-close" aria-label="{{ $ui['Close menu'] ?? 'Close menu' }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+    </div>
+    <div class="sidebar-wrapper">
+        @if ($isPlatformAdminPage)
+            <ul class="nav solent-sidebar-nav">
+                <li class="solent-sidebar-section-label"><span>Platform</span></li>
+                <li class="{{ str_starts_with((string) $currentRoute, 'system.tenants.') ? 'active' : '' }}">
+                    <a href="{{ route('system.tenants.index') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'users'])</span>
+                        <span class="solent-sidebar-link-copy"><span>Tenants</span><small>Workspaces and provisioning</small></span>
+                    </a>
+                </li>
+                <li class="{{ str_starts_with((string) $currentRoute, 'system.databases.') ? 'active' : '' }}">
+                    <a href="{{ route('system.databases.index') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'database'])</span>
+                        <span class="solent-sidebar-link-copy"><span>Databases</span><small>Storage and table activity</small></span>
+                    </a>
+                </li>
+            </ul>
+        @else
+        @if ($canAccessSidebar(100))
+            <div class="solent-sidebar-quick-action{{ $currentRoute === 'new-case-view' ? ' active' : '' }}">
+                <a href="{{ route('new-case-view') }}">
+                    <span class="solent-sidebar-quick-action__icon">
+                        @include('layouts.navbars.partials.sidebar-icon', ['name' => 'plus-square'])
+                    </span>
+                    <span class="solent-sidebar-quick-action__copy">
+                        <strong>{{ $ui['Create new case'] ?? 'Create new case' }}</strong>
+                        <small>{{ $ui['Start a production order'] ?? 'Start a production order' }}</small>
+                    </span>
+                </a>
+            </div>
+        @endif
+        <ul class="nav solent-sidebar-nav">
+            @if ($showOverview)
+                <li class="solent-sidebar-section-label"><span>{{ $ui['Overview'] ?? 'Overview' }}</span></li>
+            @endif
+
+            @if ($canAccessSidebar(123))
+                <li class="{{ $currentRoute === 'home' ? 'active' : '' }}">
+                    <a href="{{ route('home') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'home'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Home'] ?? 'Home' }}</span><small>{{ $ui['Business snapshot'] ?? 'Business snapshot' }}</small></span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($canAccessSidebar(106))
+                <li class="{{ $currentRoute === 'admin-dashboard-v2' ? 'active' : '' }}">
+                    <a href="{{ route('admin-dashboard-v2') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'dashboard'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Operations'] ?? 'Operations' }}</span><small>{{ $ui['Live production overview'] ?? 'Live production overview' }}</small></span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($showWorkspace)
+                <li class="solent-sidebar-divider" role="separator"></li>
+                <li class="solent-sidebar-section-label"><span>{{ $ui['Workspace'] ?? 'Workspace' }}</span></li>
+            @endif
+
+            @if ($canAccessSidebar(103))
+                <li class="{{ $currentRoute === 'cases-index' ? 'active' : '' }}">
+                    <a href="{{ route('cases-index') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'case'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Cases'] ?? 'Cases' }}</span><small>{{ $ui['Search and manage orders'] ?? 'Search and manage orders' }}</small></span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($canAccessSidebar(113))
+                <li class="{{ $currentRoute === 'view-cases-monitor' ? 'active' : '' }}">
+                    <a href="{{ route('view-cases-monitor') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'monitor'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Live monitor'] ?? 'Live monitor' }}</span><small>{{ $ui['Track active workflow'] ?? 'Track active workflow' }}</small></span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($canAccessSidebar(109))
+                <li class="{{ $currentRoute === 'delivery-schedule' ? 'active' : '' }}">
+                    <a href="{{ route('delivery-schedule') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'clock'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Deliveries'] ?? 'Deliveries' }}</span><small>{{ $ui['Schedule and dispatch'] ?? 'Schedule and dispatch' }}</small></span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($canAccessSidebar(107))
+                <li class="{{ $currentRoute === 'clients-index' ? 'active' : '' }}">
+                    <a href="{{ route('clients-index') }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'users'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Clients'] ?? 'Clients' }}</span><small>{{ $ui['Doctors and clinics'] ?? 'Doctors and clinics' }}</small></span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($showWorkspace)
+                <li>
+                    <a href="#" class="solent-sidebar-disabled-link" aria-disabled="true" tabindex="-1" onclick="return false;">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'boxes'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Stock'] ?? 'Stock' }}</span><small>{{ $ui['Inventory tracking'] ?? 'Inventory tracking' }}</small></span>
+                        <span class="solent-sidebar-soon-badge">soon</span>
+                    </a>
+                </li>
+            @endif
+
+            @if ($showManagement)
+                <li class="solent-sidebar-divider" role="separator"></li>
+                <li class="solent-sidebar-section-label"><span>{{ $ui['Management'] ?? 'Management' }}</span></li>
+            @endif
+
+            @if ($canAccessSidebar(120))
+                <li class="{{ $reportsExpanded ? 'active' : '' }}">
+                    <a class="solent-sidebar-collapse-toggle" data-toggle="collapse" href="#sidebarReports"
+                        aria-controls="sidebarReports" aria-expanded="{{ $reportsExpanded ? 'true' : 'false' }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'chart'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Reports'] ?? 'Reports' }}</span><small>{{ $ui['Performance insights'] ?? 'Performance insights' }}</small></span>
+                        <b class="caret"></b>
+                    </a>
+                    <div class="collapse{{ $reportsExpanded ? ' show' : '' }}" id="sidebarReports">
+                        <ul class="nav solent-sidebar-submenu">
+                            <li class="{{ $currentRoute === 'num-of-units-report' ? 'active' : '' }}">
+                                <a href="{{ route('num-of-units-report') }}">
+                                    <span>{{ $ui['Units Summary'] ?? 'Units Summary' }}</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'job-types-report' ? 'active' : '' }}">
+                                <a href="{{ route('job-types-report') }}">
+                                    <span>Job Mix</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'QC-report' ? 'active' : '' }}">
+                                <a href="{{ route('QC-report') }}">
+                                    <span>{{ $ui['QC Summary'] ?? 'QC Summary' }}</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'repeats-report' ? 'active' : '' }}">
+                                <a href="{{ route('repeats-report') }}">
+                                    <span>{{ $ui['Remakes'] ?? 'Remakes' }}</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'materials-report' ? 'active' : '' }}">
+                                <a href="{{ route('materials-report') }}">
+                                    <span>Materials Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+            @if ($showBilling)
+                <li class="{{ $billingExpanded ? 'active' : '' }}">
+                    <a class="solent-sidebar-collapse-toggle" data-toggle="collapse" href="#sidebarBilling"
+                        aria-controls="sidebarBilling" aria-expanded="{{ $billingExpanded ? 'true' : 'false' }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'billing'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Billing'] ?? 'Billing' }}</span><small>{{ $ui['Invoices and payments'] ?? 'Invoices and payments' }}</small></span>
+                        <b class="caret"></b>
+                    </a>
+                    <div class="collapse{{ $billingExpanded ? ' show' : '' }}" id="sidebarBilling">
+                        <ul class="nav solent-sidebar-submenu">
+                            @if ($canAccessSidebar(104))
+                                <li class="{{ $currentRoute === 'invoices-index' ? 'active' : '' }}">
+                                    <a href="{{ route('invoices-index') }}">
+                                        <span>{{ $ui['Invoices'] ?? 'Invoices' }}</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if ($canAccessSidebar(121))
+                                <li class="{{ $currentRoute === 'payments-index' ? 'active' : '' }}">
+                                    <a href="{{ route('payments-index') }}">
+                                        <span>{{ $ui['Payments'] ?? 'Payments' }}</span>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+            @if ($sidebarUser->is_admin)
+                <li class="{{ $settingsExpanded ? 'active' : '' }}">
+                    <a class="solent-sidebar-collapse-toggle" data-toggle="collapse" href="#sidebarSettings"
+                        aria-controls="sidebarSettings" aria-expanded="{{ $settingsExpanded ? 'true' : 'false' }}">
+                        <span class="solent-sidebar-icon-shell">@include('layouts.navbars.partials.sidebar-icon', ['name' => 'settings'])</span>
+                        <span class="solent-sidebar-link-copy"><span>{{ $ui['Configuration'] ?? 'Configuration' }}</span><small>{{ $ui['Lab setup and access'] ?? 'Lab setup and access' }}</small></span>
+                        <b class="caret"></b>
+                    </a>
+                    <div class="collapse{{ $settingsExpanded ? ' show' : '' }}" id="sidebarSettings">
+                        <ul class="nav solent-sidebar-submenu">
+                            <li class="{{ $currentRoute === 'material-index' ? 'active' : '' }}">
+                                <a href="{{ route('material-index') }}">
+                                    <span>Materials</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'job-type-index' ? 'active' : '' }}">
+                                <a href="{{ route('job-type-index') }}">
+                                    <span>Job Types</span>
+                                </a>
+                            </li>
+                            @unless ($hideUsersSidebar)
+                                <li class="{{ $currentRoute === 'users-index' ? 'active' : '' }}">
+                                    <a href="{{ route('users-index') }}">
+                                        <span>{{ $ui['Users'] ?? 'Users' }}</span>
+                                    </a>
+                                </li>
+                            @endunless
+                            <li class="{{ $currentRoute === 'implants-index' ? 'active' : '' }}">
+                                <a href="{{ route('implants-index') }}">
+                                    <span>{{ $ui['Implants'] ?? 'Implants' }}</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'tags-index' ? 'active' : '' }}">
+                                <a href="{{ route('tags-index') }}">
+                                    <span>{{ $ui['Tags'] ?? 'Tags' }}</span>
+                                </a>
+                            </li>
+                            <li class="{{ $currentRoute === 'f-causes-index' ? 'active' : '' }}">
+                                <a href="{{ route('f-causes-index') }}">
+                                    <span>{{ $ui['Failure Reasons'] ?? 'Failure Reasons' }}</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+        </ul>
+        @endif
+    </div>
+    <div class="solent-sidebar-account">
+        <div class="dropup">
+            <a href="#" class="dropdown-toggle solent-sidebar-profile" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <span class="solent-sidebar-profile__avatar" aria-hidden="true">{{ $sidebarProfileInitials }}</span>
+                <span class="solent-sidebar-profile__meta">
+                    <span class="solent-sidebar-profile__name">{{ $sidebarProfileName }}</span>
+                    <span class="solent-sidebar-profile__role">{{ $sidebarProfileRole }}</span>
+                </span>
+
+            </a>
+            <ul class="dropdown-menu">
+                <li class="solent-sidebar-language-menu-item">
+                    <x-language-switcher class="solent-sidebar-language" />
+                </li>
+                <li>
+                    <a href="{{ route('logout') }}" class="dropdown-item"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">{{ $ui['Log out'] ?? 'Log out' }}</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

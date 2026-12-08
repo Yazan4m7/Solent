@@ -9,7 +9,7 @@
     <x-page-header :title="$casesUi['Cases List'] ?? 'Cases List'"
         :subtitle="app()->getLocale() === 'ar' ? 'ابحث عن الحالات وتابع مراحل الإنتاج.' : 'Find cases and review their production status.'">
         @if (!isset($trashedCases) && !isset($isSearchResults) && (Auth::user()->is_admin || ($permissions && $permissions->contains('permission_id', 100))))
-            <a href="{{ route('new-case-view') }}" class="btn btn-primary cases-desktop-create">
+            <a href="{{ route('new-case-view') }}" class="btn btn-primary">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i> {{ $casesUi['Create new case'] ?? 'Create new case' }}
             </a>
         @endif
@@ -26,7 +26,23 @@
         </section>
     @endif
     @unless (isset($trashedCases))
-        <p class="solent-filter-context cases-desktop-summary">{{ __('workspace.' . (isset($isSearchResults) ? 'search_filtered' : 'case_filtered')) }}</p>
+        @php
+            $listedCases = $cases instanceof \Illuminate\Pagination\AbstractPaginator ? $cases->getCollection() : collect($cases);
+            $openCount = $listedCases->filter(fn ($entry) => !$entry->actual_delivery_date)->count();
+            $deliveredCount = $listedCases->count() - $openCount;
+            $now = now()->format('Y-m-d H:i:s');
+            $overdueCount = $listedCases->filter(fn ($entry) => !$entry->actual_delivery_date
+                && $entry->getRawOriginal('initial_delivery_date') && $entry->getRawOriginal('initial_delivery_date') < $now)->count();
+        @endphp
+        <div class="solent-metrics">
+            <x-metric-box :label="__('workspace.total_cases')" :value="$listedCases->count()" icon="fa-solid fa-briefcase" />
+            <x-metric-box :label="__('workspace.open_cases')" :value="$openCount" icon="fa-regular fa-folder-open" />
+            <x-metric-box :label="__('workspace.overdue')" :value="$overdueCount" :bad="$overdueCount > 0" icon="fa-regular fa-clock" />
+            <x-metric-box :label="__('workspace.delivered')" :value="$deliveredCount" icon="fa-solid fa-circle-check"
+                :progress="$listedCases->isNotEmpty() ? round($deliveredCount / $listedCases->count() * 100) : 0"
+                :caption="__('workspace.delivery_progress')" />
+        </div>
+        <p class="solent-filter-context">{{ __('workspace.' . (isset($isSearchResults) ? 'search_filtered' : 'case_filtered')) }}</p>
     @endunless
     @if(!isset($isSearchResults))
         @if(!isset($trashedCases))
@@ -91,6 +107,41 @@
                                             <i class="fas fa-search mr-1"></i> Apply Filters
                                         </button>
                                     </div>
+
+                                </div>
+
+                                <!-- Second row for additional filters and actions -->
+                                <div class="row cases-filter-actions" style="padding-bottom:0;">
+                                    <!-- Actions aligned to the right -->
+                                    <div class="col-md-6 col-12 mb-3 text-right cases-filter-tools">
+                                        <div class="btn-group" role="group" aria-label="Table actions">
+                                            <!-- Show/Hide columns button -->
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                                        id="dropdownMenuButton" data-toggle="dropdown"
+                                                        data-boundary="viewport" data-display="static"
+                                                        aria-label="{{ $casesUi['Columns'] ?? 'Columns' }}"
+                                                        title="{{ $casesUi['Columns'] ?? 'Columns' }}"
+                                                        aria-haspopup="true"
+                                                        aria-expanded="false">
+                                                    <i class="fas fa-columns" aria-hidden="true"></i> <span>{{ $casesUi['Columns'] ?? 'Columns' }}</span>
+                                                </button>
+                                                <div class="dropdown-menu dropdown-menu-right cases-columns-menu" aria-labelledby="dropdownMenuButton">
+                                                    @foreach (['ID', 'Case ID', 'Doctor', 'Patient name', 'Initial Deli. Date', 'Delivered', 'Status', 'Tags', 'Date Created'] as $column => $label)
+                                                        <label class="toggle-vis dropdown-item" data-column="{{ $column }}">
+                                                            <input type="checkbox" class="form-check-input">
+                                                            {{ $casesUi[$label] ?? $label }}
+                                                        </label>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Trash icon button - now separate from the columns button -->
+                                        <a href="{{route('deleted-cases')}}" class="btn btn-outline-danger solent-filter-nav">
+                                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i> <span>{{ $casesUi['Deleted'] ?? 'Deleted' }}</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -99,39 +150,6 @@
                     <div class="container full-width list-results-shell cases-results solent-table-frame">
                         <div class="row" style="justify-content: flex-end;">
                             <div class="col-12">
-                                @if (!isset($isSearchResults) && !isset($trashedCases))
-                                    <div class="cases-filter-actions">
-                                        <div class="cases-filter-tools">
-                                            <div class="btn-group" role="group" aria-label="Table actions">
-                                                <!-- Show/Hide columns button -->
-                                                <div class="btn-group" role="group">
-                                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button"
-                                                            id="dropdownMenuButton" data-toggle="dropdown"
-                                                            data-boundary="viewport" data-display="static"
-                                                            aria-label="{{ $casesUi['Columns'] ?? 'Columns' }}"
-                                                            title="{{ $casesUi['Columns'] ?? 'Columns' }}"
-                                                            aria-haspopup="true"
-                                                            aria-expanded="false">
-                                                        <i class="fas fa-columns" aria-hidden="true"></i>
-                                                    </button>
-                                                    <div class="dropdown-menu dropdown-menu-right cases-columns-menu" aria-labelledby="dropdownMenuButton">
-                                                        @foreach (['ID', 'Case ID', 'Doctor', 'Patient name', 'Initial Deli. Date', 'Delivered', 'Status', 'Tags', 'Date Created'] as $column => $label)
-                                                            <label class="toggle-vis dropdown-item" data-column="{{ $column }}">
-                                                                <input type="checkbox" class="form-check-input">
-                                                                {{ $casesUi[$label] ?? $label }}
-                                                            </label>
-                                                        @endforeach
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <a href="{{route('deleted-cases')}}" class="btn btn-outline-secondary solent-filter-nav"
-                                                aria-label="{{ $casesUi['Deleted'] ?? 'Deleted cases' }}" title="{{ $casesUi['Deleted'] ?? 'Deleted cases' }}">
-                                                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                @endif
                                 <table id="casesTable"
                                        class="table-striped compact sunriseTable solent-monitor-table"
                                        role="grid"
@@ -500,19 +518,18 @@
                                 "lengthChange": true,
                                 "autoWidth": false,
                                 "responsive": false,
-                                "dom": "<'solent-datatable-toolbar'<'solent-cases-toolbar-actions'>f>r<'solent-table-scroll't><'solent-datatable-foot'lip>",
+                                "dom": "<'solent-datatable-toolbar'lf>r<'solent-table-scroll't><'solent-datatable-foot'ip>",
                                 "initComplete": function () {
                                     const table = this.api();
-                                    const container = table.table().container();
-                                    const actions = container.closest('.cases-results').querySelector('.cases-filter-actions');
+                                    const actions = document.querySelector('.cases-filter-actions');
                                     if (!actions) return;
-
-                                    container.querySelector('.solent-cases-toolbar-actions').append(actions);
 
                                     actions.querySelectorAll('.toggle-vis').forEach(option => {
                                         const checkbox = option.querySelector('input[type="checkbox"]');
                                         checkbox.checked = table.column(Number(option.dataset.column)).visible();
                                     });
+
+                                    actions.querySelector('.cases-columns-menu').addEventListener('click', event => event.stopPropagation());
 
                                     actions.addEventListener('change', event => {
                                         const option = event.target.closest('.toggle-vis');

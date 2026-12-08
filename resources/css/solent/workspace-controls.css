@@ -36,11 +36,19 @@ body.solent-theme .solent-account-menu .solent-account-menu__row { display: grid
 .solent-language-segments [aria-current="true"] { background: var(--primary-fill); color: var(--on-primary) !important; }
 body.solent-theme .solent-account-menu .solent-account-menu__logout { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-control); color: var(--danger) !important; }
 .solent-workspace-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 24px 0; padding: 12px 0 16px; border-block-start: 1px solid var(--border); color: var(--text-2); font-size: 12px; }
+.solent-workspace-footer button { font: inherit; color: var(--accent); padding: 5px 10px; margin-inline-end: 53px; border: 0; background: transparent; cursor: pointer; }
 body[data-theme-screens~="layouts-app"]:has(.solent-workspace-footer) > footer .copyright { display: none; }
+.solent-help { position: fixed; inset-inline-end: 18px; inset-block-end: 18px; z-index: 1021; }
+.solent-help summary { display: grid; place-items: center; inline-size: 46px; block-size: 46px; list-style: none; color: var(--on-primary); background: var(--primary-fill); border: 1px solid var(--primary-fill); border-radius: 50%; cursor: pointer; font-size: 17px; box-shadow: var(--panel-shadow); }
+.solent-help summary::-webkit-details-marker { display: none; }
+.solent-help__panel { position: absolute; inset-inline-end: 0; inset-block-end: 54px; display: grid; gap: 8px; inline-size: min(280px, calc(100vw - 36px)); padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); box-shadow: var(--panel-shadow); }
+.solent-help__panel p { margin: 0; color: var(--text-2); }
+.solent-help__panel a { overflow-wrap: anywhere; }
 @media (max-width: 575.98px) {
     .solent-search-shortcut { display: none; }
     .solent-sidebar-controls button { min-block-size: 44px; }
     .solent-workspace-footer { margin-inline: 14px; }
+    .solent-help { inset-inline-end: 12px; inset-block-end: 12px; }
 }
 
 .solent-flash-stack {

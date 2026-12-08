@@ -3,6 +3,7 @@
 namespace App\Modules\Stock\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Stock\StockAccess;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -56,7 +57,14 @@ class StockController extends Controller
         $item = DB::table('solent_stock_materials')->find($material);
         abort_if($item === null, 404);
 
-        return view('stock::material', ['material' => $item, 'requestId' => (string) Str::uuid()]);
+        $hasSuppliers = StockAccess::suppliersInstalled();
+
+        return view('stock::material', [
+            'material' => $item,
+            'requestId' => (string) Str::uuid(),
+            'suppliers' => $hasSuppliers ? DB::table('solent_stock_suppliers')->orderBy('name')->get(['id', 'name']) : null,
+            'movements' => $this->movementQuery($hasSuppliers)->where('stock_material_id', $material)->paginate(15),
+        ]);
     }
 
     public function recordMovement(Request $request, int $material)
@@ -67,11 +75,18 @@ class StockController extends Controller
                 '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9', '٫' => '.',
             ])]);
         }
+        $hasSuppliers = StockAccess::suppliersInstalled();
         $data = $request->validate([
             'type' => ['required', 'in:receive,issue'],
             'quantity' => ['required', 'regex:/\A[0-9]{1,9}(?:[.,][0-9]{1,3})?\z/'],
             'notes' => ['nullable', 'string', 'max:500'],
             'request_id' => ['required', 'uuid'],
+            'stock_supplier_id' => $hasSuppliers
+                ? ['nullable', 'prohibited_unless:type,receive', 'integer', 'exists:solent_stock_suppliers,id']
+                : ['prohibited'],
+            'receipt_reference' => $hasSuppliers
+                ? ['nullable', 'prohibited_unless:type,receive', 'string', 'max:80']
+                : ['prohibited'],
         ], ['quantity.regex' => __('stock.invalid_quantity')]);
 
         // The Stock system tracks quantities in thousandths to avoid floating-point drift.
@@ -83,16 +98,25 @@ class StockController extends Controller
 
         $userId = (int) $request->user()->getAuthIdentifier();
         $notes = $data['notes'] ?? null;
+        $receipt = $hasSuppliers ? [
+            'stock_supplier_id' => isset($data['stock_supplier_id']) ? (int) $data['stock_supplier_id'] : null,
+            'receipt_reference' => $data['receipt_reference'] ?? null,
+        ] : [];
 
-        DB::transaction(function () use ($material, $data, $quantity, $userId, $notes): void {
+        DB::transaction(function () use ($material, $data, $quantity, $userId, $notes, $receipt): void {
             $item = DB::table('solent_stock_materials')->where('id', $material)->lockForUpdate()->first();
             abort_if($item === null, 404);
 
             $previous = DB::table('solent_stock_movements')
                 ->where('stock_material_id', $item->id)->where('request_id', $data['request_id'])->first();
             if ($previous) {
+                $previousReceipt = $receipt
+                    ? DB::table('solent_stock_receipts')->where('stock_movement_id', $previous->id)->first()
+                    : null;
                 if ($previous->type !== $data['type'] || (int) $previous->quantity !== $quantity
-                    || (int) $previous->user_id !== $userId || $previous->notes !== $notes) {
+                    || (int) $previous->user_id !== $userId || $previous->notes !== $notes
+                    || ($receipt && ((int) ($previousReceipt->stock_supplier_id ?? 0) !== (int) $receipt['stock_supplier_id']
+                        || ($previousReceipt->receipt_reference ?? null) !== $receipt['receipt_reference']))) {
                     throw ValidationException::withMessages(['quantity' => __('stock.movement_already_saved')]);
                 }
 
@@ -106,7 +130,7 @@ class StockController extends Controller
 
             $now = now();
             DB::table('solent_stock_materials')->where('id', $item->id)->update(['quantity' => $balance, 'updated_at' => $now]);
-            DB::table('solent_stock_movements')->insert([
+            $movementId = DB::table('solent_stock_movements')->insertGetId([
                 'stock_material_id' => $item->id,
                 'user_id' => $userId,
                 'type' => $data['type'],
@@ -115,6 +139,9 @@ class StockController extends Controller
                 'request_id' => $data['request_id'],
                 'created_at' => $now,
             ]);
+            if (($receipt['stock_supplier_id'] ?? null) !== null || ($receipt['receipt_reference'] ?? null) !== null) {
+                DB::table('solent_stock_receipts')->insert(['stock_movement_id' => $movementId] + $receipt);
+            }
         }, 3);
 
         return redirect()->route('stock.materials.show', $material)->with('status', __('stock.movement_saved'));
@@ -122,13 +149,54 @@ class StockController extends Controller
 
     public function movements()
     {
-        $movements = DB::table('solent_stock_movements')
+        return view('stock::movements', ['movements' => $this->movementQuery(StockAccess::suppliersInstalled())->paginate(25)]);
+    }
+
+    public function suppliers()
+    {
+        abort_unless(StockAccess::suppliersInstalled(), 404);
+
+        return view('stock::suppliers', [
+            'suppliers' => DB::table('solent_stock_suppliers')->orderBy('name')->orderBy('id')->paginate(25),
+        ]);
+    }
+
+    public function storeSupplier(Request $request)
+    {
+        abort_unless(StockAccess::suppliersInstalled(), 404);
+        $supplier = $request->validate([
+            'name' => ['required', 'string', 'max:120', 'unique:solent_stock_suppliers,name'],
+            'phone' => ['nullable', 'string', 'max:32'],
+        ]);
+
+        try {
+            DB::table('solent_stock_suppliers')->insert($supplier + ['created_at' => now(), 'updated_at' => now()]);
+        } catch (QueryException $exception) {
+            if ((string) $exception->getCode() !== '23000'
+                || ! DB::table('solent_stock_suppliers')->where('name', $supplier['name'])->exists()) {
+                throw $exception;
+            }
+
+            throw ValidationException::withMessages(['name' => __('validation.unique', ['attribute' => __('stock.supplier_name')])]);
+        }
+
+        return redirect()->route('stock.suppliers.index')->with('status', __('stock.supplier_created'));
+    }
+
+    private function movementQuery(bool $hasSuppliers)
+    {
+        $query = DB::table('solent_stock_movements')
             ->join('solent_stock_materials', 'solent_stock_materials.id', '=', 'solent_stock_movements.stock_material_id')
             ->leftJoin('users', 'users.id', '=', 'solent_stock_movements.user_id')
             ->select('solent_stock_movements.*', 'solent_stock_materials.name', 'solent_stock_materials.unit', 'users.username')
-            ->orderByDesc('solent_stock_movements.id')
-            ->paginate(25);
+            ->orderByDesc('solent_stock_movements.id');
 
-        return view('stock::movements', ['movements' => $movements]);
+        if ($hasSuppliers) {
+            $query->leftJoin('solent_stock_receipts', 'solent_stock_receipts.stock_movement_id', '=', 'solent_stock_movements.id')
+                ->leftJoin('solent_stock_suppliers', 'solent_stock_suppliers.id', '=', 'solent_stock_receipts.stock_supplier_id')
+                ->addSelect('solent_stock_suppliers.name as supplier_name', 'solent_stock_receipts.receipt_reference');
+        }
+
+        return $query;
     }
 }

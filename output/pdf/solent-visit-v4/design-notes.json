@@ -1,0 +1,12 @@
+{
+  "pages": 2,
+  "portal_login": "Original branded HTML/CSS visual concept; marketing artwork only",
+  "screens": {
+    "production": "ImageGen concept from prior revision",
+    "archive": "Existing demo case details and stage history",
+    "delivery": "User delivery schedule",
+    "figures": "User units summary report",
+    "accounts": "User account statement"
+  },
+  "footer": "Contact name, WhatsApp, QR, Korvion only"
+}

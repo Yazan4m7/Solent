@@ -1,0 +1,1978 @@
+[
+  {
+    "file": "app/Modules/Abutments/Resources/views/abutments/abutmentsDelivery.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 24,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 38
+  },
+  {
+    "file": "app/Modules/Abutments/Resources/views/abutments/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "app/Modules/Abutments/Resources/views/abutments/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Abutments/Resources/views/abutments/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 5
+  },
+  {
+    "file": "app/Modules/Accountant/Resources/views/accountant/deliveryCases-accountant.blade.php",
+    "active_candidate": false,
+    "style_blocks": 2,
+    "css_lines": 17,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 29
+  },
+  {
+    "file": "app/Modules/Admin/Resources/views/admin/intel_dashboard.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 25,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets') }}/css/intel-dashboard-css/vendors.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/app.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/reactions/reactions.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/fullcalendar/fullcalendar.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/jqvmap/jqvmap.bundle.css"
+    ],
+    "inline_styles": 20
+  },
+  {
+    "file": "app/Modules/Admin/Resources/views/admin/intel_dashboard2.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 25,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets') }}/css/intel-dashboard-css/vendors.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/app.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/reactions/reactions.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/fullcalendar/fullcalendar.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/jqvmap/jqvmap.bundle.css"
+    ],
+    "inline_styles": 20
+  },
+  {
+    "file": "app/Modules/Admin/Resources/views/admin/mobile-access-stats.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 15,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 13
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/admin-dashboardv2.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 1623,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 33
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 1237,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/jquery.imagesloader.css') }}",
+      "{{ asset('assets/css/elegant-dashboard.css') }}"
+    ],
+    "inline_styles": 48
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/dashboards-partials/active-table.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 15
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/dashboards-partials/js-scripts.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/dashboards-partials/tabs.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/dashboards-partials/waiting-table.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 3,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 15
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/edit-case.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 442,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css",
+      "{{ asset('assets/css/solent-case-workflows.css') }}?v={{ filemtime(public_path('assets/css/solent-case-workflows.css')) }}"
+    ],
+    "inline_styles": 110
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 222,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 19
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/invoice.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 210,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 8
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/partials/case-printing.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/partials/operations-view-toggle.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 40,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/partials/production-control-case-card.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/partials/production-control-details.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/production-control-v2.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/admin-production-control-v2.css') }}?v=20260901-4"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/rejected-cases.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 4,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 28
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/teeth.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 5,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "/css/bootstrap.min.css",
+      "/css/style.css"
+    ],
+    "inline_styles": 35
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/view-edit-case.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 10,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css"
+    ],
+    "inline_styles": 38
+  },
+  {
+    "file": "app/Modules/Cases/Resources/views/cases/viewOnly.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 284,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css",
+      "{{ asset('assets') }}/css/timeline.css"
+    ],
+    "inline_styles": 23
+  },
+  {
+    "file": "app/Modules/Clients/Resources/views/clients/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 6
+  },
+  {
+    "file": "app/Modules/Clients/Resources/views/clients/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 23,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 14
+  },
+  {
+    "file": "app/Modules/Clients/Resources/views/clients/invoice.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Clients/Resources/views/clients/statement.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 926,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 8
+  },
+  {
+    "file": "app/Modules/Clients/Resources/views/clients/view-edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Delivery/Resources/views/delivery/delivery-schedule.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Delivery/Resources/views/delivery/driver-dashboard.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 30,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 9
+  },
+  {
+    "file": "app/Modules/Delivery/Resources/views/delivery/my-collections.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 9
+  },
+  {
+    "file": "app/Modules/Delivery/Resources/views/delivery/receive-payment.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 28
+  },
+  {
+    "file": "app/Modules/Delivery/Resources/views/delivery/view-voucher.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 358,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 6
+  },
+  {
+    "file": "app/Modules/Devices/Resources/views/devices/create.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 8,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 5
+  },
+  {
+    "file": "app/Modules/Devices/Resources/views/devices/edit.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Devices/Resources/views/devices/edit2.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 7,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Devices/Resources/views/devices/index.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 9
+  },
+  {
+    "file": "app/Modules/Documentation/Resources/views/documentation/features.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 69,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/causes/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/causes/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/causes/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 5
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/modify-case.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 39,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css"
+    ],
+    "inline_styles": 112
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/redo-case.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 39,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css"
+    ],
+    "inline_styles": 115
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/reject-case.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 40,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css"
+    ],
+    "inline_styles": 61
+  },
+  {
+    "file": "app/Modules/Failures/Resources/views/failures/repeat-case.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 39,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css",
+      "{{ asset('assets/css/solent-case-workflows.css') }}"
+    ],
+    "inline_styles": 105
+  },
+  {
+    "file": "app/Modules/Implants/Resources/views/implants/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "app/Modules/Implants/Resources/views/implants/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Implants/Resources/views/implants/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 5
+  },
+  {
+    "file": "app/Modules/JobTypes/Resources/views/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/JobTypes/Resources/views/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/JobTypes/Resources/views/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 6
+  },
+  {
+    "file": "app/Modules/Labs/Resources/views/labs/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Labs/Resources/views/labs/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Labs/Resources/views/labs/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 16
+  },
+  {
+    "file": "app/Modules/Materials/Resources/views/_form-script.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Materials/Resources/views/_form-styles.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 484,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Materials/Resources/views/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Materials/Resources/views/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Materials/Resources/views/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 8
+  },
+  {
+    "file": "app/Modules/Media/Resources/views/media/create.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Media/Resources/views/media/index.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/icons.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/map.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/maps.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/notifications.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/rtl.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://use.fontawesome.com/releases/v5.0.6/css/all.css",
+      "{{ asset('white') }}/css/nucleo-icons.css",
+      "{{ asset('white') }}/css/white-dashboard.css?v=1.0.0",
+      "https://cdnjs.cloudflare.com/ajax/libs/bootstrap-rtl/3.4.0/css/bootstrap-rtl.css",
+      "{{ asset('white') }}/demo/demo.css"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/table_list.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/tables.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/typography.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Pages/Resources/views/pages/upgrade.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Portal/Resources/views/portal/dashboard.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "app/Modules/Portal/Resources/views/portal/login.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Profile/Resources/views/profile/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/case-materials-report.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/implants.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 77,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/picker.css')}}"
+    ],
+    "inline_styles": 5
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/jobTypes.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 77,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/picker.css')}}"
+    ],
+    "inline_styles": 4
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/numOfUnits.blade.php",
+    "active_candidate": true,
+    "style_blocks": 2,
+    "css_lines": 69,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/picker.css')}}"
+    ],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/partials/report-header.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/partials/report-range.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/partials/report-section-heading.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/partials/report-ui.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 914,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/QC.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 80,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/picker.css')}}"
+    ],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Reports/Resources/views/reports/repeats.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 78,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/picker.css')}}"
+    ],
+    "inline_styles": 4
+  },
+  {
+    "file": "app/Modules/Tags/Resources/views/tags/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 2,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/fontawesome-browser.css')}}"
+    ],
+    "inline_styles": 2
+  },
+  {
+    "file": "app/Modules/Tags/Resources/views/tags/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 2,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/fontawesome-browser.css')}}"
+    ],
+    "inline_styles": 3
+  },
+  {
+    "file": "app/Modules/Tags/Resources/views/tags/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 8
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/_access-script.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/_form-styles.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 405,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/_permissions-box.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/compnants.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 11
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/edit.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 7
+  },
+  {
+    "file": "app/Modules/Users/Resources/views/users/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 10
+  },
+  {
+    "file": "resources/views/admin-dashboardv2.blade.php",
+    "active_candidate": false,
+    "style_blocks": 4,
+    "css_lines": 733,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css",
+      "{{ asset('assets') }}/css/ysh-custom-css/dialog.css",
+      "{{ asset('assets') }}/css/ysh-custom-css/OperationsDashboardStyling.css",
+      "{{ asset('assets') }}/css/active-cases.css",
+      "{{ asset('assets') }}/css/waiting-dialog.css",
+      "{{ asset('assets') }}/css/v3styles.css",
+      "{{ asset('assets') }}/css/ysh-custom-css/OperationsDashboardStyling.css"
+    ],
+    "inline_styles": 47
+  },
+  {
+    "file": "resources/views/alerts/error_self_update.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/alerts/errors.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/alerts/feedback.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/alerts/migrations_check.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/alerts/success.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/login.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/rtl.css') }}",
+      "{{ asset('assets/css/site-typography.css') }}",
+      "{{ asset(mix('assets/css/solent-theme.css')) }}"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/passwords/confirm.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/passwords/email.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/passwords/reset.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/platform-login.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/site-typography.css') }}",
+      "{{ asset(mix('assets/css/solent-theme.css')) }}"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/register.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/auth/verify.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/blank.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets') }}/css/blank_page_style.css"
+    ],
+    "inline_styles": 2
+  },
+  {
+    "file": "resources/views/components/active-2steps.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 275,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "resources/views/components/active-box-inline.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/active-cases-dialog.blade.php",
+    "active_candidate": false,
+    "style_blocks": 2,
+    "css_lines": 672,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/components/adminhth/dashboard.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/adminhth/intel_dashboard.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 25,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets') }}/css/intel-dashboard-css/vendors.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/app.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/reactions/reactions.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/fullcalendar/fullcalendar.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/jqvmap/jqvmap.bundle.css"
+    ],
+    "inline_styles": 20
+  },
+  {
+    "file": "resources/views/components/adminhth/intel_dashboard2.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 25,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets') }}/css/intel-dashboard-css/vendors.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/app.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/reactions/reactions.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/fullcalendar/fullcalendar.bundle.css",
+      "{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/jqvmap/jqvmap.bundle.css"
+    ],
+    "inline_styles": 20
+  },
+  {
+    "file": "resources/views/components/adminhth/mobile-access-stats.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 15,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 13
+  },
+  {
+    "file": "resources/views/components/blackbox-dialog.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/devices-block.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/components/expandable-build-tile.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 259,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/i18n-assets.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/rtl.css') }}",
+      "{{ asset('assets/css/site-typography.css') }}"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/language-switcher.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/partiels/caseActionsModal.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/partiels/caseSlidePanel.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 7
+  },
+  {
+    "file": "resources/views/components/partiels/expandable-build-tile.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 259,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/partiels/operationsCaseSlidePanel.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/partiels/weather-widget.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 127,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/processing-overlay.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/components/sintering-cases-list.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 593,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    ],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/components/user-image-picker.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 87,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "resources/views/components/waiting-3dprinting-dialog.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "resources/views/components/waiting-delivery-dialog.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/components/waiting-dialog.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/components/waiting-employee-dialog.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/dashboard.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 4,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/elegant-dashboard.css') }}"
+    ],
+    "inline_styles": 3
+  },
+  {
+    "file": "resources/views/dashboards-partials/active-table.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 15
+  },
+  {
+    "file": "resources/views/dashboards-partials/js-scripts.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/dashboards-partials/tabs.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/dashboards-partials/waiting-table.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 17
+  },
+  {
+    "file": "resources/views/edit-case.blade.php",
+    "active_candidate": false,
+    "style_blocks": 2,
+    "css_lines": 77,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css"
+    ],
+    "inline_styles": 120
+  },
+  {
+    "file": "resources/views/errors/domain-selection.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 169,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/errors/generic.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 67,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/errors/generic_rename_me.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 67,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/errors/maintenance.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 80,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/errors/tenant-demo-unavailable.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "resources/views/errors/tenant-status.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 26,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/create-invoice.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 5,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/defaultScreen.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 106,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 16
+  },
+  {
+    "file": "resources/views/generic/emp-cases-v2.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/employee-production-board-v2.css') }}?v=20260823-2"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/emp-cases.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 18,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 24
+  },
+  {
+    "file": "resources/views/generic/employee-production-board-v2/_board.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/employee-production-board-v2/_case-card.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/employee-production-board-v2/_sheet-content.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/employee-production-board-v2/_sheet.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/generic/invoice-view.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 431,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [],
+    "inline_styles": 21
+  },
+  {
+    "file": "resources/views/generic/invoices-list.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 140,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 4
+  },
+  {
+    "file": "resources/views/generic/oops.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 98,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/generic/payment-invoice.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 363,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [],
+    "inline_styles": 17
+  },
+  {
+    "file": "resources/views/generic/payments-list.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 24
+  },
+  {
+    "file": "resources/views/generic/screen.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 250,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 7
+  },
+  {
+    "file": "resources/views/generic/screenFourBoxes1Column.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 106,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 16
+  },
+  {
+    "file": "resources/views/generic/screenThreeColumns.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 106,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 16
+  },
+  {
+    "file": "resources/views/home.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 43,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layout/mainlayout.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 2,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "resources/views/layout/mainlayout_blank.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/layout/mainlayoutNoCSS.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layout/partials/footer-scripts.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 52,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [],
+    "inline_styles": 21
+  },
+  {
+    "file": "resources/views/layout/partials/footer.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layout/partials/head.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 78,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css",
+      "https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css",
+      "{{asset('https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css')}}",
+      "{{asset('https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css')}}",
+      "{{asset('assets/css/fontawesome-iconpicker.css')}}",
+      "{{asset('assets/css/jquery.datetimepicker.min.css')}}",
+      "{{asset('assets/css/sweetalert2.min.css')}}",
+      "{{asset('assets/css/slidebars.min.css')}}",
+      "{{asset('assets/css/icons.css')}}",
+      "{{asset('assets/icons/css/themify-icons.css')}}",
+      "{{asset('assets/css/menu.css')}}",
+      "{{asset('assets/css/style.css')}}",
+      "{{ asset('assets/css/site-typography.css') }}"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layout/partials/header.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layout/partials/nav.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layout/partials/sigmaSidebar.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/bootstrap.min.css')}}",
+      "{{asset('assets/css/slidebars.min.css')}}",
+      "{{asset('assets/css/icons.css')}}",
+      "{{asset('assets/css/menu.css')}}",
+      "{{asset('assets/css/style.css')}}"
+    ],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/layouts/app.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 43,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css",
+      "https://use.fontawesome.com/releases/v5.0.6/css/all.css",
+      "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css",
+      "https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css",
+      "{{ asset('assets/css/jquery.datetimepicker.min.css') }}",
+      "//cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css",
+      "//cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css",
+      "https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css",
+      "{{ asset('assets') }}/css/sweetalert2.min.css",
+      "{{ asset('assets') }}/css/white-dashboard.css",
+      "{{ asset('assets') }}/css/theme.css",
+      "{{ asset('assets') }}/css/nucleo-icons.css",
+      "{{ asset('assets') }}/css/callouts.css",
+      "{{ asset('assets') }}/css/ysh-custom-css/dialog.css",
+      "{{ asset('assets') }}/css/custom-styling.css",
+      "{{ asset('css') }}/georgia-font.css",
+      "{{ asset('css/ysh-custom-css/machine-images.css') }}",
+      "{{ asset('assets/css/brand-overrides.css') }}",
+      "{{ asset('assets') }}/css/solent-demo.css",
+      "{{ asset('assets/css/rtl.css') }}",
+      "{{ asset('assets/css/site-typography.css') }}?v=20260823-2",
+      "{{ asset('assets/css/solent-quick-nav.css') }}",
+      "{{ asset(mix('assets/css/solent-theme.css')) }}"
+    ],
+    "inline_styles": 5
+  },
+  {
+    "file": "resources/views/layouts/dynamicStyling.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 74,
+    "dynamic_style_blocks": 1,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layouts/footer.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 2
+  },
+  {
+    "file": "resources/views/layouts/navbars/leftsidebar.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/layouts/navbars/navbar.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layouts/navbars/navs/auth.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 555,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css"
+    ],
+    "inline_styles": 4
+  },
+  {
+    "file": "resources/views/layouts/navbars/navs/auth2.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 4
+  },
+  {
+    "file": "resources/views/layouts/navbars/navs/authBackup.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 3
+  },
+  {
+    "file": "resources/views/layouts/navbars/navs/guest.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/layouts/navbars/partials/sidebar-icon.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layouts/navbars/quicknav.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layouts/portal.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css",
+      "{{ asset('assets/css/site-typography.css') }}"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/layouts/print.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 12,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/original dashboard backup copy.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 4
+  },
+  {
+    "file": "resources/views/partials/jordan-dashboard-map.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 244,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/rejected-cases.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 4,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 28
+  },
+  {
+    "file": "resources/views/sysconfig.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 98,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/system/databases/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 421,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/system/tenants/create.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/system/tenants/index.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 31,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 4
+  },
+  {
+    "file": "resources/views/system/tenants/logo.blade.php",
+    "active_candidate": true,
+    "style_blocks": 1,
+    "css_lines": 297,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{ asset('assets/css/intel-dashboard-css/formplugins/cropperjs/cropper.css') }}"
+    ],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/system/tenants/show.blade.php",
+    "active_candidate": true,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/teeth.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 5,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "/css/bootstrap.min.css",
+      "/css/style.css"
+    ],
+    "inline_styles": 35
+  },
+  {
+    "file": "resources/views/test.blade.php",
+    "active_candidate": false,
+    "style_blocks": 2,
+    "css_lines": 119,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css",
+      "{{asset('https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css')}}"
+    ],
+    "inline_styles": 1
+  },
+  {
+    "file": "resources/views/test2.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  },
+  {
+    "file": "resources/views/viewOnly.blade.php",
+    "active_candidate": false,
+    "style_blocks": 1,
+    "css_lines": 28,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [
+      "{{asset('assets/css/lightgallery.css')}}",
+      "{{asset('assets/css/jquery.imagesloader.css')}}",
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css",
+      "https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css",
+      "{{ asset('assets') }}/css/timeline.css"
+    ],
+    "inline_styles": 32
+  },
+  {
+    "file": "resources/views/welcome.blade.php",
+    "active_candidate": false,
+    "style_blocks": 0,
+    "css_lines": 0,
+    "dynamic_style_blocks": 0,
+    "stylesheets": [],
+    "inline_styles": 0
+  }
+]

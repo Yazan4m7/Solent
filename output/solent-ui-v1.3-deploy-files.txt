@@ -1,0 +1,10 @@
+resources/css/solent/theme.css
+resources/css/solent/tokens.css
+resources/css/solent/theme-overrides.css
+public/assets/css/solent-theme.css
+public/assets/js/datePicker.js
+public/mix-manifest.json
+config/branding.php
+resources/views/layouts/footer.blade.php
+resources/views/layouts/navbars/leftsidebar.blade.php
+public/images/brands/solent/solent-sidebar.svg

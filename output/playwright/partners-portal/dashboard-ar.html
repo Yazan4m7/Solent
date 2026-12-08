@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fFaXekCeGzwHtn2ehrD8P4qDXAcuty3263p3qPps">
+    <title>Solent | بوابة العملاء</title>
+    <link rel="icon" href="http://127.0.0.1:8767/public/images/brands/solent/solent_icon_white.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --portal-ink: #163245;
+            --portal-primary: #2f617d;
+            --portal-muted: #64748b;
+            --portal-bg: #f4f6f8;
+            --portal-surface: #ffffff;
+            --portal-surface-soft: #f8fafc;
+            --portal-line: #e2e8f0;
+            --portal-soft: rgba(22, 50, 69, 0.06);
+            --portal-danger: #aa3f35;
+            --portal-success: #10b981;
+            --portal-warning: #f59e0b;
+            --portal-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            --portal-shadow-hover: 0 22px 48px rgba(15, 23, 42, 0.12);
+            --portal-radius: 12px;
+            --portal-radius-sm: 8px;
+            --portal-space: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', 'Inter', sans-serif;
+            color: var(--portal-ink);
+            background:
+                radial-gradient(circle at top right, rgba(22, 50, 69, 0.06), transparent 28%),
+                linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+            line-height: 1.6;
+            min-width: 320px;
+        }
+
+        body.portal-loading .portal-skeleton-block {
+            animation-play-state: running;
+            opacity: 1;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(47, 97, 125, 0.18);
+            outline-offset: 2px;
+        }
+
+        .portal-shell {
+            min-height: 100vh;
+        }
+
+        .portal-wrap {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid var(--portal-line);
+            border-radius: var(--portal-radius);
+            box-shadow: var(--portal-shadow);
+            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--portal-shadow-hover);
+            border-color: rgba(47, 97, 125, 0.18);
+        }
+
+        .portal-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--portal-ink);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .portal-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(22, 50, 69, 0.18);
+        }
+
+        .portal-button.secondary {
+            background: var(--portal-surface);
+            color: var(--portal-ink);
+            border: 1px solid var(--portal-line);
+            box-shadow: none;
+        }
+
+        .portal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: var(--portal-soft);
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .portal-badge.success {
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--portal-success);
+        }
+
+        .portal-badge.warn {
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--portal-warning);
+        }
+
+        .portal-badge.danger {
+            background: rgba(170, 63, 53, 0.12);
+            color: var(--portal-danger);
+        }
+
+        .portal-empty {
+            padding: 24px 0;
+            color: var(--portal-muted);
+            text-align: center;
+        }
+
+        .portal-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 48px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid var(--portal-line);
+            background: #fff;
+            color: var(--portal-ink);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .portal-input:focus {
+            border-color: rgba(47, 97, 125, 0.45);
+            box-shadow: 0 0 0 4px rgba(47, 97, 125, 0.12);
+            outline: none;
+        }
+
+        .portal-stack {
+            display: grid;
+            gap: var(--portal-space);
+        }
+
+        .portal-section-shell {
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 16px;
+            padding: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        .portal-data-text {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ltr-content {
+            direction: ltr;
+            unicode-bidi: plaintext;
+            text-align: left;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .portal-toast-area {
+            position: fixed;
+            top: 88px;
+            left: 16px;
+            right: 16px;
+            display: grid;
+            gap: 10px;
+            z-index: 1200;
+            pointer-events: none;
+        }
+
+        .portal-toast {
+            margin-inline-start: auto;
+            min-width: min(340px, 100%);
+            max-width: 420px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(22, 50, 69, 0.94);
+            color: #fff;
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .portal-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portal-toast.success {
+            background: rgba(16, 185, 129, 0.94);
+        }
+
+        .portal-toast.warn {
+            background: rgba(245, 158, 11, 0.96);
+            color: #1f2937;
+        }
+
+        .portal-pull-indicator {
+            position: fixed;
+            top: 16px;
+            right: 50%;
+            transform: translateX(50%) translateY(-140%);
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(22, 50, 69, 0.9);
+            color: #fff;
+            font-size: 0.85rem;
+            z-index: 1250;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+            opacity: 0;
+        }
+
+        .portal-pull-indicator.visible {
+            opacity: 1;
+            transform: translateX(50%) translateY(0);
+        }
+
+        .portal-skeleton-block {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(226, 232, 240, 0.8), rgba(241, 245, 249, 0.96), rgba(226, 232, 240, 0.8));
+            background-size: 200% 100%;
+            animation: portal-shimmer 1.4s linear infinite paused;
+            border-radius: 12px;
+        }
+
+        @keyframes  portal-shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .portal-wrap {
+                width: min(100% - 24px, 1180px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portal-wrap {
+                width: min(100% - 20px, 1180px);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .portal-toast-area {
+                top: 78px;
+                left: 12px;
+                right: 12px;
+            }
+
+            .portal-section-shell {
+                padding: 14px;
+            }
+        }
+    </style>
+        <style>
+        .dashboard {
+            padding: 12px 0 28px;
+        }
+
+        .dashboard-shell {
+            display: grid;
+            gap: 16px;
+            background: #3e688040;
+            padding: 16px;
+            border-radius: 1%;
+            box-shadow: inset -18px 20px 103px 12px rgb(29 67 90 / 14%);
+        }
+
+        .portal-data-text {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+        .balance-top{
+            justify-content: flex-start;
+        }
+
+        .header {
+            position: relative;
+            top: auto;
+            z-index: 1;
+            padding: 10px 14px;
+            background: rgba(248, 250, 252, 0.92);
+            border: 1px solid rgba(226, 232, 240, 0.92);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-main {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            direction: ltr;
+        }
+
+        .logout-form {
+            display: flex;
+            align-items: center;
+        }
+
+        .logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 12px;
+            border: 1px solid var(--portal-line);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--portal-ink);
+            cursor: pointer;
+        }
+
+        .logout svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .header-copy {
+            display: grid;
+            gap: 6px;
+            direction: rtl;
+        }
+
+        .identity-top,
+        .identity-bottom,
+        .balance-top,
+        .case-toolbar,
+        .entry-head,
+        .panel-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-wordmark {
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .client-label {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(22, 50, 69, 0.06);
+            color: var(--portal-muted);
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .client-name {
+            margin: 0;
+            font-size: clamp(1.16rem, 2.8vw, 1.6rem);
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .client-contact {
+            display: inline-flex;
+            align-items: center;
+            color: var(--portal-primary);
+        }
+
+        .client-contact .portal-data-text {
+            font-size: 1rem;
+        }
+
+        .brand-media {
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(47, 97, 125, 0.18);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .brand-logo img {
+            width: auto;
+            max-width: 58px;
+            max-height: 58px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .balance {
+            position: relative;
+            overflow: hidden;
+            padding: 16px 18px;
+            background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.18), transparent 30%), linear-gradient(135deg, #163245 0%, #204962 48%, #2f617d 100%);
+            color: #fff;
+            border: 0;
+        }
+
+        .balance:after {
+            content: "";
+            position: absolute;
+            inset: auto -48px -72px auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .balance-top h1,
+        .panel-title h2 {
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .balance-top h1 {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .currency,
+        .period-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .period-pill {
+            background: rgba(22, 50, 69, 0.06);
+            color: var(--portal-muted);
+        }
+
+        .period-pill .portal-data-text,
+        .field .portal-data-text,
+        .summary-item .portal-data-text,
+        .meta .portal-data-text,
+        .entry-head .portal-data-text,
+        .case-reference-date.portal-data-text {
+            font-size: 1rem;
+        }
+
+        .balance-value {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            line-height: 0.95;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .balance-sub {
+            position: relative;
+            z-index: 1;
+            margin: 4px 0 0;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.84rem;
+            line-height: 1.35;
+        }
+
+        .glance {
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.8rem;
+        }
+
+        .glance-item {
+            min-width: 0;
+            padding: 10px 11px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glance-item strong {
+            display: block;
+            margin-bottom: 1px;
+            line-height: 0.95;
+            font-size: 1.4rem;
+        }
+
+        .glance-item span {
+            display: block;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.72rem;
+            line-height: 1.2;
+        }
+
+        .tabs-shell {
+            display: grid;
+            gap: 12px;
+        }
+
+        .tabs {
+            position: sticky;
+            top: 12px;
+            z-index: 25;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid rgba(226, 232, 240, 0.94);
+            border-radius: 16px;
+            backdrop-filter: blur(14px);
+        }
+
+        .tab {
+            border: 0;
+            background: transparent;
+            border-radius: 12px;
+            padding: 11px 10px;
+            color: var(--portal-muted);
+            font-weight: 700;
+            cursor: pointer;
+            transition: .24s;
+        }
+
+        .tab[aria-selected=true] {
+            color: var(--portal-ink);
+            background: rgba(22, 50, 69, 0.08);
+            box-shadow: inset 0 -2px 0 var(--portal-primary);
+        }
+
+        .viewport {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            transition: height .35s ease;
+            direction: ltr;
+        }
+
+        .track {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 100%;
+            transition: transform .36s ease;
+            direction: ltr;
+        }
+
+        .panel {
+            min-width: 0;
+            direction: rtl;
+        }
+
+        .panel-shell {
+            display: grid;
+            gap: 12px;
+        }
+
+        .panel-title {
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-copy {
+            display: grid;
+            gap: 6px;
+            justify-items: start;
+        }
+
+        .loader {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            gap: 12px;
+            align-content: start;
+            padding: 18px;
+            background: rgba(248, 250, 252, 0.78);
+            border-radius: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .24s ease;
+            z-index: 4;
+        }
+
+        .dashboard-root[data-ready=false] .loader,
+        .dashboard-root[data-loading=true] .loader {
+            opacity: 1;
+        }
+
+        .dashboard-root[data-ready=false] .panel-content,
+        .dashboard-root[data-loading=true] .panel-content {
+            opacity: .35;
+        }
+
+        .loader .portal-skeleton-block {
+            height: 72px;
+        }
+
+        .filter-shell,
+        .summary-grid,
+        .list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 16px;
+            row-gap: 10px;
+        }
+
+        .field {
+            display: grid;
+            min-width: 0;
+            gap: 8px;
+        }
+
+        .field label {
+            color: var(--portal-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .actions,
+        .case-filters,
+        .case-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .actions .portal-button {
+            min-width: 0;
+            min-height: 38px;
+            padding: 0 12px;
+        }
+
+        .case-toolbar-shell {
+            display: grid;
+            gap: 10px;
+        }
+
+        .case-range-field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .case-range-field label {
+            color: var(--portal-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .case-range-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .case-range-field .portal-input {
+            min-height: 40px;
+        }
+
+        .summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .summary-item {
+            padding: 14px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(239, 246, 255, 0.84), rgba(255, 255, 255, 0.98));
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+
+        .entry-card,
+        .payment-card {
+            padding: 13px;
+            border-radius: 12px;
+            background: var(--portal-surface);
+            border: 1px solid rgba(226, 232, 240, 0.92);
+        }
+
+        .entry-card,
+        .payment-card {
+            display: grid;
+            gap: 12px;
+        }
+
+        .summary-item span,
+        .meta span {
+            display: block;
+            color: var(--portal-muted);
+            font-size: 0.76rem;
+            margin-bottom: 4px;
+        }
+
+        .summary-item strong,
+        .meta strong {
+            display: block;
+            font-size: 1.02rem;
+            font-weight: 800;
+        }
+
+        .entry-type,
+        .payment-amount {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .entry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+        }
+
+        .case-filter {
+            border: 1px solid rgba(226, 232, 240, 0.96);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--portal-muted);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .case-filter.is-active {
+            color: var(--portal-ink);
+            background: rgba(22, 50, 69, 0.08);
+            border-color: rgba(47, 97, 125, 0.22);
+        }
+
+        .cases {
+            display: grid;
+            gap: 12px;
+        }
+
+        .case-card {
+            display: grid;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.92);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .case-summary,
+        .case-main-copy,
+        .case-jobs {
+            display: grid;
+            gap: 6px;
+        }
+
+        .case-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .case-meta {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .case-name {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .case-stage-strip {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .case-stage-strip:empty {
+            display: none;
+        }
+
+        .case-reference-date {
+            color: var(--portal-muted);
+            font-size: 0.74rem;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .case-expand-row {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .case-expand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 30px;
+            padding: 0 11px;
+            border: 1px solid rgba(47, 97, 125, 0.16);
+            border-radius: 999px;
+            background: rgba(47, 97, 125, 0.04);
+            color: var(--portal-ink);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        .case-toggle {
+            color: var(--portal-muted);
+            transition: transform .2s ease;
+        }
+
+        .case-card.is-open .case-toggle {
+            transform: rotate(180deg);
+        }
+
+        .case-body {
+            display: grid;
+            gap: 10px;
+        }
+
+        .case-body[hidden] {
+            display: none !important;
+        }
+
+        .case-jobs-shell {
+            overflow-x: auto;
+            direction: ltr;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 10px;
+            background: rgba(248, 250, 252, 0.88);
+        }
+
+        .case-jobs-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            direction: ltr;
+        }
+
+        .case-jobs-table th,
+        .case-jobs-table td {
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.92);
+            font-size: 0.82rem;
+        }
+
+        .case-jobs-table th {
+            color: var(--portal-muted);
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .case-jobs-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .case-job-status-cell {
+            color: var(--portal-primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .case-job-others {
+            display: grid;
+            gap: 4px;
+            color: var(--portal-muted);
+        }
+
+        .case-job-empty {
+            color: var(--portal-muted);
+        }
+
+        .case-foot {
+            display: flex;
+            justify-content: flex-start;
+            direction: ltr;
+        }
+
+        .case-reference {
+            color: var(--portal-muted);
+            font-size: 0.78rem;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .empty {
+            padding: 18px 14px;
+            text-align: center;
+            color: var(--portal-muted);
+            border: 1px dashed rgba(203, 213, 225, 0.9);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.76);
+        }
+
+        body.portal-ltr .header-copy {
+            direction: ltr;
+            text-align: left;
+        }
+
+        body.portal-ltr .logout-form {
+            order: 3;
+            justify-content: flex-end;
+        }
+
+        body.portal-ltr .brand-media {
+            order: 1;
+        }
+
+        body.portal-ltr .header-copy {
+            order: 2;
+        }
+
+        body.portal-ltr .panel,
+        body.portal-ltr .panel-shell,
+        body.portal-ltr .case-card,
+        body.portal-ltr .entry-card,
+        body.portal-ltr .payment-card,
+        body.portal-ltr .balance,
+        body.portal-ltr .field,
+        body.portal-ltr .summary-item,
+        body.portal-ltr .meta,
+        body.portal-ltr .title-copy {
+            direction: ltr;
+            text-align: left;
+        }
+
+        body.portal-ltr .identity-top,
+        body.portal-ltr .identity-bottom,
+        body.portal-ltr .balance-top,
+        body.portal-ltr .case-toolbar,
+        body.portal-ltr .entry-head,
+        body.portal-ltr .panel-foot,
+        body.portal-ltr .case-stage-strip,
+        body.portal-ltr .case-range-inputs {
+            direction: ltr;
+        }
+        .identity-top{
+            gap: 7.5rem;
+        }
+
+        body.portal-ltr .case-meta {
+            justify-content: flex-end;
+        }
+        .entry-card{
+
+        }
+
+        body.portal-ltr .case-head {
+            direction: ltr;
+        }
+
+        body.portal-ltr .case-jobs-shell,
+        body.portal-ltr .case-jobs-table {
+            direction: ltr;
+        }
+
+        @media (min-width: 640px) {
+            .summary-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 768px) {
+            .filter-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                align-items: end;
+            }
+
+            .filter-grid .actions {
+                grid-column: auto;
+            }
+
+            .entry-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .dashboard-shell {
+                gap: 18px;
+                padding: 18px;
+            }
+
+            .brand-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .brand-logo img {
+                max-width: 62px;
+                max-height: 62px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                padding: 10px 0 22px;
+            }
+
+            .dashboard-shell {
+                gap: 12px;
+                padding: 12px;
+            }
+
+            .header {
+                padding: 9px 11px;
+            }
+
+            .header-main {
+                grid-template-columns: auto minmax(0, 1fr);
+            }
+
+            .brand-media {
+                display: none;
+            }
+
+            .brand-wordmark {
+                font-size: 0.92rem;
+            }
+
+            .client-label {
+                font-size: 0.68rem;
+                padding: 4px 8px;
+            }
+
+            .client-name {
+                font-size: 1.04rem;
+            }
+
+            .client-contact .portal-data-text {
+                font-size: 0.92rem;
+            }
+
+            .logout {
+                width: 34px;
+                height: 34px;
+            }
+
+            .balance {
+                padding: 14px;
+            }
+
+            .currency,
+            .period-pill {
+                font-size: 0.72rem;
+                padding: 4px 8px;
+            }
+
+            .period-pill .portal-data-text,
+            .field .portal-data-text,
+            .summary-item .portal-data-text,
+            .meta .portal-data-text,
+            .entry-head .portal-data-text,
+            .case-reference-date.portal-data-text {
+                font-size: 0.88rem;
+            }
+
+            .balance-value {
+                font-size: clamp(1.95rem, 10vw, 2.5rem);
+            }
+
+            .balance-sub {
+                font-size: 0.78rem;
+            }
+
+            .glance-item {
+                padding: 9px 8px;
+            }
+
+            .glance-item strong {
+                font-size: 1.15rem;
+            }
+
+            .glance-item span {
+                font-size: 0.64rem;
+            }
+
+            .tabs {
+                top: 8px;
+                gap: 6px;
+                padding: 4px;
+                border-radius: 14px;
+            }
+
+            .tab {
+                padding: 10px 8px;
+                font-size: 0.83rem;
+            }
+
+            .filter-grid .actions {
+                grid-column: 1 / -1;
+                width: 100%;
+            }
+
+            .actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .case-range-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .actions .portal-button {
+                width: 100%;
+                min-height: 44px;
+                padding: 0 10px;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+
+            .summary-item,
+            .entry-card,
+            .payment-card,
+            .case-card {
+                padding: 11px;
+            }
+
+            .summary-item span,
+            .meta span {
+                font-size: 0.72rem;
+            }
+
+            .summary-item strong,
+            .meta strong {
+                font-size: 0.9rem;
+            }
+
+            .case-toolbar,
+            .entry-head,
+            .identity-top,
+            .identity-bottom {
+                align-items: center;
+            }
+
+            .case-head {
+                gap: 8px;
+            }
+
+            .case-meta {
+                gap: 0;
+            }
+
+            .entry-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .case-jobs-table {
+                min-width: 650px;
+            }
+
+            .case-jobs-table th,
+            .case-jobs-table td {
+                padding: 5px 4px;
+                font-size: 0.68rem;
+                line-height: 1.1;
+            }
+
+            .case-reference {
+                font-size: 0.72rem;
+            }
+
+            .case-expand {
+                min-height: 44px;
+                padding: 0 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="portal-rtl">
+<div class="portal-shell">
+        <main class="dashboard dashboard-root" id="portal-dashboard" data-ready="false" data-loading="false" data-active-tab="cases">
+        <div class="portal-wrap">
+            <div class="dashboard-shell">
+                                <header class="header">
+                    <div class="header-main">
+                        <form method="POST" action="http://127.0.0.1:8767/public/portal/logout" class="logout-form">
+                            <input type="hidden" name="_token" value="fFaXekCeGzwHtn2ehrD8P4qDXAcuty3263p3qPps">                            <input type="hidden" name="lang" value="ar">
+                            <button type="submit" class="logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 3v8" />
+                                    <path d="M8.5 5.5a7 7 0 1 0 7 0" />
+                                </svg>
+                                <span class="sr-only">تسجيل الخروج</span>
+                            </button>
+                        </form>
+                        <div class="header-copy">
+                            <div class="identity-top">
+                                <strong class="brand-wordmark">Solent</strong>
+                                <span class="client-label">بوابة العملاء</span>
+                            </div>
+                            <div class="identity-bottom">
+                                <h1 class="client-name">د. Portal Doctor</h1>
+                                                                    <span class="client-contact"><span class="ltr-content portal-data-text">0791234567</span></span>
+                                                            </div>
+                        </div>
+                        <div class="brand-media">
+                            <div class="brand-logo"><img src="http://127.0.0.1:8767/public/images/brands/solent/solent_v.svg" alt="Solent"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="portal-card balance" aria-labelledby="balance-title">
+
+                    <p class="balance-value portal-data-text ltr-content">65</p><div class="balance-top"><h1 id="balance-title">الرصيد الحالي</h1><span class="currency portal-data-text">JOD</span></div>
+                    <p class="balance-sub">الرصيد الحالي بناءً على الفواتير والدفعات المسجلة.</p>
+                    <div class="glance">
+                        <div class="glance-item"><strong class="portal-data-text">1</strong><span>حالات قيد التنفيذ</span></div>
+                        <div class="glance-item"><strong class="portal-data-text">1</strong><span>حالات مكتملة</span></div>
+                        <div class="glance-item"><strong class="portal-data-text">25.00</strong><span>دفعات الفترة</span></div>
+                    </div>
+                </section>
+
+                <section class="tabs-shell" id="portal-tabs">
+                    <div class="tabs" role="tablist" aria-label="كشف الحساب والحالات والدفعات">
+                        <button type="button" class="tab" role="tab" id="tab-statement" aria-controls="panel-statement" aria-selected="false" data-tab="statement">كشف الحساب</button>
+                        <button type="button" class="tab" role="tab" id="tab-cases" aria-controls="panel-cases" aria-selected="true" data-tab="cases">الحالات</button>
+                        <button type="button" class="tab" role="tab" id="tab-payments" aria-controls="panel-payments" aria-selected="false" data-tab="payments">الدفعات</button>
+                    </div>
+
+                    <div class="viewport" id="portal-panels-viewport">
+                        <div class="track" id="portal-panels-track">
+                            <section class="panel" id="panel-statement" role="tabpanel" aria-labelledby="tab-statement" data-panel="statement" tabindex="0">
+                                <div class="loader" aria-hidden="true"><div class="portal-skeleton-block"></div><div class="portal-skeleton-block"></div><div class="portal-skeleton-block"></div></div>
+                                <div class="panel-shell panel-content">
+                                    <div class="portal-section-shell filter-shell">
+                                        <form method="GET" action="http://127.0.0.1:8767/public/portal/dashboard#portal-tabs" class="filter-grid" data-loading-form>
+                                            <input type="hidden" name="lang" value="ar">
+                                            <input type="hidden" name="tab" value="statement">
+                                            <div class="field"><label for="statement-from">من</label><input id="statement-from" type="date" name="from" value="2026-11-01" class="portal-input portal-data-text"></div>
+                                            <div class="field"><label for="statement-to">إلى</label><input id="statement-to" type="date" name="to" value="2026-11-03" class="portal-input portal-data-text"></div>
+                                            <div class="actions"><button type="submit" class="portal-button">تطبيق الفلتر</button></div>
+                                        </form>
+                                    </div>
+                                    <div class="summary-grid">
+                                        <div class="summary-item"><span>إجمالي الفواتير</span><strong class="portal-data-text ltr-content">100.00 JOD</strong></div>
+                                        <div class="summary-item"><span>إجمالي الدفعات</span><strong class="portal-data-text ltr-content">25.00 JOD</strong></div>
+                                    </div>
+                                    
+
+                                    <div class="list">
+                                                                                                                                                                                                                            <article class="portal-card entry-card">
+                                                    <div class="entry-head">
+                                                        <div class="entry-type">
+                                                                                                                            <span class="portal-badge warn">فاتورة</span>
+                                                                                                                        <strong>Portal Patient</strong>
+                                                        </div>
+                                                        <span class="period-pill portal-data-text ltr-content">2026-11-03 17:28</span>
+                                                    </div>
+                                                    <div class="entry-grid">
+                                                        <div class="meta"><span>القيمة</span><strong class="portal-data-text ltr-content">100.00 JOD</strong></div>
+                                                        <div class="meta"><span>الدفعة</span><strong class="portal-data-text ltr-content">-</strong></div>
+                                                        <div class="meta"><span>الرصيد</span><strong class="portal-data-text ltr-content">100.00 JOD</strong></div>
+                                                        <div class="meta">
+                                                            <span>المرجع</span>
+                                                            <strong class="portal-data-text ltr-content">#1</strong>
+                                                        </div>
+                                                    </div>
+                                                </article>
+                                                                                                                                            <article class="portal-card entry-card">
+                                                    <div class="entry-head">
+                                                        <div class="entry-type">
+                                                                                                                            <span class="portal-badge warn">خصم</span>
+                                                                                                                        <strong>Account adjustment</strong>
+                                                        </div>
+                                                        <span class="period-pill portal-data-text ltr-content">2026-11-03 17:28</span>
+                                                    </div>
+                                                    <div class="entry-grid">
+                                                        <div class="meta"><span>القيمة</span><strong class="portal-data-text ltr-content">-10.00 JOD</strong></div>
+                                                        <div class="meta"><span>الدفعة</span><strong class="portal-data-text ltr-content">-</strong></div>
+                                                        <div class="meta"><span>الرصيد</span><strong class="portal-data-text ltr-content">90.00 JOD</strong></div>
+                                                        <div class="meta">
+                                                            <span>المرجع</span>
+                                                            <strong class="portal-data-text ltr-content">-</strong>
+                                                        </div>
+                                                    </div>
+                                                </article>
+                                                                                                                                            <article class="portal-card entry-card">
+                                                    <div class="entry-head">
+                                                        <div class="entry-type">
+                                                                                                                            <span class="portal-badge success">دفعة</span>
+                                                                                                                        <strong>Portal payment</strong>
+                                                        </div>
+                                                        <span class="period-pill portal-data-text ltr-content">2026-11-03 17:28</span>
+                                                    </div>
+                                                    <div class="entry-grid">
+                                                        <div class="meta"><span>القيمة</span><strong class="portal-data-text ltr-content">-</strong></div>
+                                                        <div class="meta"><span>الدفعة</span><strong class="portal-data-text ltr-content">25.00 JOD</strong></div>
+                                                        <div class="meta"><span>الرصيد</span><strong class="portal-data-text ltr-content">65.00 JOD</strong></div>
+                                                        <div class="meta">
+                                                            <span>المرجع</span>
+                                                            <strong class="portal-data-text ltr-content">#1</strong>
+                                                        </div>
+                                                    </div>
+                                                </article>
+                                                                                                                        </div>
+                                </div>
+                            </section>
+
+                            <section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases" data-panel="cases" tabindex="0">
+                                <div class="loader" aria-hidden="true"><div class="portal-skeleton-block"></div><div class="portal-skeleton-block"></div><div class="portal-skeleton-block"></div></div>
+                                <div class="panel-shell panel-content">
+                                    <div class="panel-title"><div class="title-copy"><h2>الحالات</h2><span class="period-pill"><span>إجمالي الحالات</span><span class="portal-data-text">2</span></span></div></div>
+                                    <div class="portal-section-shell case-toolbar-shell">
+                                        <div class="case-toolbar">
+                                            <div class="case-filters" role="group" aria-label="فلاتر الحالات">
+                                                <button type="button" class="case-filter is-active" data-case-filter="all">الكل (<span data-case-count-all>2</span>)</button>
+                                                <button type="button" class="case-filter" data-case-filter="in-progress">قيد التنفيذ (<span data-case-count-in-progress>1</span>)</button>
+                                                <button type="button" class="case-filter" data-case-filter="completed">مكتملة (<span data-case-count-completed>1</span>)</button>
+                                            </div>
+                                        </div>
+                                        <div class="filter-grid">
+                                            <div class="field"><label for="cases-date-from">من</label><input id="cases-date-from" type="date" class="portal-input portal-data-text" data-case-date-from value="2026-11-01"></div>
+                                            <div class="field"><label for="cases-date-to">إلى</label><input id="cases-date-to" type="date" class="portal-input portal-data-text" data-case-date-to value="2026-11-03"></div>
+                                            <div class="actions"><button type="button" class="portal-button" data-case-date-apply>تطبيق الفلتر</button></div>
+                                        </div>
+                                    </div>
+                                    <div class="cases" id="portal-cases-grid">
+                                                                                                                                                                                    <article class="case-card" data-case-status="in-progress" data-case-date="2026-11-03">
+                                                    <div class="case-summary">
+                                                        <div class="case-head">
+                                                            <div class="case-main-copy">
+                                                                <p class="case-name">Portal Patient</p>
+                                                                <div class="case-stage-strip">
+                                                                                                                                            <span class="portal-badge">Design</span>
+                                                                                                                                        <span class="case-reference-date portal-data-text ltr-content">2026-11-03 17:28</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="case-meta">
+                                                                <span class="portal-badge warn">قيد التنفيذ</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="case-expand-row">
+                                                        <button type="button" class="case-expand" data-case-toggle aria-expanded="false">
+                                                            <span>تفاصيل الحالة</span>
+                                                            <span class="case-toggle">&#9662;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="case-body" hidden>
+                                                        <div class="case-grid">
+                                                            <div class="meta"><span>موعد التسليم المتوقع</span><strong class="portal-data-text ltr-content">2026-11-03 17:28</strong></div>
+                                                        </div>
+                                                        <div class="case-jobs">
+                                                            <div class="case-jobs-shell">
+                                                                <table class="case-jobs-table">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>Unit Num</th>
+                                                                            <th>Job Type</th>
+                                                                            <th>Material</th>
+                                                                            <th>Color</th>
+                                                                            <th>Style</th>
+                                                                            <th>Status</th>
+                                                                            <th>Others</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                                                                                                                                                                                <tr>
+                                                                                <td class="ltr-content">11,12</td>
+                                                                                <td>-</td>
+                                                                                <td>-</td>
+                                                                                <td>No color</td>
+                                                                                <td>-</td>
+                                                                                <td class="case-job-status-cell">Waiting in Design</td>
+                                                                                <td>
+                                                                                                                                                                            <span class="case-job-empty">-</span>
+                                                                                                                                                                    </td>
+                                                                            </tr>
+                                                                                                                                            </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="case-foot">
+                                                        <span class="case-reference ltr-content">#C-001</span>
+                                                    </div>
+                                                </article>
+                                                                                                                                            <article class="case-card" data-case-status="completed" data-case-date="2026-11-03">
+                                                    <div class="case-summary">
+                                                        <div class="case-head">
+                                                            <div class="case-main-copy">
+                                                                <p class="case-name">Completed Patient</p>
+                                                                <div class="case-stage-strip">
+                                                                                                                                        <span class="case-reference-date portal-data-text ltr-content">2026-11-03 17:28</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="case-meta">
+                                                                <span class="portal-badge success">مكتملة</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="case-expand-row">
+                                                        <button type="button" class="case-expand" data-case-toggle aria-expanded="false">
+                                                            <span>تفاصيل الحالة</span>
+                                                            <span class="case-toggle">&#9662;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="case-body" hidden>
+                                                        <div class="case-grid">
+                                                            <div class="meta"><span>موعد التسليم المتوقع</span><strong class="portal-data-text ltr-content">2026-11-03 17:28</strong></div>
+                                                        </div>
+                                                        <div class="case-jobs">
+                                                            <div class="case-jobs-shell">
+                                                                <table class="case-jobs-table">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>Unit Num</th>
+                                                                            <th>Job Type</th>
+                                                                            <th>Material</th>
+                                                                            <th>Color</th>
+                                                                            <th>Style</th>
+                                                                            <th>Status</th>
+                                                                            <th>Others</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                                                                                                    <tr>
+                                                                                <td colspan="7" class="case-job-empty">لا توجد مراحل مسجلة لهذه الحالة.</td>
+                                                                            </tr>
+                                                                                                                                            </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="case-foot">
+                                                        <span class="case-reference ltr-content">#C-003</span>
+                                                    </div>
+                                                </article>
+                                                                                                                        </div>
+                                    <div class="empty" id="portal-cases-empty" hidden>لا توجد حالات ضمن هذا الفلتر حالياً.</div>
+                                </div>
+                            </section>
+
+                            <section class="panel" id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" data-panel="payments" tabindex="0">
+                                <div class="loader" aria-hidden="true"><div class="portal-skeleton-block"></div><div class="portal-skeleton-block"></div><div class="portal-skeleton-block"></div></div>
+                                <div class="panel-shell panel-content">
+                                    <div class="panel-title"><div class="title-copy"><h2>الدفعات</h2><span class="period-pill"><span>عدد الدفعات</span><span class="portal-data-text">1</span></span></div></div>
+                                    <div class="portal-section-shell filter-shell">
+                                        <form method="GET" action="http://127.0.0.1:8767/public/portal/dashboard#portal-tabs" class="filter-grid" data-loading-form>
+                                            <input type="hidden" name="lang" value="ar">
+                                            <input type="hidden" name="tab" value="payments">
+                                            <div class="field"><label for="payments-from">من</label><input id="payments-from" type="date" name="from" value="2026-11-01" class="portal-input portal-data-text"></div>
+                                            <div class="field"><label for="payments-to">إلى</label><input id="payments-to" type="date" name="to" value="2026-11-03" class="portal-input portal-data-text"></div>
+                                            <div class="actions"><button type="submit" class="portal-button">تطبيق الفلتر</button></div>
+                                        </form>
+                                    </div>
+                                    <div class="summary-grid">
+                                        <div class="summary-item"><span>إجمالي الدفعات في الفترة</span><strong class="portal-data-text ltr-content">25.00 JOD</strong></div>
+                                        <div class="summary-item"><span>الرصيد حتى 2026-11-03</span><strong class="portal-data-text ltr-content">65.00 JOD</strong></div>
+                                    </div>
+                                    <div class="list">
+                                                                                                                                    <article class="portal-card payment-card">
+                                                    <div class="entry-head"><div class="payment-amount"><span class="portal-badge success">دفعة</span><strong class="portal-data-text ltr-content">25.00 JOD</strong></div><span class="period-pill portal-data-text ltr-content">2026-11-03 17:28</span></div>
+                                                    <div class="entry-grid">
+                                                        <div class="meta"><span>رقم الدفعة</span><strong class="portal-data-text ltr-content">#1</strong></div>
+                                                        <div class="meta"><span>الملاحظة</span><strong>Portal payment</strong></div>
+                                                        <div class="meta"><span>تفاصيل إضافية</span><strong>-</strong></div>
+                                                        <div class="meta"><span>التاريخ</span><strong class="portal-data-text ltr-content">2026-11-03</strong></div>
+                                                    </div>
+                                                </article>
+                                                                                                                        </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+<div class="portal-toast-area" id="portal-toast-area" aria-live="polite" aria-atomic="true"></div>
+<div class="portal-pull-indicator" id="portal-pull-indicator">اسحب للتحديث</div>
+    <script>
+        (function(){const root=document.getElementById('portal-dashboard');if(!root)return;const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')],track=document.getElementById('portal-panels-track'),viewport=document.getElementById('portal-panels-viewport'),caseFilters=[...document.querySelectorAll('.case-filter')],caseCards=[...document.querySelectorAll('.case-card')],caseToggleButtons=[...document.querySelectorAll('[data-case-toggle]')],toastArea=document.getElementById('portal-toast-area'),forms=[...document.querySelectorAll('[data-loading-form]')],caseDateFrom=document.querySelector('[data-case-date-from]'),caseDateTo=document.querySelector('[data-case-date-to]'),caseDateApply=document.querySelector('[data-case-date-apply]'),allCountNode=document.querySelector('[data-case-count-all]'),inProgressCountNode=document.querySelector('[data-case-count-in-progress]'),completedCountNode=document.querySelector('[data-case-count-completed]'),messages={"loading":"\u062c\u0627\u0631\u0650 \u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a...","caseEmptyAll":"\u0644\u0627 \u062a\u0648\u062c\u062f \u062d\u0627\u0644\u0627\u062a \u062d\u0627\u0644\u064a\u0627\u064b","caseEmptyInProgress":"\u0644\u0627 \u062a\u0648\u062c\u062f \u062d\u0627\u0644\u0627\u062a \u0642\u064a\u062f \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u062d\u0627\u0644\u064a\u0627\u064b","caseEmptyCompleted":"\u0644\u0627 \u062a\u0648\u062c\u062f \u062d\u0627\u0644\u0627\u062a \u0645\u0643\u062a\u0645\u0644\u0629 \u062d\u0627\u0644\u064a\u0627\u064b"},order=['statement','cases','payments'];let active=root.dataset.activeTab||'cases',activeCaseFilter='all';
+            function toast(message,variant=''){if(!toastArea||!message)return;const t=document.createElement('div');t.className='portal-toast'+(variant?' '+variant:'');t.textContent=message;toastArea.appendChild(t);requestAnimationFrame(()=>t.classList.add('show'));setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),260)},2400)}
+            function syncHeight(){const current=panels.find(panel=>panel.dataset.panel===active);if(current&&viewport)viewport.style.height=current.offsetHeight+'px'}
+            function activate(tabName,replace=true){const index=order.indexOf(tabName);if(index===-1||!track)return;active=tabName;root.dataset.activeTab=tabName;tabs.forEach(tab=>tab.setAttribute('aria-selected',tab.dataset.tab===tabName?'true':'false'));track.style.transform='translateX('+(index*-100)+'%)';const url=new URL(window.location.href);url.searchParams.set('tab',tabName);if(replace)window.history.replaceState({},'',url.toString());requestAnimationFrame(syncHeight)}
+            const caseEmpty=document.getElementById('portal-cases-empty');
+            function applyCaseFilters(showToast=false){let visible=0;let countAll=0;let countInProgress=0;let countCompleted=0;const fromValue=caseDateFrom&&caseDateFrom.value?caseDateFrom.value:'';const toValue=caseDateTo&&caseDateTo.value?caseDateTo.value:'';caseFilters.forEach(btn=>btn.classList.toggle('is-active',btn.dataset.caseFilter===activeCaseFilter));caseCards.forEach(card=>{const cardStatus=card.dataset.caseStatus||'';const cardDate=card.dataset.caseDate||'';const fromMatch=!fromValue||!cardDate||cardDate>=fromValue;const toMatch=!toValue||!cardDate||cardDate<=toValue;const inDateRange=fromMatch&&toMatch;if(inDateRange){countAll++;if(cardStatus==='in-progress')countInProgress++;if(cardStatus==='completed')countCompleted++;}const statusMatch=activeCaseFilter==='all'||cardStatus===activeCaseFilter;const show=statusMatch&&inDateRange;card.hidden=!show;if(show)visible++});if(allCountNode)allCountNode.textContent=String(countAll);if(inProgressCountNode)inProgressCountNode.textContent=String(countInProgress);if(completedCountNode)completedCountNode.textContent=String(countCompleted);if(caseEmpty)caseEmpty.hidden=visible!==0;requestAnimationFrame(syncHeight);if(showToast&&visible===0){toast(activeCaseFilter==='all'?messages.caseEmptyAll:(activeCaseFilter==='in-progress'?messages.caseEmptyInProgress:messages.caseEmptyCompleted),'warn')}}
+            function filterCases(filter){activeCaseFilter=filter;applyCaseFilters(true)}
+            function toggleCase(button){const card=button.closest('.case-card');const body=card?card.querySelector('.case-body'):null;if(!card||!body)return;const isExpanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',isExpanded?'false':'true');card.classList.toggle('is-open',!isExpanded);body.hidden=isExpanded;requestAnimationFrame(syncHeight)}
+            tabs.forEach(tab=>tab.addEventListener('click',function(){activate(this.dataset.tab)}));
+            caseFilters.forEach(button=>button.addEventListener('click',function(){filterCases(this.dataset.caseFilter)}));
+            caseToggleButtons.forEach(button=>button.addEventListener('click',function(){toggleCase(this)}));
+            if(caseDateApply)caseDateApply.addEventListener('click',function(){applyCaseFilters(false)});
+            forms.forEach(form=>form.addEventListener('submit',function(){root.dataset.loading='true';document.body.classList.add('portal-loading');toast(messages.loading,'warn')}));
+            window.addEventListener('resize',syncHeight);window.addEventListener('load',syncHeight);
+            document.body.classList.add('portal-loading');applyCaseFilters(false);activate(active,false);setTimeout(()=>{root.dataset.ready='true';root.dataset.loading='false';document.body.classList.remove('portal-loading');syncHeight()},260);
+        })();
+    </script>
+</body>
+</html>

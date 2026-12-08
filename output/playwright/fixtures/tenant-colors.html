@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="">
+        <link rel="icon" href="http://127.0.0.1:8991/images/brands/solent/solent_icon_white.svg?v=20260603-favwhite1">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <style>
+:root {
+    --brand-primary: #c89b3c;
+    --brand-secondary: #e6c77a;
+    --brand-accent: #0f141c;
+    --brand-background: #0b1117;
+}
+</style>
+            <title>إدارة المنصة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+
+    <!-- Core Framework CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" media="all"
+        integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l')" crossorigin="anonymous">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+
+    <!-- Third-party/Plugin CSS -->
+    <link href="http://127.0.0.1:8991/assets/css/jquery.datetimepicker.min.css" rel="stylesheet">
+    <link href="//cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <link href="//cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css" rel="stylesheet"
+        type="text/css" />
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" rel="stylesheet"
+        type="text/css" />
+    <link href="http://127.0.0.1:8991/assets/css/sweetalert2.min.css" rel="stylesheet" />
+
+    <!-- Theme CSS -->
+    <link href="http://127.0.0.1:8991/assets/css/white-dashboard.css" rel="stylesheet" />
+
+    <link href="http://127.0.0.1:8991/assets/css/nucleo-icons.css" rel="stylesheet" />
+
+    
+    <link href="http://127.0.0.1:8991/assets/css/solent-theme.css?id=dfef28457ec808f59a43b647cfccf826" rel="stylesheet" />
+
+    <script>
+        window.SolentI18n = {"locale":"ar","direction":"rtl","messages":{"Waiting":"قيد الانتظار","Cases":"الحالات","Case":"الحالة","Assign to me":"إسناد إليّ","Assign To Me":"إسناد إليّ","Take":"استلام","Overview":"نظرة عامة","Home":"الرئيسية","Dashboard":"لوحة المعلومات","Operations Dashboard":"لوحة العمليات","Cases List":"قائمة الحالات","New Case":"حالة جديدة","Edit Case":"تعديل الحالة","Delivery Schedule":"جدول التسليم","Production logistics":"لوجستيات الإنتاج","From date":"من تاريخ","To date":"إلى تاريخ","Apply filter":"تطبيق التصفية","Print schedule":"طباعة الجدول","Delivery summary":"ملخص التسليمات","Total deliveries":"إجمالي التسليمات","Overdue":"متأخرة","Due today":"مستحقة اليوم","Due tomorrow":"مستحقة غداً","Next 7 days":"الأيام السبعة القادمة","Open range":"نطاق مفتوح","Now":"الآن","Time":"الوقت","Unknown doctor":"طبيب غير معروف","Search deliveries...":"ابحث في التسليمات...","Change delivery date":"تغيير تاريخ التسليم","Doctor's List":"قائمة الأطباء","Payments List":"قائمة المدفوعات","Invoices List":"قائمة الفواتير","System Configuration":"إعدادات النظام","Business snapshot":"ملخص الأعمال","Operations":"العمليات","Live production overview":"نظرة مباشرة على الإنتاج","Workspace":"مساحة العمل","Workspace actions":"إجراءات مساحة العمل","Quick navigation":"التنقل السريع","Current workspace":"مساحة العمل الحالية","Workspace online":"مساحة العمل متصلة","Laboratory":"المختبر","Create new case":"إنشاء حالة جديدة","Start a production order":"بدء طلب إنتاج","Search and manage orders":"البحث في الطلبات وإدارتها","Live monitor":"المراقبة المباشرة","Track active workflow":"متابعة سير العمل النشط","Deliveries":"التسليمات","Schedule and dispatch":"الجدولة والإرسال","Clients":"العملاء","Doctors and clinics":"الأطباء والعيادات","Management":"الإدارة","Reports":"التقارير","Performance insights":"مؤشرات الأداء","Units Summary":"ملخص الوحدات","QC Summary":"ملخص QC","Remakes":"الإعادات","Billing":"الفوترة","Invoices and payments":"الفواتير والمدفوعات","Invoices":"الفواتير","Payments":"المدفوعات","Configuration":"الإعدادات","Lab setup and access":"إعداد المختبر والصلاحيات","Team Members":"أعضاء الفريق","Users":"المستخدمون","Implants":"الزرعات","Tags":"Tags","Failure Reasons":"أسباب الفشل","Administrator":"مسؤول النظام","Regular User":"مستخدم","User":"المستخدم","Log out":"تسجيل الخروج","Search cases, doctors...":"ابحث في الحالات والأطباء...","Search cases and doctors":"ابحث في الحالات والأطباء","Open search":"فتح البحث","Open menu":"فتح القائمة","Close menu":"إغلاق القائمة","Search":"بحث","Save":"حفظ","Update":"تحديث","Edit":"تعديل","Delete":"حذف","Cancel":"إلغاء","Close":"إغلاق","Back":"رجوع","Next":"التالي","Previous":"السابق","Submit":"إرسال","Add":"إضافة","Create":"إنشاء","View":"عرض","Print":"طباعة","Copy":"نسخ","Columns":"الأعمدة","Actions":"الإجراءات","Status":"الحالة","Date":"التاريخ","Name":"الاسم","Phone":"الهاتف","Email":"البريد الإلكتروني","Address":"العنوان","Notes":"ملاحظات","Details":"التفاصيل","Total":"الإجمالي","Amount":"المبلغ","Paid":"مدفوع","Unpaid":"غير مدفوع","Completed":"مكتمل","In Progress":"قيد التنفيذ","Rejected":"مرفوض","Approved":"معتمد","Pending":"معلّق","Today":"اليوم","Tomorrow":"غداً","Day after tomorrow":"بعد غد","Case delivery":"تسليم الحالات","No cases scheduled":"لا توجد حالات مجدولة","View delivery schedule":"عرض جدول التسليم","From":"من","From:":"من:","To":"إلى","Filter":"تصفية","Clear":"مسح","Total Amount":"إجمالي المبلغ","Total Amount:":"إجمالي المبلغ:","Date Range:":"نطاق التاريخ:","Total units":"إجمالي الوحدات","Total units:":"إجمالي الوحدات:","Percentage":"النسبة المئوية","Search report":"بحث في التقرير","Search report...":"ابحث في التقرير...","Job Mix":"مزيج الأعمال","Job mix":"مزيج الأعمال","Materials Usage":"استخدام المواد","Materials USAGE":"استخدام المواد","Delivered on":"تاريخ التسليم","Delivered On":"تاريخ التسليم","Delivered on: activate to sort column ascending":"تاريخ التسليم: فعّل لترتيب العمود تصاعدياً","Type":"النوع","Received internally by":"استُلم داخلياً بواسطة","Collector":"المُحصّل","Collector:":"المُحصّل:","Paid on":"تاريخ الدفع","Paid On":"تاريخ الدفع","Paid On:":"تاريخ الدفع:","Price":"السعر","Price:":"السعر:","Teeth or jaw":"الأسنان أو الفك","Employees and their details.":"الموظفون وتفاصيلهم.","Show:":"عرض:","Add User":"إضافة مستخدم","Material Information":"معلومات Material","Material Name":"اسم Material","Enter material name":"أدخل اسم Material","Select Job Types":"اختر Job Types","Select compatible job types":"اختر Job Types المتوافقة","Count as Unit":"الاحتساب كوحدة","Enable unit-based counting":"تفعيل الاحتساب حسب الوحدات","Workflow Configuration":"إعداد سير العمل","Production Stages":"مراحل الإنتاج","Manufacturing Method":"طريقة التصنيع","Furnace Type":"نوع الفرن","Create Material":"إنشاء Material","Update Material":"تحديث Material","Create User":"إنشاء مستخدم","Edit User":"تعديل المستخدم","User first name":"الاسم الأول للمستخدم","User last name":"اسم عائلة المستخدم","Name initials":"الأحرف الأولى من الاسم","Enter the username":"أدخل اسم المستخدم","Admin Privileges":"صلاحيات مسؤول النظام","Grant administrator access":"منح صلاحيات مسؤول النظام","Account Status":"حالة الحساب","Active account":"حساب نشط","Security":"الأمان","Permissions":"الصلاحيات","New Password":"كلمة المرور الجديدة","Enter password":"أدخل كلمة المرور","Confirm password":"تأكيد كلمة المرور","Leave blank to keep current":"اتركه فارغاً للإبقاء على كلمة المرور الحالية","Confirm new password":"تأكيد كلمة المرور الجديدة","Delivery Driver":"سائق التوصيل","Driver Image":"صورة السائق","Profile Image":"الصورة الشخصية","Confirm Password":"تأكيد كلمة المرور","Enter the first name":"أدخل الاسم الأول","Enter the last name":"أدخل اسم العائلة","Reset":"إعادة ضبط","Loading...":"جارٍ التحميل...","Processing...":"جارٍ المعالجة...","No results found":"لم يتم العثور على نتائج","No data available":"لا توجد بيانات متاحة","Are you sure?":"هل أنت متأكد؟","Yes":"نعم","No":"لا","Success":"تم بنجاح","Error":"خطأ","Warning":"تنبيه","Doctor":"الطبيب","Delivery time":"وقت التسليم","Clinic":"العيادة","Patient":"المريض","Technician":"الفني","Received Date":"تاريخ الاستلام","Due Date":"تاريخ الاستحقاق","Delivery Date":"تاريخ التسليم","Quantity":"الكمية","Units":"الوحدات","Active":"نشط","Active cases":"الحالات النشطة","Active Cases":"الحالات النشطة","Waiting cases":"الحالات قيد الانتظار","Waiting Cases":"الحالات قيد الانتظار","Waiting Queue":"قائمة الانتظار","Current cases":"الحالات الحالية","Case ID":"رقم الحالة","Case ID:":"رقم الحالة:","Case Actions":"إجراءات الحالة","Delete Case":"حذف الحالة","Lock Case":"قفل الحالة","Unlock Case":"فتح قفل الحالة","Restore case":"استعادة الحالة","Reject case":"رفض الحالة","Repeat case":"إعادة الحالة","Redo case":"إعادة عمل الحالة","Modify case":"تعديل الحالة","View Case":"عرض الحالة","Create Case":"إنشاء حالة","Submit case":"إرسال الحالة","Case Completion":"إنجاز الحالة","Case details":"تفاصيل الحالة","Not assigned":"غير مسند","Not provided":"غير متوفر","Not set":"غير محدد","No unit number":"لا يوجد رقم وحدة","No job type":"لا يوجد Job Type","No material":"لا يوجد Material","No jobs have been added to this case.":"لم تتم إضافة Jobs إلى هذه الحالة.","View voucher":"عرض السند","View case":"عرض الحالة","Edit case":"تعديل الحالة","Lock case":"قفل الحالة","Unlock case":"فتح قفل الحالة","Delete case":"حذف الحالة","Assign & Complete":"إسناد وإكمال","Re-Assign":"إعادة الإسناد","Assign to":"إسناد إلى","Override Complete":"تجاوز وإكمال","Case cannot be completed":"لا يمكن إكمال الحالة","Externally Milled":"تم التفريز خارجياً","Delivered In Box":"تم التسليم في الصندوق","Reset To Waiting":"إعادة إلى الانتظار","Search cases...":"ابحث في الحالات...","Doctor account":"حساب الطبيب","Doctor ID":"رقم الطبيب","Current balance":"الرصيد الحالي","Account actions":"إجراءات الحساب","Account statement":"كشف الحساب","Account Statement":"كشف الحساب","Statement Of Account":"كشف الحساب","Apply":"تطبيق","All time":"كل الفترات","Print account statement":"طباعة كشف الحساب","Prepared for":"مُعدّ لـ","Account overview":"ملخص الحساب","logo":"شعار","Doctor prefix":"د.","A complete record of invoices, payments, discounts, and the resulting account balance.":"سجل كامل للفواتير والمدفوعات والخصومات والرصيد الناتج للحساب.","Opening balance":"الرصيد الافتتاحي","Discounts":"الخصومات","Balance due":"الرصيد المستحق","Transaction history":"سجل الحركات","Transactions count":":count حركة","Transaction":"الحركة","Description":"الوصف","Payment":"الدفعة","Balance":"الرصيد","Invoice":"فاتورة","Discount":"الخصم","No transactions were recorded for this period.":"لم تُسجّل أي حركات خلال هذه الفترة.","* Discount applied to one or more transactions.":"* تم تطبيق خصم على حركة واحدة أو أكثر.","Generated from the account ledger for the selected period.":"تم إنشاء الكشف من دفتر الحساب للفترة المحددة.","Closing balance":"الرصيد الختامي","Precision dental labs, refined.":"","View balances and transactions":"عرض الأرصدة والحركات","Edit doctor":"تعديل بيانات الطبيب","Update contact and account details":"تحديث بيانات التواصل والحساب","Add payment":"إضافة دفعة","Record a new account payment":"تسجيل دفعة جديدة على الحساب","Administration":"الإدارة","View the doctor's cases":"عرض حالات الطبيب","Review issued invoices":"مراجعة الفواتير الصادرة","Review payment history":"مراجعة سجل الدفعات","Create discount":"إنشاء خصم","Apply an account adjustment":"تطبيق تسوية على الحساب","Disable doctor":"تعطيل الطبيب","Enable doctor":"تفعيل الطبيب","Prevent new activity":"منع إضافة نشاط جديد","Restore account access":"استعادة الوصول إلى الحساب","Are you sure you want to disable this doctor?":"هل أنت متأكد من تعطيل هذا الطبيب؟","Are you sure you want to enable this doctor?":"هل أنت متأكد من تفعيل هذا الطبيب؟","Case Saved Successfully!":"تم حفظ الحالة بنجاح!","Case has been updated successfully":"تم تحديث الحالة بنجاح","Note added successfully":"تمت إضافة الملاحظة بنجاح","Case has been assigned to you!":"تم إسناد الحالة إليك!","This account is disabled.":"هذا الحساب معطل.","Case completed & sent to the next stage!":"اكتملت الحالة وتم إرسالها إلى المرحلة التالية!","Case has been sent to Delivery Stage":"تم إرسال الحالة إلى مرحلة التسليم","Case have been marked as finished.":"تم تعليم الحالة كمكتملة.","Case have been marked as finished & delivered in box.":"تم تعليم الحالة كمكتملة وتسليمها في الصندوق.","Case delivery date has been updated":"تم تحديث تاريخ تسليم الحالة","Case and all its information deleted successfully.":"تم حذف الحالة وجميع بياناتها بنجاح.","Case locked successfully.":"تم قفل الحالة بنجاح.","Case un-locked successfully.":"تم فتح قفل الحالة بنجاح.","Case restored successfully.":"تمت استعادة الحالة بنجاح.","Case has been reset successfully.":"تمت إعادة ضبط الحالة بنجاح.","Case has been overridden & completed successfully.":"تم تجاوز الحالة وإكمالها بنجاح.","Case is Active at Delivery Stage.":"الحالة نشطة في مرحلة التسليم.","Something went wrong":"حدث خطأ ما","Something went wrong!":"حدث خطأ ما!","Doctor not found":"لم يتم العثور على الطبيب","Case has no jobs, add jobs first.":"لا تحتوي الحالة على Jobs، أضف Jobs أولاً.","Case Already Completed":"الحالة مكتملة مسبقاً","No Jobs found.":"لم يتم العثور على Jobs.","Not all jobs are in finishing stage":"ليست كل Jobs في مرحلة الإنهاء","Case jobs not found.":"لم يتم العثور على Jobs الحالة.","The requested case could not be found.":"تعذر العثور على الحالة المطلوبة.","An invoice has not been created for this case yet.":"لم يتم إنشاء فاتورة لهذه الحالة بعد.","Date Created":"تاريخ الإنشاء","Date Delivered":"تاريخ التسليم","Actual Delivery Date":"تاريخ التسليم الفعلي","Initial Delivery Date":"تاريخ التسليم الأولي","Initial Deli. Date":"تاريخ التسليم الأولي","Filter Date By:":"تصفية حسب التاريخ:","From (Start of):":"من (بداية):","To (End of):":"إلى (نهاية):","Apply Filters":"تطبيق عوامل التصفية","All":"الكل","Deleted":"محذوف","Delivered":"تم التسليم","Doctor Name":"اسم الطبيب","Patient Name":"اسم المريض","Patient name":"اسم المريض","Patient name:":"اسم المريض:","Delivery Date:":"تاريخ التسليم:","Print Mini Label":"طباعة الملصق المصغر","Print Label":"طباعة الملصق","print mini label":"طباعة الملصق المصغر","print label":"طباعة الملصق","Case History":"سجل الحالة","Case History:":"سجل الحالة:","Add Note":"إضافة ملاحظة","Add note":"إضافة ملاحظة","add note":"إضافة ملاحظة","Add a note":"أضف ملاحظة","add a note":"أضف ملاحظة","Doctor:":"الطبيب:","Patient:":"المريض:","Notes:":"ملاحظات:","Assigned To":"مسند إلى","Assign to..":"إسناد إلى..","Re-Assign..":"إعادة الإسناد..","Assign case to driver":"إسناد الحالة إلى السائق","ASSIGN":"إسناد","Complete":"إكمال","Ready":"جاهز","Not Ready":"غير جاهز","Ready to start":"جاهز للبدء","Processing your request...":"جارٍ معالجة طلبك...","Operations Control":"إدارة العمليات","Stages Live":"المراحل المباشرة","Production Load":"حِمل الإنتاج","Total Revenue":"إجمالي الإيرادات","Orders":"الطلبات","Customers":"العملاء","Workload Mix":"توزيع عبء العمل","Stage Daily Utilization":"الاستخدام اليومي للمراحل","Explore how active cases are distributed across Jordan.":"استكشف توزيع الحالات النشطة في أنحاء الأردن.","Select a governorate to inspect its case activity in more detail.":"اختر محافظة لعرض نشاط الحالات فيها بمزيد من التفصيل.","Explore case activity by Jordan governorate":"استكشاف نشاط الحالات حسب محافظات الأردن","Jordan clinic activity heatmap":"خريطة نشاط العيادات في الأردن","Recent Activity":"النشاط الأخير","No recent activity":"لا يوجد نشاط حديث","View all":"عرض الكل","Orders Over Time":"الطلبات عبر الزمن","Revenue Overview":"نظرة عامة على الإيرادات","Revenue by Service Type":"الإيرادات حسب نوع الخدمة","No service revenue this month":"لا توجد إيرادات خدمات هذا الشهر","This month":"هذا الشهر","Daily":"يومي","Explore":"استكشاف","Regional overview":"نظرة عامة على المناطق","Geographic activity":"النشاط الجغرافي","Case Activity Across Jordan":"نشاط الحالات في الأردن","Case Activity by Governorate":"نشاط الحالات حسب المحافظة","Coming soon":"قريباً","AI Agent":"Robik (AI AGENT)","This demo website uses isolated sample data":"هذا الموقع التجريبي يستخدم بيانات تجريبية معزولة","Sample preview is unavailable for this website":"معاينة البيانات التجريبية غير متاحة لهذا الموقع","Jordan map is being prepared and will be available soon.":"خريطة الأردن قيد التجهيز وستتوفر قريباً.","Governorate Detail":"تفاصيل المحافظة","0 cases in this governorate":"لا توجد حالات في هذه المحافظة","Receive":"استلام","Receive Payment":"استلام دفعة","Payment Amount:":"مبلغ الدفعة:","Payment Method:":"طريقة الدفع:","Received by:":"استلمها:","Received On:":"تاريخ الاستلام:","Collected from doctor by:":"استلمها من الطبيب:","Collected On:":"تاريخ التحصيل:","Current Delivery Time:":"موعد التسليم الحالي:","Update Delivery Time":"تحديث موعد التسليم","UPDATE":"تحديث","Additional information":"معلومات إضافية","Attachments":"المرفقات","Attachments:":"المرفقات:","Upload files":"رفع الملفات","Patient & Doctor":"المريض والطبيب","Delivery & Tags":"التسليم Tags +","Jobs information":"معلومات Jobs","Select Units":"اختيار الوحدات","Add Abutment":"إضافة Abutment","Make a Discount":"إضافة خصم","Required":"مطلوب","* Mandatory":"* إلزامي","Finalize":"الإنهاء","Assets":"الملفات","Timeline":"الجدول الزمني","Finance":"المالية","Save changes":"حفظ التغييرات","New laboratory case":"حالة مختبر جديدة","Create a production-ready case":"إنشاء حالة جاهزة للإنتاج","Capture the patient, delivery plan, and laboratory work in one clear workflow.":"سجّل بيانات المريض وخطة التسليم وعمل المختبر ضمن مسار واضح واحد.","Auto-generated case reference":"مرجع حالة تم إنشاؤه تلقائياً","Case reference":"مرجع الحالة","Generated automatically":"يتم إنشاؤه تلقائياً","Case setup":"إعداد الحالة","Patient and delivery details":"بيانات المريض والتسليم","Start with the information production needs to identify and schedule the case.":"ابدأ بالمعلومات التي يحتاجها الإنتاج لتحديد الحالة وجدولتها.","Enter patient name":"أدخل اسم المريض","Delivery date":"تاريخ التسليم","Tap to adjust the production deadline.":"اضغط لتعديل الموعد النهائي للإنتاج.","Impression type":"نوع الطبعة","Select a doctor":"اختر طبيباً","Nothing selected":"لم يتم اختيار شيء","Add only tags that help the production team act quickly.":"أضف الوسوم التي تساعد فريق الإنتاج على التصرف بسرعة فقط.","Production plan":"خطة الإنتاج","Laboratory jobs":"Jobs المختبر","Group units that share the same restoration, material, shade, and style.":"اجمع الوحدات التي تشترك في الترميم وMaterial والدرجة والنمط نفسه.","Add job":"إضافة Job","Select units":"اختيار الوحدات","Delete job":"حذف Job","Clinical context":"السياق السريري","Add instructions that cannot be expressed by the job fields.":"أضف التعليمات التي لا يمكن توضيحها في حقول Job.","Case notes":"ملاحظات الحالة","Special instructions, contacts, or clinical considerations":"تعليمات خاصة أو بيانات تواصل أو اعتبارات سريرية","Files":"الملفات","Add photos, scans, or supporting documents.":"أضف الصور أو المسوحات أو المستندات الداعمة.","Choose case files":"اختر ملفات الحالة","You can select multiple files.":"يمكنك اختيار عدة ملفات.","Choose File":"اختيار ملف","Optional":"اختياري","Apply a documented case-level adjustment.":"طبّق تعديلاً موثقاً على مستوى الحالة.","Apply discount":"تطبيق الخصم","Requires an amount and reason.":"يتطلب مبلغاً وسبباً.","Final step":"الخطوة الأخيرة","Ready to create the case?":"هل أنت جاهز لإنشاء الحالة؟","The case, jobs, files, and delivery target will be saved together.":"سيتم حفظ الحالة وJobs والملفات وموعد التسليم معاً.","Required information checklist":"قائمة المعلومات المطلوبة","Patient and doctor":"المريض والطبيب","At least one job with units":"Job واحد على الأقل مع وحدات","Create case":"إنشاء الحالة","View Voucher":"عرض السند","Receive Voucher":"استلام السند","Show / Hide":"إظهار / إخفاء",":count active cases":":count حالة نشطة",":count waiting cases":":count حالة قيد الانتظار",":count total cases":":count حالة إجمالاً",":count cases":":count حالة","Welcome back":"مرحباً بعودتك","Username":"اسم المستخدم","Password":"كلمة المرور","Enter your username":"أدخل اسم المستخدم","Enter your password":"أدخل كلمة المرور","Remember me":"تذكرني","Forgot password?":"هل نسيت كلمة المرور؟","Sign in":"تسجيل الدخول","Signing in...":"جارٍ تسجيل الدخول...","Don't have an account?":"ليس لديك حساب؟","Contact your administrator":"تواصل مع مسؤول النظام","Switch to English":"التبديل إلى الإنجليزية","Show password":"إظهار كلمة المرور","Hide password":"إخفاء كلمة المرور","Unauthorized to access admin panel":"غير مصرح لك بدخول لوحة الإدارة","Secure. Reliable. Built for dental professionals.":"آمن وموثوق، ومصمم لمتخصصي طب الأسنان.","The smart platform for dental labs that deliver excellence.":"المنصة الذكية لمختبرات الأسنان التي تتطلع إلى التميز.","Platform Administration":"إدارة المنصة","Solent Platform Administration":"إدارة منصة سولنت","Tenant Control Center":"مركز إدارة العملاء","Manage tenant provisioning, domains, and account isolation from one secure workspace.":"أدِر تجهيز العملاء والنطاقات وعزل الحسابات من مساحة عمل آمنة واحدة.","Isolated from all tenant workspaces.":"معزول عن جميع مساحات عمل العملاء.","Administrator sign in":"تسجيل دخول مسؤول المنصة","Authorized administrators only":"لمسؤولي المنصة المصرح لهم فقط","Sign in to manage Solent tenants.":"سجّل الدخول لإدارة عملاء سولنت.","This portal is separate from tenant and laboratory accounts.":"هذه البوابة منفصلة عن حسابات العملاء والمختبرات."},"dataTables":{"emptyTable":"لا توجد بيانات في الجدول","info":"عرض _START_ إلى _END_ من أصل _TOTAL_ سجل","infoEmpty":"عرض 0 إلى 0 من أصل 0 سجل","infoFiltered":"(تمت التصفية من أصل _MAX_ سجل)","lengthMenu":"عرض _MENU_ سجل","loadingRecords":"جارٍ التحميل...","processing":"جارٍ المعالجة...","search":"بحث:","zeroRecords":"لم يتم العثور على سجلات مطابقة","paginate":{"first":"الأول","last":"الأخير","next":"التالي","previous":"السابق"}}};
+    </script>
+
+</head>
+
+
+<body  class="white-content solent-theme  platform-admin-page" data-theme-screens="layouts-app  system-tenants-colors ">
+
+            <div class="solent-processing-overlay"
+     data-solent-processing-overlay
+     role="status"
+     aria-live="polite"
+     aria-label="جارٍ معالجة طلبك..."
+     hidden>
+    <div class="solent-processing-overlay__panel">
+        <span class="solent-processing-overlay__spinner" aria-hidden="true"></span>
+        <strong data-solent-processing-message>جارٍ معالجة طلبك...</strong>
+    </div>
+</div>
+
+<script>
+    window.SolentProcessingOverlay = window.SolentProcessingOverlay || (function () {
+        function element() {
+            return document.querySelector('[data-solent-processing-overlay]');
+        }
+
+        return {
+            show: function (message) {
+                var overlay = element();
+                if (!overlay) return;
+
+                var label = overlay.querySelector('[data-solent-processing-message]');
+                if (label && message) label.textContent = String(message);
+                overlay.hidden = false;
+                document.body.classList.add('solent-processing');
+            },
+            hide: function () {
+                var overlay = element();
+                if (!overlay) return;
+
+                overlay.hidden = true;
+                document.body.classList.remove('solent-processing');
+            }
+        };
+    }());
+</script>
+
+        <!-- Loading Overlay -->
+        <!-- Loading Spinner Overlay -->
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <div class="wrapper" >
+            <div class="overlay" id="overlay"></div>
+            <div class="sidebar">
+        <div class="korvion-sidebar-brand">
+        <a class="korvion-sidebar-logo" href="http://admin.solentjo.com/system/tenants"
+            aria-label="Platform administration">
+                            <strong style="line-height:1.25;" class="su-0c4c804e40">Platform<br>Administration</strong>
+                    </a>
+        <button type="button" class="solent-sidebar-close" aria-label="إغلاق القائمة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+    </div>
+    <div class="sidebar-wrapper">
+                    <ul class="nav solent-sidebar-nav">
+                <li class="solent-sidebar-section-label"><span>Platform</span></li>
+                <li class="">
+                    <a href="http://admin.solentjo.com/system/tenants">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="9" r="3"/>
+            <circle cx="17" cy="10" r="2"/>
+            <path d="M4 19c.5-3 2.2-4.5 5-4.5s4.5 1.5 5 4.5M15 15c2.8 0 4.3 1.3 4.8 3.5"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Tenants</span><small>Workspaces and provisioning</small></span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="http://admin.solentjo.com/system/databases">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <ellipse cx="12" cy="5" rx="7.5" ry="3"/>
+            <path d="M4.5 5v7c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 12v7c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-7"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Databases</span><small>Storage and table activity</small></span>
+                    </a>
+                </li>
+            </ul>
+            </div>
+    <div class="solent-sidebar-account">
+        <div class="dropup">
+            <a href="#" class="dropdown-toggle solent-sidebar-profile" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <span class="solent-sidebar-profile__avatar" aria-hidden="true">PL</span>
+                <span class="solent-sidebar-profile__meta">
+                    <span class="solent-sidebar-profile__name">Platform</span>
+                    <span class="solent-sidebar-profile__role">Administrator</span>
+                </span>
+
+            </a>
+            <ul class="dropdown-menu">
+                <li class="solent-sidebar-language-menu-item">
+                    <a href="http://main_dental_labs_app.test?ui_locale=en" class="solent-language-switcher solent-sidebar-language" lang="en"
+    dir="ltr" hreflang="en"
+    aria-label="Switch to English">
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
+    <span>English</span>
+</a>
+                </li>
+                <li>
+                    <a href="http://127.0.0.1:8991/logout" class="dropdown-item"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">تسجيل الخروج</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+            <div class="main-panel">
+                                <div class="solent-floating-topbar" aria-label="إجراءات مساحة العمل">
+                    <button type="button" class="navbar-toggle solent-mobile-sidebar-toggle" aria-label="فتح القائمة">
+                        <span class="navbar-toggler-bar bar1"></span>
+                        <span class="navbar-toggler-bar bar2"></span>
+                        <span class="navbar-toggler-bar bar3"></span>
+                    </button>
+                                            <strong  class="su-231db83012">Platform Administration</strong>
+                                    </div>
+
+                
+                <div class="content" >
+                                                            
+                        <div class="container-fluid py-3 tenant-colors-page">
+        <div class="tenant-colors-heading">
+            <div>
+                <h1 class="h3 mb-1">Tenant color scheme</h1>
+                <p class="text-muted mb-0">Smileart preview · smileart.solentjo.com</p>
+            </div>
+            <a href="http://admin.solentjo.com/system/tenants/999999" class="btn btn-outline-secondary">Back</a>
+        </div>
+
+        <form method="POST" action="http://admin.solentjo.com/system/tenants/999999/colors" class="card tenant-colors-form" data-tenant-colors>
+            <input type="hidden" name="_token" value="">            <input type="hidden" name="_method" value="PUT">            <label class="tenant-colors-toggle">
+                <input type="hidden" name="enabled" value="0">
+                <input type="checkbox" name="enabled" value="1" checked data-colors-enabled>
+                <span><strong>Use custom colors</strong><small>Turn off to use the default Solent scheme. Logos stay unchanged.</small></span>
+            </label>
+            
+            <div class="tenant-colors-layout">
+                <div class="tenant-colors-fields">
+                                                                    <div class="tenant-color-field" data-color-field>
+                            <label for="primary_color">Primary</label>
+                            <div class="tenant-color-inputs">
+                                <input type="color" value="#696355" aria-label="Choose primary color" data-color-picker>
+                                <input id="primary_color" class="form-control" name="primary_color" value="#696355" type="text" required maxlength="7" pattern="#[0-9a-fA-F]{6}" spellcheck="false" autocomplete="off" aria-describedby="primary_color-help" data-color-hex>
+                            </div>
+                            <small id="primary_color-help">Buttons and selected controls.</small>
+                                                    </div>
+                                                                    <div class="tenant-color-field" data-color-field>
+                            <label for="secondary_color">Secondary</label>
+                            <div class="tenant-color-inputs">
+                                <input type="color" value="#52616a" aria-label="Choose secondary color" data-color-picker>
+                                <input id="secondary_color" class="form-control" name="secondary_color" value="#52616a" type="text" required maxlength="7" pattern="#[0-9a-fA-F]{6}" spellcheck="false" autocomplete="off" aria-describedby="secondary_color-help" data-color-hex>
+                            </div>
+                            <small id="secondary_color-help">Secondary text and subtle surfaces.</small>
+                                                    </div>
+                                                                    <div class="tenant-color-field" data-color-field>
+                            <label for="accent_color">Accent</label>
+                            <div class="tenant-color-inputs">
+                                <input type="color" value="#696355" aria-label="Choose accent color" data-color-picker>
+                                <input id="accent_color" class="form-control" name="accent_color" value="#696355" type="text" required maxlength="7" pattern="#[0-9a-fA-F]{6}" spellcheck="false" autocomplete="off" aria-describedby="accent_color-help" data-color-hex>
+                            </div>
+                            <small id="accent_color-help">Highlights, focus outlines, and selected backgrounds.</small>
+                                                    </div>
+                                                                    <div class="tenant-color-field" data-color-field>
+                            <label for="background_color">Background</label>
+                            <div class="tenant-color-inputs">
+                                <input type="color" value="#edeeeb" aria-label="Choose background color" data-color-picker>
+                                <input id="background_color" class="form-control" name="background_color" value="#edeeeb" type="text" required maxlength="7" pattern="#[0-9a-fA-F]{6}" spellcheck="false" autocomplete="off" aria-describedby="background_color-help" data-color-hex>
+                            </div>
+                            <small id="background_color-help">The page background behind cards.</small>
+                                                    </div>
+                                    </div>
+
+                <div>
+                    <h2 class="h5">Preview</h2>
+                    <div class="tenant-color-preview" data-color-preview>
+                        <div class="tenant-color-preview__panel">
+                            <strong>Smileart preview</strong>
+                            <p>See how your colors work together.</p>
+                            <span class="tenant-color-preview__selection">Selected item</span>
+                            <span class="tenant-color-preview__button">Primary button</span>
+                        </div>
+                    </div>
+                    <p class="text-muted mt-2">Applies only to this tenant after saving. Choose dark primary and secondary colors with a light background for readable text.</p>
+                </div>
+            </div>
+            <div class="tenant-colors-actions">
+                <a href="http://admin.solentjo.com/system/tenants/999999" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save color scheme</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        (function () {
+            const form = document.querySelector('[data-tenant-colors]');
+            const preview = form.querySelector('[data-color-preview]');
+            const enabled = form.querySelector('[data-colors-enabled]');
+            const defaults = {"primary_color":"#696355","secondary_color":"#52616a","accent_color":"#696355","background_color":"#edeeeb"};
+            const fields = form.querySelectorAll('[data-color-field]');
+            function updatePreview() {
+                fields.forEach(function (field) {
+                    const hex = field.querySelector('[data-color-hex]');
+                    const value = enabled.checked ? hex.value : defaults[hex.name];
+                    if (/^#[0-9a-f]{6}$/i.test(value)) {
+                        preview.style.setProperty('--preview-' + hex.name.replace('_color', ''), value);
+                    }
+                });
+            }
+            fields.forEach(function (field) {
+                const hex = field.querySelector('[data-color-hex]');
+                const picker = field.querySelector('[data-color-picker]');
+                picker.addEventListener('input', function () { hex.value = picker.value; updatePreview(); });
+                hex.addEventListener('input', function () {
+                    if (/^#[0-9a-f]{6}$/i.test(hex.value)) picker.value = hex.value;
+                    updatePreview();
+                });
+            });
+            enabled.addEventListener('change', updatePreview);
+            updatePreview();
+        })();
+    </script>
+
+                </div>
+            </div>
+
+        </div>
+        <form id="logout-form" action="http://127.0.0.1:8991/logout" method="POST" >
+            <input type="hidden" name="_token" value="">        </form>
+    
+</body>
+
+<footer class="footer">
+    <script>
+        // Show the spinner as soon as the page starts loading
+        // window.addEventListener('beforeunload', function() {
+        //     document.getElementById('loadingOverlay').style.display = 'flex';  // Show overlay before the page unloads
+        // });
+
+        // Show the spinner once the page is loaded
+        // window.addEventListener('load', function() {
+        //     setTimeout(function() {
+        //         hideLoadingOverlay();  // Hide the overlay after 3 seconds
+        //     }, 3000);  // Delay for demonstration; adjust as needed
+        // });
+        //Show the loading overlay when the page loads (on refresh)
+        // window.addEventListener('load', function() {
+        //     document.getElementById('loadingOverlay').style.display = 'flex';
+        // });
+
+        // Hide the loading overlay after a short delay (you can adjust this as needed)
+        // window.addEventListener('load', function() {
+        //     setTimeout(function() {
+        //         document.getElementById('loadingOverlay').style.display = 'none';
+        //     }, 2000); // 2 seconds delay (adjust as needed)
+        // });
+    </script>
+
+
+    <!-- Core Libraries -->
+    <script src="http://127.0.0.1:8991/white/js/core/jquery.min.js"></script>
+    <script src="http://127.0.0.1:8991/white/js/core/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" integrity="sha384-+YQ4JLhjyBLPDQt//I+STsc9iw4uQqACwlvpslubQzn4u2UU2UFM80nGisd026JF" crossorigin="anonymous"></script>
+
+    <!-- Moment.js (needed by several plugins) -->
+    <script src="http://127.0.0.1:8991/assets/js/moment-with-locales.min.js"></script>
+
+    <!-- jQuery Plugins & Extensions -->
+    <script src="http://127.0.0.1:8991/assets/js/jquery.datetimepicker.full.js"></script>
+    <script src="http://127.0.0.1:8991/assets/js/jquery.imagesloader-1.0.1.js"></script>
+    <script src="http://127.0.0.1:8991/assets/js/jquery.repeater.js" defer></script>
+    <script src="http://127.0.0.1:8991/assets/js/lightgallery.js"></script>
+
+    <!-- Bootstrap Plugins -->
+    <script src="http://127.0.0.1:8991/white/js/plugins/bootstrap-notify.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+
+    <!-- DataTables Core & Extensions (keep together) -->
+    <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js" integrity="sha512-a9NgEEK7tsCvABL7KqtUTQjl69z7091EVPpw5KxPlZ93T141ffe1woLtbXTX+r2/8TtTvRX/v4zTL2UlMUPgwg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
+
+    <!-- Font Awesome (Kit disabled - 403 error, using CDN versions loaded in pages) -->
+    
+    <script src="http://127.0.0.1:8991/assets/js/fontawesome-iconpicker.js"></script>
+
+    <!-- Third-party Utilities -->
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="http://127.0.0.1:8991/assets/js/ysh-custom-js/v3scripts.js" defer></script>
+    <!-- UI Components & Features -->
+    <script src="http://127.0.0.1:8991/assets/js/sweetalert2.min.js"></script>
+    <script src="http://127.0.0.1:8991/assets/js/sidebar-scroll.js"></script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js" integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- Theme & Custom Scripts (load last) -->
+    <script src="http://127.0.0.1:8991/white/js/white-dashboard.min.js?v=1.0.0"></script>
+    <script src="http://127.0.0.1:8991/white/js/theme.js"></script>
+    <script src="http://127.0.0.1:8991/assets/js/ysh-custom-js/ysh-fuzzy-tools.js"></script>
+    <script>
+        window.solentDataTableButtons = function (withColumns) {
+            if (!window.jQuery || !jQuery.fn.dataTable || !jQuery.fn.dataTable.Buttons) {
+                return [];
+            }
+
+            var buttons = [
+                { extend: 'copyHtml5', text: window.SolentI18n?.messages?.Copy || 'Copy' },
+                { extend: 'csvHtml5', text: 'CSV' },
+                { extend: 'excelHtml5', text: 'Excel' },
+                { extend: 'print', text: window.SolentI18n?.messages?.Print || 'Print' }
+            ];
+
+            if (withColumns) {
+                buttons.push({ extend: 'colvis', text: window.SolentI18n?.messages?.Columns || 'Columns' });
+            }
+
+            return buttons;
+        };
+    </script>
+    <script>
+        $(document).ready(function () {
+            $().ready(function () {
+                $sidebar = $('.sidebar');
+                $navbar = $('.navbar');
+                $main_panel = $('.main-panel');
+
+                $full_page = $('.full-page');
+
+                $sidebar_responsive = $('body > .navbar-collapse');
+                sidebar_mini_active = true;
+                white_color = false;
+
+                window_width = $(window).width();
+
+                fixed_plugin_open = $('.sidebar .sidebar-wrapper .nav li.active a p').html();
+
+                $('.fixed-plugin a').click(function (event) {
+                    if ($(this).hasClass('switch-trigger')) {
+                        if (event.stopPropagation) {
+                            event.stopPropagation();
+                        } else if (window.event) {
+                            window.event.cancelBubble = true;
+                        }
+                    }
+                });
+                console.log('Plugin');
+
+                $('.fixed-plugin .background-color span').click(function () {
+                    $(this).siblings().removeClass('active');
+                    $(this).addClass('active');
+
+                    var new_color = $(this).data('color');
+
+                    if ($sidebar.length != 0) {
+                        $sidebar.attr('data', new_color);
+                    }
+
+                    if ($main_panel.length != 0) {
+                        $main_panel.attr('data', new_color);
+                    }
+
+                    if ($full_page.length != 0) {
+                        $full_page.attr('filter-color', new_color);
+                    }
+
+                    if ($sidebar_responsive.length != 0) {
+                        $sidebar_responsive.attr('data', new_color);
+                    }
+                });
+
+                $('.switch-sidebar-mini input').on("switchChange.bootstrapSwitch", function () {
+                    var $btn = $(this);
+
+                    if (sidebar_mini_active == true) {
+                        $('body').removeClass('sidebar-mini');
+                        sidebar_mini_active = false;
+                        whiteDashboard.showSidebarMessage('Sidebar mini deactivated...');
+                    } else {
+                        $('body').addClass('sidebar-mini');
+                        sidebar_mini_active = true;
+                        whiteDashboard.showSidebarMessage('Sidebar mini activated...');
+                    }
+
+                    // we simulate the window Resize so the charts will get updated in realtime.
+                    var simulateWindowResize = setInterval(function () {
+                        window.dispatchEvent(new Event('resize'));
+                    }, 180);
+
+                    // we stop the simulation of Window Resize after the animations are completed
+                    setTimeout(function () {
+                        clearInterval(simulateWindowResize);
+                    }, 1000);
+                });
+
+                $('.switch-change-color input').on("switchChange.bootstrapSwitch", function () {
+                    var $btn = $(this);
+
+                    if (white_color == true) {
+                        $('body').addClass('change-background');
+                        setTimeout(function () {
+                            $('body').removeClass('change-background');
+                            $('body').removeClass('white-content');
+                        }, 900);
+                        white_color = false;
+                    } else {
+                        $('body').addClass('change-background');
+                        setTimeout(function () {
+                            $('body').removeClass('change-background');
+                            $('body').addClass('white-content');
+                        }, 900);
+
+                        white_color = true;
+                    }
+                });
+
+                $('.light-badge').click(function () {
+                    $('body').addClass('white-content');
+                });
+
+                $('.dark-badge').click(function () {
+                    $('body').removeClass('white-content');
+                });
+            });
+            document.querySelectorAll('td.clickable[data-toggle="modal"][data-target^="#waitingDialogdelivery"]').forEach(el => {
+
+                el.addEventListener('click', function () {
+                    const target = this.getAttribute('data-target'); // e.g. "#waitingDialogdelivery175"
+                    const match = target.match(/#waitingDialogdelivery(\d+)/);
+                    console.log("row clicked, match:", match);
+                    if (match) {
+                        console.log("setting lastCaseClickedCase:", match);
+                        window.lastCaseClickedCase = parseInt(match[1]);
+                        console.log("Clicked case ID:", window.lastCaseClickedCase);
+                    }
+                });
+            });
+
+        });
+    </script>
+    <script>
+
+        function setCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+        }
+
+        let datePickersInPage = $('.SDTP');
+        $(document).ready(function () {
+            $('.body-content').click(function (e) {
+                var body = jQuery('body');
+                var bodyposition = body.css('position');
+
+                if (bodyposition != 'relative') {
+
+
+                } else {
+                    if (body.hasClass('sidebar-open'))
+                        body.removeClass('sidebar-open');
+
+                }
+            });
+            if (datePickersInPage.length < 0)
+                setDateTimePickersInPage();
+            if (datePickersInPage.length != 0) {
+                $.datetimepicker.setDateFormatter('moment');
+                $.datetimepicker.setDateFormatter({
+                    parseDate: function (date, format) {
+                        var d = moment(date, format);
+                        return d.isValid() ? d.toDate() : false;
+                    },
+
+                    formatDate: function (date, format) {
+                        return moment(date).format(format);
+                    },
+
+                    //Optional if using mask input
+                    formatMask: function (format) {
+                        return format
+                            .replace(/Y{4}/g, '9999')
+                            .replace(/Y{2}/g, '99')
+                            .replace(/M{2}/g, '19')
+                            .replace(/D{2}/g, '39')
+                            .replace(/H{2}/g, '29')
+                            .replace(/m{2}/g, '59')
+                            .replace(/s{2}/g, '59');
+                    }
+                });
+                datePickersInPage.each(function () {
+                    let loadedDate = new Date($(this).val());
+                    let formattedForPicker = moment(loadedDate).format('DD MMM, YYYY hh:mm a');
+                    $(this).val(formattedForPicker);
+                });
+                datePickersInPage.each(function () {
+                    $(this).datetimepicker({
+
+                        format: 'DD MMM, YYYY hh:mm a',
+                        formatTime: 'hh:mm a',
+                        formatDate: 'DD MMM, YYYY',
+                        step: 30,
+                        widgetPositioning: {
+                            horizontal: 'right',
+                            vertical: 'top'
+                        }
+
+                    });
+                });
+                $('form').submit(formatDateForSubmittion);
+            }
+
+
+            $(".clearOnAll").on("changed.bs.select", function (e, clickedIndex, isSelected, oldValue) {
+                    console.log('clear on all');
+                    if (clickedIndex == null && isSelected == null) {
+                        var selectedItems = ($(this).selectpicker('val') || []).length;
+                        var allItems = $(this).find('option:not([disabled])').length;
+                        if (selectedItems == allItems) {
+                            console.log('selected all');
+                        } else {
+                            console.log('deselected all');
+                        }
+                    } else {
+
+                        var selectedD = $(this).find('option').eq(clickedIndex).text().trim();
+                        console.log('selectedD');
+                        console.log(selectedD);
+                        //console.log('selectedD: ' + selectedD +  ' oldValue: ' + oldValue);
+                        if (selectedD == "All" || selectedD == "All") {
+                            $(this).val('all');
+                            $(this).selectpicker('refresh');
+                            console.log('inside if all')
+                        } else {
+                            $(this).children("option[value='all']").prop("selected", false);
+                            $(this).selectpicker('refresh');
+                        }
+                    }
+                }
+            );
+
+
+            $('.reOverlay').hover(
+                function () {
+                    // When hover the #slide_img img hide the div.shadow
+                    $('.reOverlay').hide();
+                }, function () {
+                    // When out of hover the #slide_img img show the div.shadow
+                    $('.reOverlay').show();
+                }
+            );
+        });
+
+        function setDateTimePickersInPage() {
+            datePickersInPage = $('.SDTP');
+        }
+
+        function formatDateForSubmittion() {
+            if (datePickersInPage.length < 0)
+                setDateTimePickersInPage();
+            datePickersInPage.each(function () {
+                var d = $(this).datetimepicker('getValue');
+                var dateFormattedForDB = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ":" + d.getMinutes();
+                console.log("Date value: " + d + ' formatted : ' + dateFormattedForDB);
+                $(this).val(dateFormattedForDB);
+            });
+        }
+
+
+        let tables = $('.globalTable');
+        if (tables) {
+            tables.DataTable({
+                "pageLength": 25,
+                "searching": false,
+                "lengthChange": false,
+
+                "columnDefs": [
+                    {targets: [0], visible: false}
+                ]
+
+
+            });
+            tables.addClass("hover compact  stripe");
+        }
+        var tables2 = $('.casesFlowTable');
+        if (tables2) {
+            tables2.DataTable({
+                "pageLength": 25,
+                "searching": false,
+                "lengthChange": false,
+                "fixedHeader": true,
+
+            });
+            tables2.addClass("nowrap compact  stripe");
+        }
+
+        //            var myVar;
+        //
+        //            function myFunction() {
+        //            myVar = setTimeout(showPage, 3000);
+        //        }
+        //
+        //            function showPage() {
+        //            document.getElementById("loader").style.display = "none";
+        //            document.getElementById("myDiv").style.display = "block";
+        //        }
+
+
+    </script>
+
+    <script>
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     // Select all forms on the page
+        //     const forms = document.querySelectorAll('form');
+
+        //     // Loop through each form
+        //     forms.forEach(function (form) {
+        //         // Listen for the submit event on the form
+        //         form.addEventListener('submit', function (event) {
+        //             // Prevent the default form submission (if you want to handle it with AJAX, etc.)
+        //             // event.preventDefault();
+
+        //             // Select all submit buttons within the current form
+        //             const submitButtons = form.querySelectorAll('button[type="submit"], input[type="submit"]');
+
+        //             // Disable all submit buttons
+        //             submitButtons.forEach(function (button) {
+        //                 button.disabled = true; // Disable the button
+        //                 button.innerHTML = `<div class="spinner-grow text-success" role="status"><span class="sr-only">Submitting...</span></div>`; // Optionally change button text
+        //             });
+
+        //             // Simulate form submission (e.g., using AJAX)
+
+        //         });
+        //     });
+        // });
+    </script>
+    <script>
+        const navbarToggle = document.querySelector('.solent-mobile-sidebar-toggle');
+        const sidebarClose = document.querySelector('.solent-sidebar-close');
+        const overlay = document.getElementById('overlay');
+
+        const setSidebarOpen = function (isOpen) {
+            document.documentElement.classList.toggle('nav-open', isOpen);
+            document.body.classList.toggle('no-scroll', isOpen);
+
+            if (navbarToggle) {
+                navbarToggle.classList.toggle('toggled', isOpen);
+                navbarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                navbarToggle.setAttribute('aria-label', isOpen
+                    ? (window.SolentI18n?.messages?.['Close menu'] || 'Close menu')
+                    : (window.SolentI18n?.messages?.['Open menu'] || 'Open menu'));
+            }
+
+            if (overlay) {
+                overlay.classList.toggle('active', isOpen);
+            }
+        };
+
+        if (navbarToggle) {
+            navbarToggle.setAttribute('aria-expanded', 'false');
+            navbarToggle.addEventListener('click', function () {
+                setSidebarOpen(!document.documentElement.classList.contains('nav-open'));
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', function () {
+                setSidebarOpen(false);
+            });
+        }
+
+        if (sidebarClose) {
+            sidebarClose.addEventListener('click', function () {
+                setSidebarOpen(false);
+                navbarToggle?.focus();
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && document.documentElement.classList.contains('nav-open')) {
+                setSidebarOpen(false);
+                navbarToggle?.focus();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 991 && document.documentElement.classList.contains('nav-open')) {
+                setSidebarOpen(false);
+            }
+        });
+    </script>
+
+    <div class="copyright">
+        <span class="su-690ecd693d solent-app-release" dir="ltr" style="margin-inline-end: 12px;white-space: nowrap;">
+            Version 1.1 &middot; Updated Aug 2026
+        </span>
+        2026
+        <a target="_blank">©  <b  class="su-86d1edcf8c"> Korvion </b></a>
+
+    </div>
+    <script>
+        if (typeof $.fn.dataTable === 'undefined' && typeof jQuery.fn.dataTable !== 'undefined') {
+            $.fn.dataTable = jQuery.fn.dataTable;
+            $.fn.DataTable = jQuery.fn.DataTable;
+        }
+    </script>
+    <script src="http://127.0.0.1:8991/assets/js/solent-i18n.js"></script>
+    
+        
+
+</footer>
+
+</html>

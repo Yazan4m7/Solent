@@ -1,0 +1,20 @@
+const {chromium}=require('C:/Users/Yazan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const path=require('path');
+(async()=>{
+ const out=path.resolve('output/pdf/solent-visit-v3');
+ const browser=await chromium.launch({headless:true,channel:'chrome'});
+ const page=await browser.newPage({viewport:{width:794,height:1123},deviceScaleFactor:3});
+ await page.emulateMedia({media:'print'});
+ await page.goto('file:///'+path.join(out,'solent-two-pages.html').replaceAll('\\','/'));
+ await page.evaluate(()=>document.fonts.ready);
+ const geometry=await page.evaluate(()=>({pages:document.querySelectorAll('main.page').length,images:[...document.images].every(i=>i.complete&&i.naturalWidth>0),sheets:[...document.querySelectorAll('main.page')].map(p=>({height:p.getBoundingClientRect().height,rows:[...p.querySelectorAll(':scope > section,:scope > footer')].map(e=>({class:e.className,top:e.getBoundingClientRect().top-p.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom-p.getBoundingClientRect().top})),screenRatios:[...p.querySelectorAll('.display,.desktop-display')].map(e=>({width:e.clientWidth,height:e.clientHeight,ratio:e.clientWidth/e.clientHeight}))}))}));
+ console.log(JSON.stringify(geometry,null,2));
+ if(geometry.pages!==2||!geometry.images)throw new Error('Page/image validation failed');
+ await page.pdf({path:path.join(out,'Solent-A4-two-pages.pdf'),format:'A4',printBackground:true,preferCSSPageSize:true});
+ for(let i=0;i<2;i++) await page.locator('main.page').nth(i).screenshot({path:path.join(out,`page-${i+1}.png`)});
+ await page.locator('.portal-art').screenshot({path:path.join(out,'portal-phone-desktop.png'),omitBackground:true});
+ await page.goto('file:///'+path.join(out,'portal-login-concept.html').replaceAll('\\','/'));
+ await page.evaluate(()=>document.fonts.ready);
+ await page.locator('.portal-ui').screenshot({path:path.join(out,'portal-login-concept.png')});
+ await browser.close();
+})();

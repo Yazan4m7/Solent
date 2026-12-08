@@ -1,0 +1,23 @@
+{
+  "source_order": [
+    3,
+    4,
+    5,
+    1,
+    2,
+    6
+  ],
+  "display_order": [
+    "delivery",
+    "figures",
+    "pricing",
+    "monitor",
+    "archive",
+    "portal"
+  ],
+  "artwork": "HTML/CSS marketing mockups with demo data; MacBook devices for delivery, figures, pricing, monitoring and archive; iMac plus phone for portal. No ceiling-mounted monitor.",
+  "archival_copy": "ارجع لأي حالة قديمة بصورها وتفاصيلها، واعرف مين اشتغلها ومتى تمّ الشغل.",
+  "removed": "Requested study-scope footer sentence",
+  "original_A_sha256": "899d91ca40109e1957979badbb9458e813b62d5c574307f4aede9b412b86cf06",
+  "research": "Evidence describes the cited external studies and their systems. Popa is self-reported problem evidence, not a measured reduction in calls. Study source metadata retained in earlier README."
+}

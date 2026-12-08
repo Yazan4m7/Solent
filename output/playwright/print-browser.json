@@ -1,0 +1,149 @@
+[
+  {
+    "name": "invoice",
+    "status": 200,
+    "scope": "generic-invoice-view",
+    "width": 360,
+    "documentWidth": 360,
+    "overflow": false
+  },
+  {
+    "name": "invoice",
+    "status": 200,
+    "scope": "generic-invoice-view",
+    "width": 390,
+    "documentWidth": 390,
+    "overflow": false
+  },
+  {
+    "name": "invoice",
+    "status": 200,
+    "scope": "generic-invoice-view",
+    "width": 430,
+    "documentWidth": 430,
+    "overflow": false
+  },
+  {
+    "name": "invoice",
+    "status": 200,
+    "scope": "generic-invoice-view",
+    "width": 1440,
+    "documentWidth": 1440,
+    "overflow": false
+  },
+  {
+    "name": "invoice",
+    "print": {
+      "page": "solent-generic-invoice-view",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 893.921875,
+        "top": 0,
+        "right": 1440,
+        "bottom": 893.921875,
+        "left": 0
+      },
+      "shellVisible": false
+    }
+  },
+  {
+    "name": "payment-invoice",
+    "status": 200,
+    "scope": "generic-payment-invoice",
+    "width": 360,
+    "documentWidth": 360,
+    "overflow": false
+  },
+  {
+    "name": "payment-invoice",
+    "status": 200,
+    "scope": "generic-payment-invoice",
+    "width": 390,
+    "documentWidth": 390,
+    "overflow": false
+  },
+  {
+    "name": "payment-invoice",
+    "status": 200,
+    "scope": "generic-payment-invoice",
+    "width": 430,
+    "documentWidth": 430,
+    "overflow": false
+  },
+  {
+    "name": "payment-invoice",
+    "status": 200,
+    "scope": "generic-payment-invoice",
+    "width": 1440,
+    "documentWidth": 1440,
+    "overflow": false
+  },
+  {
+    "name": "payment-invoice",
+    "print": {
+      "page": "solent-generic-payment-invoice",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "top": 0,
+        "right": 1440,
+        "bottom": 1000,
+        "left": 0
+      },
+      "shellVisible": false
+    }
+  },
+  {
+    "name": "statement-print",
+    "status": 200,
+    "scope": " clients-clients-statement ",
+    "width": 360,
+    "documentWidth": 360,
+    "overflow": false
+  },
+  {
+    "name": "statement-print",
+    "status": 200,
+    "scope": " clients-clients-statement ",
+    "width": 390,
+    "documentWidth": 390,
+    "overflow": false
+  },
+  {
+    "name": "statement-print",
+    "status": 200,
+    "scope": " clients-clients-statement ",
+    "width": 430,
+    "documentWidth": 430,
+    "overflow": false
+  },
+  {
+    "name": "statement-print",
+    "status": 200,
+    "scope": " clients-clients-statement ",
+    "width": 1440,
+    "documentWidth": 1440,
+    "overflow": false
+  },
+  {
+    "name": "statement-print",
+    "print": {
+      "page": "solent-clients-clients-statement",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 401.375,
+        "top": 0,
+        "right": 1440,
+        "bottom": 401.375,
+        "left": 0
+      },
+      "shellVisible": false
+    }
+  }
+]

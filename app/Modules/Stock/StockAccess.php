@@ -31,4 +31,10 @@ class StockAccess
     {
         return Schema::hasTable('solent_stock_materials') && Schema::hasTable('solent_stock_movements');
     }
+
+    public static function suppliersInstalled(): bool
+    {
+        return Schema::hasTable('solent_stock_suppliers')
+            && Schema::hasTable('solent_stock_receipts');
+    }
 }

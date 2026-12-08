@@ -36,7 +36,7 @@
         $showManagement = $canAccessSidebar(120) || $showBilling || (bool) ($sidebarUser->is_admin ?? false);
         $ui = trans('ui.dom');
     @endphp
-    <div class="korvion-sidebar-brand solent-workspace-brand">
+    <div class="korvion-sidebar-brand solent-workspace-brand justify-content-center position-relative">
         <a class="korvion-sidebar-logo" href="{{ $isPlatformAdminPage ? route('system.tenants.index') : route('home') }}"
             aria-label="{{ $isPlatformAdminPage ? 'Platform administration' : $sidebarBrandName . ' home' }}">
             @if ($isPlatformAdminPage)
@@ -44,13 +44,8 @@
             @else
                 <img class="korvion-sidebar-logo-full{{ !empty($brandingSidebarLogoForceWhite) ? ' korvion-sidebar-logo-full--white' : '' }}{{ str_contains($sidebarBrandMark, 'images/brands/solent/') ? ' korvion-sidebar-logo-full--solent' : '' }}" src="{{ $sidebarBrandMark }}" alt="{{ $sidebarBrandName }} sidebar logo" onerror="this.onerror=null;this.src='{{ $sidebarBrandMarkFallback }}';">
             @endif
-            <span class="solent-sidebar-workspace">{{ $ui['Workspace'] ?? 'Workspace' }}</span>
-            <span class="solent-sidebar-brand-state" title="{{ __('workspace.workspace_active') }}">
-                <span class="solent-status-dot solent-tone-success" aria-hidden="true"></span>
-                <bdi>{{ $sidebarBrandName }}</bdi>
-            </span>
         </a>
-        <button type="button" class="solent-sidebar-close" aria-label="{{ $ui['Close menu'] ?? 'Close menu' }}">
+        <button type="button" class="solent-sidebar-close position-absolute" aria-label="{{ $ui['Close menu'] ?? 'Close menu' }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
         </button>
     </div>
@@ -293,6 +288,11 @@
                             <li class="{{ request()->routeIs('stock.movements.index') ? 'active' : '' }}">
                                 <a href="{{ route('stock.movements.index') }}"><span>{{ __('stock.movements') }}</span></a>
                             </li>
+                            @if (\App\Modules\Stock\StockAccess::suppliersInstalled())
+                                <li class="{{ request()->routeIs('stock.suppliers.*') ? 'active' : '' }}">
+                                    <a href="{{ route('stock.suppliers.index') }}"><span>{{ __('stock.suppliers') }}</span></a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
@@ -320,9 +320,6 @@
     <div class="solent-sidebar-account">
         <div class="solent-sidebar-controls">
             <button type="button" class="solent-back-top"><i class="fa-solid fa-angles-up" aria-hidden="true"></i>{{ __('workspace.back_top') }}</button>
-            <button type="button" class="solent-sidebar-control" aria-keyshortcuts="Control+B Meta+B">
-                <i class="fa-solid fa-table-columns" aria-hidden="true"></i>{{ __('workspace.sidebar') }} <kbd class="solent-shortcut" dir="ltr">Ctrl B</kbd>
-            </button>
         </div>
         <div class="dropup">
             <a href="#" class="dropdown-toggle solent-sidebar-profile" data-toggle="dropdown"
@@ -335,6 +332,14 @@
 
             </a>
             <ul class="dropdown-menu">
+                @if (!$isPlatformAdminPage && Route::has('help.index'))
+                    <li class="px-2">
+                        <a href="{{ route('help.index', [], false) }}" class="solent-language-switcher solent-sidebar-language" dir="{{ app()->isLocale('ar') ? 'rtl' : 'ltr' }}" @if (request()->routeIs('help.index', 'solent-help.index')) aria-current="page" @endif>
+                            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                            <span>{{ app()->isLocale('ar') ? 'المساعدة' : 'Help' }}</span>
+                        </a>
+                    </li>
+                @endif
                 <li class="solent-sidebar-language-menu-item">
                     <x-language-switcher class="solent-sidebar-language" />
                 </li>

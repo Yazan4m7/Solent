@@ -1,0 +1,328 @@
+{
+  "modules": [
+    {
+      "file": "auth.css",
+      "rules": 77,
+      "bytes": 11268
+    },
+    {
+      "file": "components.css",
+      "rules": 94,
+      "bytes": 14864
+    },
+    {
+      "file": "finance.css",
+      "rules": 376,
+      "bytes": 92387
+    },
+    {
+      "file": "management.css",
+      "rules": 385,
+      "bytes": 89537
+    },
+    {
+      "file": "platform-auth.css",
+      "rules": 55,
+      "bytes": 7905
+    },
+    {
+      "file": "plugins.css",
+      "rules": 411,
+      "bytes": 54150
+    },
+    {
+      "file": "print.css",
+      "rules": 7,
+      "bytes": 897
+    },
+    {
+      "file": "range-picker.css",
+      "rules": 26,
+      "bytes": 3501
+    },
+    {
+      "file": "reports.css",
+      "rules": 634,
+      "bytes": 157087
+    },
+    {
+      "file": "shell.css",
+      "rules": 204,
+      "bytes": 34393
+    },
+    {
+      "file": "status.css",
+      "rules": 19,
+      "bytes": 2529
+    },
+    {
+      "file": "theme.css",
+      "rules": 0,
+      "bytes": 509
+    },
+    {
+      "file": "tokens.css",
+      "rules": 2,
+      "bytes": 3890
+    },
+    {
+      "file": "workflows.css",
+      "rules": 1045,
+      "bytes": 215055
+    }
+  ],
+  "colors": [
+    {
+      "value": "#e6ebec",
+      "uses": 2,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#4f46e5",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#4338ca",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#c7d2fe",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#eef2ff",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "rgba(79, 70, 229, .16)",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#24695b",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#edf5f0",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#9a6828",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#fbf5e9",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#b44141",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#fcf1ef",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#172a3a",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#697a87",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#7a8a94",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#ffffff",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#f3f4f3",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#f9faf8",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#dce2e5",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#e3e9ea",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "rgba(23, 42, 58, .12)",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "rgba(23, 42, 58, .03)",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#f4f8fc",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#d8e8f3",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#a8cce1",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#609dc3",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#1a6fa8",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#526470",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#e9eeec",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "#d5dddf",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    },
+    {
+      "value": "rgba(23, 42, 58, .44)",
+      "uses": 1,
+      "files": [
+        "tokens.css"
+      ],
+      "example": ":root"
+    }
+  ],
+  "bundle": {
+    "bytes": 492016,
+    "gzipBytes": 66135
+  }
+}

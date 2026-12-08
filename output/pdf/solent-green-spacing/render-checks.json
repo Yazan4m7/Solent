@@ -1,0 +1,84 @@
+{
+  "pages": 2,
+  "images": true,
+  "indices": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+  ],
+  "headings": [
+    "التوصيل وتقليل التأخير",
+    "تقارير وأرقام مختبرك قدامك",
+    "تسعير حسب كل طبيب",
+    "كل حالة وتاريخها بمكان واحد",
+    "بوابة خاصة للأطباء",
+    "نظام كامل، مش شاشة وحدة"
+  ],
+  "hasProfit": false,
+  "featureCount": 8,
+  "overflow": [],
+  "sections": [
+    {
+      "class": "row merged-row",
+      "top": 1235.890625,
+      "bottom": 1440.921875,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 205.03125
+    },
+    {
+      "class": "row portal-row",
+      "top": 1477.78125,
+      "bottom": 1666.75,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 188.96875
+    },
+    {
+      "class": "row system-row",
+      "top": 1700.78125,
+      "bottom": 1918.625,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 217.84375
+    },
+    {
+      "class": "studies",
+      "top": 1938.890625,
+      "bottom": 2139.203125,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 200.3125
+    }
+  ],
+  "sectionGaps": [
+    36.859375,
+    34.03125,
+    20.265625
+  ],
+  "sourceGap": 10,
+  "footers": [
+    1,
+    1
+  ],
+  "benefitSizes": [
+    "26.6667px",
+    "26.6667px",
+    "26.6667px",
+    "24px",
+    "24px",
+    "26.6667px"
+  ],
+  "impactColor": "rgb(0, 0, 0)",
+  "titleSizes": {
+    "first": "29.3333px",
+    "second": "40px"
+  }
+}

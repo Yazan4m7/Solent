@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="">
+        <link rel="icon" href="http://solent.test/images/brands/solent/solent_icon_white.svg?v=20260603-favwhite1">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <style>
+:root {
+    --brand-primary: #c89b3c;
+    --brand-secondary: #e6c77a;
+    --brand-accent: #0f141c;
+    --brand-background: #0b1117;
+}
+</style>
+            <title>Production Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+
+    <!-- Core Framework CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" media="all"
+        integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l')" crossorigin="anonymous">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+
+    <!-- Third-party/Plugin CSS -->
+    <link href="http://solent.test/assets/css/jquery.datetimepicker.min.css" rel="stylesheet">
+    <link href="//cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <link href="//cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css" rel="stylesheet"
+        type="text/css" />
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" rel="stylesheet"
+        type="text/css" />
+    <link href="http://solent.test/assets/css/sweetalert2.min.css" rel="stylesheet" />
+
+    <!-- Theme CSS -->
+    <link href="http://solent.test/assets/css/white-dashboard.css" rel="stylesheet" />
+
+    <link href="http://solent.test/assets/css/nucleo-icons.css" rel="stylesheet" />
+
+    
+    <link href="http://solent.test/assets/css/solent-theme.css?id=39a3b8a6b503e0564161311fb9e295fa" rel="stylesheet" />
+
+    <script>
+        window.SolentI18n = {"locale":"en","direction":"ltr","messages":{"Not Ready":"Not Ready","AI Agent":"Robik (AI AGENT)","Account Statement":"Account Statement","Statement Of Account":"Statement Of Account","From date":"From date","To date":"To date","Apply":"Apply","All time":"All time","Print":"Print","Print account statement":"Print account statement","Prepared for":"Prepared for","Account overview":"Account overview","logo":"logo","Doctor prefix":"Dr.","A complete record of invoices, payments, discounts, and the resulting account balance.":"A complete record of invoices, payments, discounts, and the resulting account balance.","Opening balance":"Opening balance","Invoices":"Invoices","Payments":"Payments","Discounts":"Discounts","Balance due":"Balance due","Transaction history":"Transaction history","Transactions count":":count transactions","Date":"Date","Transaction":"Transaction","Description":"Description","Payment":"Payment","Amount":"Amount","Balance":"Balance","Invoice":"Invoice","Discount":"Discount","No transactions were recorded for this period.":"No transactions were recorded for this period.","* Discount applied to one or more transactions.":"* Discount applied to one or more transactions.","Generated from the account ledger for the selected period.":"Generated from the account ledger for the selected period.","Closing balance":"Closing balance","Precision dental labs, refined.":"Precision dental labs, refined."},"dataTables":{"emptyTable":"No data available in table","info":"Showing _START_ to _END_ of _TOTAL_ entries","infoEmpty":"Showing 0 to 0 of 0 entries","infoFiltered":"(filtered from _MAX_ total entries)","lengthMenu":"Show _MENU_ entries","loadingRecords":"Loading...","processing":"Processing...","search":"Search:","zeroRecords":"No matching records found","paginate":{"first":"First","last":"Last","next":"Next","previous":"Previous"}}};
+    </script>
+
+</head>
+
+
+<body  class="white-content solent-theme production-control-v2-page" data-theme-screens="layouts-app  cases-cases-partials-operations-view-toggle ">
+
+            <div class="solent-processing-overlay"
+     data-solent-processing-overlay
+     role="status"
+     aria-live="polite"
+     aria-label="Processing your request..."
+     hidden>
+    <div class="solent-processing-overlay__panel">
+        <span class="solent-processing-overlay__spinner" aria-hidden="true"></span>
+        <strong data-solent-processing-message>Processing your request...</strong>
+    </div>
+</div>
+
+<script>
+    window.SolentProcessingOverlay = window.SolentProcessingOverlay || (function () {
+        function element() {
+            return document.querySelector('[data-solent-processing-overlay]');
+        }
+
+        return {
+            show: function (message) {
+                var overlay = element();
+                if (!overlay) return;
+
+                var label = overlay.querySelector('[data-solent-processing-message]');
+                if (label && message) label.textContent = String(message);
+                overlay.hidden = false;
+                document.body.classList.add('solent-processing');
+            },
+            hide: function () {
+                var overlay = element();
+                if (!overlay) return;
+
+                overlay.hidden = true;
+                document.body.classList.remove('solent-processing');
+            }
+        };
+    }());
+</script>
+
+        <!-- Loading Overlay -->
+        <!-- Loading Spinner Overlay -->
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <div class="wrapper" >
+            <div class="overlay" id="overlay"></div>
+            <div class="sidebar">
+        <div class="korvion-sidebar-brand">
+        <a class="korvion-sidebar-logo" href="http://solent.test/main-dashboard"
+            aria-label="Solent home">
+                            <img class="korvion-sidebar-logo-full korvion-sidebar-logo-full--solent" src="http://solent.test/images/brands/solent/solent-sidebar.svg" alt="Solent sidebar logo" onerror="this.onerror=null;this.src='http://solent.test/images/brands/solent/solent-sidebar.svg';">
+                    </a>
+        <button type="button" class="solent-sidebar-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+    </div>
+    <div class="sidebar-wrapper">
+                            <div class="solent-sidebar-quick-action">
+                <a href="http://solent.test/new-case">
+                    <span class="solent-sidebar-quick-action__icon">
+                        <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+            <path d="M12 8v8M8 12h8"/>
+            </svg>
+                    </span>
+                    <span class="solent-sidebar-quick-action__copy">
+                        <strong>Create new case</strong>
+                        <small>Start a production order</small>
+                    </span>
+                </a>
+            </div>
+                <ul class="nav solent-sidebar-nav">
+                            <li class="solent-sidebar-section-label"><span>Overview</span></li>
+            
+                            <li class="">
+                    <a href="http://solent.test/main-dashboard">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 11.5 12 4l9 7.5"/>
+            <path d="M5.5 10v9h13v-9M9.5 19v-5h5v5"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Home</span><small>Business snapshot</small></span>
+                    </a>
+                </li>
+            
+                            <li class="">
+                    <a href="http://solent.test/operations-dashboard">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="6" height="6" rx="1"/>
+            <rect x="14" y="4" width="6" height="6" rx="1"/>
+            <rect x="4" y="14" width="6" height="6" rx="1"/>
+            <rect x="14" y="14" width="6" height="6" rx="1"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Operations</span><small>Live production overview</small></span>
+                    </a>
+                </li>
+            
+                            <li class="solent-sidebar-divider" role="separator"></li>
+                <li class="solent-sidebar-section-label"><span>Workspace</span></li>
+            
+                            <li class="">
+                    <a href="http://solent.test/cases">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="6" width="16" height="13" rx="2"/>
+            <path d="M9 6V4h6v2M4 11h16M10 11v2h4v-2"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Cases</span><small>Search and manage orders</small></span>
+                    </a>
+                </li>
+            
+                            <li class="">
+                    <a href="http://solent.test/cases-monitor">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="13" rx="2"/>
+            <path d="M8 21h8M12 17v4M7 9h3v4H7zM14 7h3v6h-3z"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Live monitor</span><small>Track active workflow</small></span>
+                    </a>
+                </li>
+            
+                            <li class="">
+                    <a href="http://solent.test/delivery-schedule">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8"/>
+            <path d="M12 8v4l3 2"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Deliveries</span><small>Schedule and dispatch</small></span>
+                    </a>
+                </li>
+            
+                            <li class="">
+                    <a href="http://solent.test/doctors/index">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="9" r="3"/>
+            <circle cx="17" cy="10" r="2"/>
+            <path d="M4 19c.5-3 2.2-4.5 5-4.5s4.5 1.5 5 4.5M15 15c2.8 0 4.3 1.3 4.8 3.5"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Clients</span><small>Doctors and clinics</small></span>
+                    </a>
+                </li>
+            
+                            <li>
+                    <a href="#" class="solent-sidebar-disabled-link" aria-disabled="true" tabindex="-1" onclick="return false;">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m8 4 4 2-4 2-4-2 4-2ZM16 4l4 2-4 2-4-2 4-2ZM12 12l4 2-4 2-4-2 4-2Z"/>
+            <path d="M4 6v4l4 2 4-2V6M12 6v4l4 2 4-2V6M8 14v4l4 2 4-2v-4"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Stock</span><small>Inventory tracking</small></span>
+                        <span class="solent-sidebar-soon-badge">soon</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="solent-sidebar-disabled-link" aria-disabled="true" tabindex="-1" onclick="return false;">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="7" width="16" height="13" rx="3"/>
+            <path d="M12 3v4M2 12v4M22 12v4M8 16h8"/>
+            <circle cx="8.5" cy="12" r=".75"/>
+            <circle cx="15.5" cy="12" r=".75"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span class="solent-sidebar-agent-label" dir="ltr">Robik (AI AGENT)</span></span>
+                        <span class="solent-sidebar-soon-badge">Soon</span>
+                    </a>
+                </li>
+            
+                            <li class="solent-sidebar-divider" role="separator"></li>
+                <li class="solent-sidebar-section-label"><span>Management</span></li>
+            
+                            <li class="">
+                    <a class="solent-sidebar-collapse-toggle" data-toggle="collapse" href="#sidebarReports"
+                        aria-controls="sidebarReports" aria-expanded="false">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 19V9M12 19V5M19 19v-7M3 19h18"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Reports</span><small>Performance insights</small></span>
+                        <b class="caret"></b>
+                    </a>
+                    <div class="collapse" id="sidebarReports">
+                        <ul class="nav solent-sidebar-submenu">
+                            <li class="">
+                                <a href="http://solent.test/reports/num-of-units">
+                                    <span>Units Summary</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/reports/job-types">
+                                    <span>Job Mix</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/reports/QC">
+                                    <span>QC Summary</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/reports/repeats">
+                                    <span>Remakes</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/reports/material">
+                                    <span>Materials Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                            <li class="">
+                    <a class="solent-sidebar-collapse-toggle" data-toggle="collapse" href="#sidebarBilling"
+                        aria-controls="sidebarBilling" aria-expanded="false">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="5" width="16" height="14" rx="2"/>
+            <path d="M4 10h16M8 15h3"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Billing</span><small>Invoices and payments</small></span>
+                        <b class="caret"></b>
+                    </a>
+                    <div class="collapse" id="sidebarBilling">
+                        <ul class="nav solent-sidebar-submenu">
+                                                            <li class="">
+                                    <a href="http://solent.test/invoices">
+                                        <span>Invoices</span>
+                                    </a>
+                                </li>
+                                                                                        <li class="">
+                                    <a href="http://solent.test/payments/index">
+                                        <span>Payments</span>
+                                    </a>
+                                </li>
+                                                    </ul>
+                    </div>
+                </li>
+            
+                            <li class="">
+                    <a class="solent-sidebar-collapse-toggle" data-toggle="collapse" href="#sidebarSettings"
+                        aria-controls="sidebarSettings" aria-expanded="false">
+                        <span class="solent-sidebar-icon-shell"><svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="3"/>
+            <path d="M19 13.5v-3l-2-.6a6 6 0 0 0-.7-1.6l1-1.8-2-2-1.8 1a6 6 0 0 0-1.6-.7L10.5 3h-3l-.6 2a6 6 0 0 0-1.6.7l-1.8-1-2 2 1 1.8A6 6 0 0 0 1.8 10l-2 .6v3l2 .6a6 6 0 0 0 .7 1.6l-1 1.8 2 2 1.8-1a6 6 0 0 0 1.6.7l.6 2h3l.6-2a6 6 0 0 0 1.6-.7l1.8 1 2-2-1-1.8a6 6 0 0 0 .7-1.6Z" transform="translate(2.25 -.75) scale(.8)"/>
+            </svg>
+</span>
+                        <span class="solent-sidebar-link-copy"><span>Configuration</span><small>Lab setup and access</small></span>
+                        <b class="caret"></b>
+                    </a>
+                    <div class="collapse" id="sidebarSettings">
+                        <ul class="nav solent-sidebar-submenu">
+                            <li class="">
+                                <a href="http://solent.test/materials">
+                                    <span>Materials</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/Job-type/index">
+                                    <span>Job Types</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/users/index">
+                                    <span>Users</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/implants/index">
+                                    <span>Implants</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/tags/index">
+                                    <span>Tags</span>
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="http://solent.test/f-cause/index">
+                                    <span>Failure Reasons</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                    </ul>
+            </div>
+    <div class="solent-sidebar-account">
+        <div class="dropup">
+            <a href="#" class="dropdown-toggle solent-sidebar-profile" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <span class="solent-sidebar-profile__avatar" aria-hidden="true">US</span>
+                <span class="solent-sidebar-profile__meta">
+                    <span class="solent-sidebar-profile__name">User</span>
+                    <span class="solent-sidebar-profile__role">Administrator</span>
+                </span>
+
+            </a>
+            <ul class="dropdown-menu">
+                <li class="solent-sidebar-language-menu-item">
+                    <a href="http://main_dental_labs_app.test?ui_locale=ar" class="solent-language-switcher solent-sidebar-language" lang="ar"
+    dir="rtl" hreflang="ar"
+    aria-label="التبديل إلى العربية">
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
+    <span>العربية</span>
+</a>
+                </li>
+                <li>
+                    <a href="http://solent.test/logout" class="dropdown-item"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Log out</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+            <div class="main-panel">
+                                <div class="solent-floating-topbar" aria-label="Workspace actions">
+                    <button type="button" class="navbar-toggle solent-mobile-sidebar-toggle" aria-label="Open menu">
+                        <span class="navbar-toggler-bar bar1"></span>
+                        <span class="navbar-toggler-bar bar2"></span>
+                        <span class="navbar-toggler-bar bar3"></span>
+                    </button>
+                                            <nav class="solent-quick-nav solent-quick-nav--desktop"
+        aria-label="Quick navigation">
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/main-dashboard"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 11.5 12 4l9 7.5"/>
+            <path d="M5.5 10v9h13v-9M9.5 19v-5h5v5"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Home</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/operations-dashboard"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="6" height="6" rx="1"/>
+            <rect x="14" y="4" width="6" height="6" rx="1"/>
+            <rect x="4" y="14" width="6" height="6" rx="1"/>
+            <rect x="14" y="14" width="6" height="6" rx="1"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Operations</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/cases"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="6" width="16" height="13" rx="2"/>
+            <path d="M9 6V4h6v2M4 11h16M10 11v2h4v-2"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Cases</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/cases-monitor"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="13" rx="2"/>
+            <path d="M8 21h8M12 17v4M7 9h3v4H7zM14 7h3v6h-3z"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Live monitor</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/delivery-schedule"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8"/>
+            <path d="M12 8v4l3 2"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Deliveries</span>
+            </a>
+            </nav>
+                        <form class="solent-floating-search" action="http://solent.test/search" method="GET">
+                            <div id="wrapp" class="searchBox2">
+                                <div class="SBF2">
+                                    <input id="search" name="searchText" type="text" placeholder="Search cases, doctors...">
+                                    <span id="search_submit" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                        </form>
+                                    </div>
+
+                
+                <div class="content" >
+                                            <nav class="solent-quick-nav solent-quick-nav--mobile"
+        aria-label="Quick navigation">
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/main-dashboard"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 11.5 12 4l9 7.5"/>
+            <path d="M5.5 10v9h13v-9M9.5 19v-5h5v5"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Home</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/operations-dashboard"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="6" height="6" rx="1"/>
+            <rect x="14" y="4" width="6" height="6" rx="1"/>
+            <rect x="4" y="14" width="6" height="6" rx="1"/>
+            <rect x="14" y="14" width="6" height="6" rx="1"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Operations</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/cases"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="6" width="16" height="13" rx="2"/>
+            <path d="M9 6V4h6v2M4 11h16M10 11v2h4v-2"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Cases</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/cases-monitor"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="13" rx="2"/>
+            <path d="M8 21h8M12 17v4M7 9h3v4H7zM14 7h3v6h-3z"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Live monitor</span>
+            </a>
+                    <a class="solent-quick-nav__item"
+                href="http://solent.test/delivery-schedule"
+                >
+                <span class="solent-quick-nav__icon">
+                    <svg class="solent-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8"/>
+            <path d="M12 8v4l3 2"/>
+            </svg>
+                </span>
+                <span class="solent-quick-nav__label">Deliveries</span>
+            </a>
+            </nav>
+                                                            
+                        <main class="pc-board"
+          data-pc-root
+          data-pc-selected-stage="design"
+          data-pc-selected-status="active"
+          data-pc-selected-case=""
+          data-pc-processing-message="Processing your request...">
+        <header class="pc-page-header">
+            <div class="pc-page-title">
+                <span class="pc-page-header__icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                <div>
+                    <span class="pc-eyebrow">Operations workspace</span>
+                    <h1>Production Control</h1>
+                    <p>Move through today&rsquo;s workload with every case and action in one place.</p>
+                </div>
+            </div>
+            <div class="pc-header-actions">
+                <span class="pc-admin-label"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>Admin workspace</span>
+                <nav class="operations-view-toggle" aria-label="Operations dashboard view">
+    <a href="http://solent.test/operations-dashboard?view=new"
+        aria-current="page" >New view</a>
+    <a href="http://solent.test/operations-dashboard?view=classic"
+       >Classic view</a>
+</nav>
+
+
+            </div>
+        </header>
+
+                    <section class="pc-stage-navigator" aria-labelledby="pc-stage-heading">
+                <header class="pc-section-heading">
+                    <div>
+                        <span class="pc-eyebrow">Workflow</span>
+                        <h2 id="pc-stage-heading">Choose a production stage</h2>
+                    </div>
+                    <span class="pc-section-hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Swipe to browse</span>
+                </header>
+                <nav class="pc-stage-strip" aria-label="Production stages">
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="design"
+                                data-label="Design"
+                                data-ready="0"
+                                data-active="1"
+                                data-due="1"
+                                aria-pressed="true">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-pen-ruler"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Design</strong>
+                                <small>1 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>1</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="milling"
+                                data-label="Milling"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-gears"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Milling</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="3d-printing"
+                                data-label="3D Printing"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-cube"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>3D Printing</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="sintering"
+                                data-label="Sintering"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-fire-flame-simple"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Sintering</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="pressing"
+                                data-label="Pressing"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-compress"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Pressing</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="metal-work"
+                                data-label="Metal Work"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-hammer"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Metal Work</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="finishing"
+                                data-label="Finishing &amp; Build up"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Finishing &amp; Build up</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="quality-control"
+                                data-label="Quality Control"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Quality Control</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                            <button class="pc-stage-card"
+                                type="button"
+                                data-pc-stage-button
+                                data-stage="delivery"
+                                data-label="Delivery"
+                                data-ready="0"
+                                data-active="0"
+                                data-due="0"
+                                aria-pressed="false">
+                            <span class="pc-stage-card__icon" aria-hidden="true"><i class="fa-solid fa-truck-fast"></i></span>
+                            <span class="pc-stage-card__copy">
+                                <strong>Delivery</strong>
+                                <small>0 cases</small>
+                            </span>
+                            <span class="pc-stage-card__metrics" aria-hidden="true">
+                                <span><b>0</b> ready</span>
+                                <span><b>0</b> active</span>
+                            </span>
+                        </button>
+                                    </nav>
+            </section>
+
+            <section class="pc-control-deck" aria-label="Selected stage summary and case filters">
+                <div class="pc-command-heading">
+                    <span class="pc-eyebrow">Current stage</span>
+                    <strong data-pc-stage-title>Design</strong>
+                </div>
+                <div class="pc-status-toggle" role="group" aria-label="Work status">
+                    <button class="pc-status-toggle__button pc-status-toggle__button--ready"
+                            type="button"
+                            data-pc-status-toggle="waiting"
+                            aria-pressed="false">
+                        <span>Ready</span>
+                        <strong data-pc-summary="ready">0</strong>
+                    </button>
+                    <button class="pc-status-toggle__button pc-status-toggle__button--active"
+                            type="button"
+                            data-pc-status-toggle="active"
+                            aria-pressed="true">
+                        <span>In progress</span>
+                        <strong data-pc-summary="active">0</strong>
+                    </button>
+                </div>
+                <label class="pc-search">
+                    <span class="sr-only">Search cases</span>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" data-pc-search placeholder="Search case, patient or doctor">
+                </label>
+                <button class="pc-due-toggle" type="button" data-pc-due-toggle aria-pressed="false" aria-label="Show cases due today">
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                    <span>Due today</span>
+                    <strong data-pc-summary="due">0</strong>
+                </button>
+            </section>
+
+            <section class="pc-workspace">
+                <section class="pc-panel pc-queue-panel" aria-labelledby="pc-queue-title">
+                    <header class="pc-panel-header">
+                        <div>
+                            <span class="pc-eyebrow">Live queue</span>
+                            <h2 id="pc-queue-title">Cases</h2>
+                            <p>Select a case to see its jobs and available actions.</p>
+                        </div>
+                        <span class="pc-visible-count" data-pc-visible-count>0</span>
+                    </header>
+
+                    <div class="pc-case-list" data-pc-case-list>
+                                                                                    <article class="pc-case-card-wrap"
+         data-pc-case-card
+         data-case-id="1"
+         data-stage="design"
+         data-state="active"
+         data-due-today="true"
+         data-search="1 1 preview patient preview doctor unassigned">
+    <button class="pc-case-card"
+            type="button"
+            data-pc-open-details
+            aria-current="false"
+            aria-label="Open case #1 for Preview patient">
+        <div class="pc-case-card__top">
+            <span class="pc-case-id"><i class="fa-regular fa-folder-open" aria-hidden="true"></i>#1</span>
+            <span class="pc-case-card__signals">
+                                    <span class="pc-due-badge"><i class="fa-regular fa-clock" aria-hidden="true"></i>Due today</span>
+                                <i class="fa-solid fa-chevron-right pc-case-chevron" aria-hidden="true"></i>
+            </span>
+        </div>
+        <h3>Preview patient</h3>
+        <p class="pc-case-doctor"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i>Preview doctor</p>
+        <div class="pc-case-jobs" aria-label="Stage jobs">
+                            <span>No jobs listed for this stage</span>
+                                </div>
+        <div class="pc-case-card__footer" aria-label="Case delivery and assignment">
+            <span>
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <span><small>Delivery</small><strong>18 Nov, 2:00 PM</strong></span>
+            </span>
+            <span>
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span><small>Assigned</small><strong>Unassigned</strong></span>
+            </span>
+        </div>
+    </button>
+
+    <template data-pc-detail-template>
+        <div class="pc-detail" data-pc-detail-fragment>
+    <header class="pc-detail-header">
+        <div class="pc-detail-header__copy">
+            <span class="pc-detail-stage pc-detail-stage--active">
+                <span class="pc-detail-stage__icon" aria-hidden="true"><i class="fa-solid fa-pen-ruler"></i></span>
+                <span>
+                    <small>Design</small>
+                    <strong><i aria-hidden="true"></i>In progress</strong>
+                </span>
+            </span>
+            <h2 id="pc-detail-title">Preview patient</h2>
+            <p>Case #1</p>
+        </div>
+        <button class="pc-detail-close" type="button" data-pc-detail-close aria-label="Close details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <div class="pc-detail-body">
+        <dl class="pc-detail-grid">
+            <div><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span><dt>Doctor</dt><dd>Preview doctor</dd></span></div>
+            <div><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><dt>Delivery</dt><dd>18 Nov, 2:00 PM</dd></span></div>
+            <div><i class="fa-regular fa-user" aria-hidden="true"></i><span><dt>Assigned to</dt><dd>Unassigned</dd></span></div>
+            <div><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><dt>Stage</dt><dd>Design</dd></span></div>
+        </dl>
+
+        <section class="pc-detail-section">
+            <div class="pc-detail-section__heading"><h3><i class="fa-solid fa-tooth" aria-hidden="true"></i>Jobs</h3><span>0</span></div>
+            <div class="pc-detail-jobs">
+                                    <p class="pc-detail-empty">No jobs listed for this stage.</p>
+                            </div>
+        </section>
+
+        
+        
+    </div>
+
+    <section class="pc-detail-action-zone" aria-label="Case actions">
+        <div class="pc-detail-actions">
+            <div class="pc-detail-actions__workflow">
+                                    <a class="pc-button pc-button--primary"
+                       data-pc-processing
+                       data-pc-confirm="Complete this case in Design?"
+                       href="http://solent.test/complete-by-admin/1/1">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        Complete stage
+                    </a>
+                    <a class="pc-button pc-button--reset" data-pc-processing data-pc-confirm="Reset this case to the ready queue?" href="http://solent.test/reset-case/1/1"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>Reset to ready</a>
+                            </div>
+            <div class="pc-detail-actions__support">
+                <button class="pc-button pc-button--note"
+                        type="button"
+                        data-pc-note-toggle
+                        aria-controls="pc-note-composer-design-active-1"
+                        aria-expanded="false">
+                    <i class="fa-regular fa-note-sticky" aria-hidden="true"></i>Add note
+                </button>
+                <a class="pc-button pc-button--quiet" href="http://solent.test/view-case/1/1"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Open case</a>
+            </div>
+        </div>
+
+        <form id="pc-note-composer-design-active-1"
+              class="pc-note-composer"
+              action="http://solent.test/operations-dashboard/cases/1/stages/1/notes"
+              method="POST"
+              data-pc-note-form
+              data-pc-processing
+              hidden>
+            <input type="hidden" name="_token" value="">            <input type="hidden" name="idempotency_key" value="595b749c-8866-474b-8b97-a33e05fee9d5">
+            <label for="pc-note-design-active-1">Add a note to case #1</label>
+            <textarea id="pc-note-design-active-1"
+                      name="note"
+                      rows="3"
+                      maxlength="255"
+                      required
+                      data-pc-note-input
+                      placeholder="Write a short production note"></textarea>
+            <div class="pc-note-composer__actions">
+                <button class="pc-button pc-button--quiet" type="button" data-pc-note-cancel>Cancel</button>
+                <button class="pc-button pc-button--primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Save note</button>
+            </div>
+        </form>
+    </section>
+</div>
+    </template>
+</article>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                        <div class="pc-empty-state" data-pc-empty hidden>No cases match these filters.</div>
+                    </div>
+                </section>
+
+                <div class="pc-detail-backdrop" data-pc-detail-backdrop hidden></div>
+                <aside class="pc-panel pc-detail-panel" data-pc-detail-panel aria-labelledby="pc-detail-title" aria-hidden="true" inert>
+                    <div class="pc-detail-placeholder" data-pc-detail-content>
+                        <p>Select a case to view its production details.</p>
+                    </div>
+                </aside>
+            </section>
+            </main>
+
+                </div>
+            </div>
+
+        </div>
+        <form id="logout-form" action="http://solent.test/logout" method="POST" >
+            <input type="hidden" name="_token" value="">        </form>
+    
+</body>
+
+<footer class="footer">
+    <script>
+        // Show the spinner as soon as the page starts loading
+        // window.addEventListener('beforeunload', function() {
+        //     document.getElementById('loadingOverlay').style.display = 'flex';  // Show overlay before the page unloads
+        // });
+
+        // Show the spinner once the page is loaded
+        // window.addEventListener('load', function() {
+        //     setTimeout(function() {
+        //         hideLoadingOverlay();  // Hide the overlay after 3 seconds
+        //     }, 3000);  // Delay for demonstration; adjust as needed
+        // });
+        //Show the loading overlay when the page loads (on refresh)
+        // window.addEventListener('load', function() {
+        //     document.getElementById('loadingOverlay').style.display = 'flex';
+        // });
+
+        // Hide the loading overlay after a short delay (you can adjust this as needed)
+        // window.addEventListener('load', function() {
+        //     setTimeout(function() {
+        //         document.getElementById('loadingOverlay').style.display = 'none';
+        //     }, 2000); // 2 seconds delay (adjust as needed)
+        // });
+    </script>
+
+
+    <!-- Core Libraries -->
+    <script src="http://solent.test/white/js/core/jquery.min.js"></script>
+    <script src="http://solent.test/white/js/core/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" integrity="sha384-+YQ4JLhjyBLPDQt//I+STsc9iw4uQqACwlvpslubQzn4u2UU2UFM80nGisd026JF" crossorigin="anonymous"></script>
+
+    <!-- Moment.js (needed by several plugins) -->
+    <script src="http://solent.test/assets/js/moment-with-locales.min.js"></script>
+
+    <!-- jQuery Plugins & Extensions -->
+    <script src="http://solent.test/assets/js/jquery.datetimepicker.full.js"></script>
+    <script src="http://solent.test/assets/js/jquery.imagesloader-1.0.1.js"></script>
+    <script src="http://solent.test/assets/js/jquery.repeater.js" defer></script>
+    <script src="http://solent.test/assets/js/lightgallery.js"></script>
+
+    <!-- Bootstrap Plugins -->
+    <script src="http://solent.test/white/js/plugins/bootstrap-notify.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+
+    <!-- DataTables Core & Extensions (keep together) -->
+    <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js" integrity="sha512-a9NgEEK7tsCvABL7KqtUTQjl69z7091EVPpw5KxPlZ93T141ffe1woLtbXTX+r2/8TtTvRX/v4zTL2UlMUPgwg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
+
+    <!-- Font Awesome (Kit disabled - 403 error, using CDN versions loaded in pages) -->
+    
+    <script src="http://solent.test/assets/js/fontawesome-iconpicker.js"></script>
+
+    <!-- Third-party Utilities -->
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="http://solent.test/assets/js/ysh-custom-js/v3scripts.js" defer></script>
+    <!-- UI Components & Features -->
+    <script src="http://solent.test/assets/js/sweetalert2.min.js"></script>
+    <script src="http://solent.test/assets/js/sidebar-scroll.js"></script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js" integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- Theme & Custom Scripts (load last) -->
+    <script src="http://solent.test/white/js/white-dashboard.min.js?v=1.0.0"></script>
+    <script src="http://solent.test/white/js/theme.js"></script>
+    <script src="http://solent.test/assets/js/ysh-custom-js/ysh-fuzzy-tools.js"></script>
+    <script>
+        window.solentDataTableButtons = function (withColumns) {
+            if (!window.jQuery || !jQuery.fn.dataTable || !jQuery.fn.dataTable.Buttons) {
+                return [];
+            }
+
+            var buttons = [
+                { extend: 'copyHtml5', text: window.SolentI18n?.messages?.Copy || 'Copy' },
+                { extend: 'csvHtml5', text: 'CSV' },
+                { extend: 'excelHtml5', text: 'Excel' },
+                { extend: 'print', text: window.SolentI18n?.messages?.Print || 'Print' }
+            ];
+
+            if (withColumns) {
+                buttons.push({ extend: 'colvis', text: window.SolentI18n?.messages?.Columns || 'Columns' });
+            }
+
+            return buttons;
+        };
+    </script>
+    <script>
+        $(document).ready(function () {
+            $().ready(function () {
+                $sidebar = $('.sidebar');
+                $navbar = $('.navbar');
+                $main_panel = $('.main-panel');
+
+                $full_page = $('.full-page');
+
+                $sidebar_responsive = $('body > .navbar-collapse');
+                sidebar_mini_active = true;
+                white_color = false;
+
+                window_width = $(window).width();
+
+                fixed_plugin_open = $('.sidebar .sidebar-wrapper .nav li.active a p').html();
+
+                $('.fixed-plugin a').click(function (event) {
+                    if ($(this).hasClass('switch-trigger')) {
+                        if (event.stopPropagation) {
+                            event.stopPropagation();
+                        } else if (window.event) {
+                            window.event.cancelBubble = true;
+                        }
+                    }
+                });
+                console.log('Plugin');
+
+                $('.fixed-plugin .background-color span').click(function () {
+                    $(this).siblings().removeClass('active');
+                    $(this).addClass('active');
+
+                    var new_color = $(this).data('color');
+
+                    if ($sidebar.length != 0) {
+                        $sidebar.attr('data', new_color);
+                    }
+
+                    if ($main_panel.length != 0) {
+                        $main_panel.attr('data', new_color);
+                    }
+
+                    if ($full_page.length != 0) {
+                        $full_page.attr('filter-color', new_color);
+                    }
+
+                    if ($sidebar_responsive.length != 0) {
+                        $sidebar_responsive.attr('data', new_color);
+                    }
+                });
+
+                $('.switch-sidebar-mini input').on("switchChange.bootstrapSwitch", function () {
+                    var $btn = $(this);
+
+                    if (sidebar_mini_active == true) {
+                        $('body').removeClass('sidebar-mini');
+                        sidebar_mini_active = false;
+                        whiteDashboard.showSidebarMessage('Sidebar mini deactivated...');
+                    } else {
+                        $('body').addClass('sidebar-mini');
+                        sidebar_mini_active = true;
+                        whiteDashboard.showSidebarMessage('Sidebar mini activated...');
+                    }
+
+                    // we simulate the window Resize so the charts will get updated in realtime.
+                    var simulateWindowResize = setInterval(function () {
+                        window.dispatchEvent(new Event('resize'));
+                    }, 180);
+
+                    // we stop the simulation of Window Resize after the animations are completed
+                    setTimeout(function () {
+                        clearInterval(simulateWindowResize);
+                    }, 1000);
+                });
+
+                $('.switch-change-color input').on("switchChange.bootstrapSwitch", function () {
+                    var $btn = $(this);
+
+                    if (white_color == true) {
+                        $('body').addClass('change-background');
+                        setTimeout(function () {
+                            $('body').removeClass('change-background');
+                            $('body').removeClass('white-content');
+                        }, 900);
+                        white_color = false;
+                    } else {
+                        $('body').addClass('change-background');
+                        setTimeout(function () {
+                            $('body').removeClass('change-background');
+                            $('body').addClass('white-content');
+                        }, 900);
+
+                        white_color = true;
+                    }
+                });
+
+                $('.light-badge').click(function () {
+                    $('body').addClass('white-content');
+                });
+
+                $('.dark-badge').click(function () {
+                    $('body').removeClass('white-content');
+                });
+            });
+            document.querySelectorAll('td.clickable[data-toggle="modal"][data-target^="#waitingDialogdelivery"]').forEach(el => {
+
+                el.addEventListener('click', function () {
+                    const target = this.getAttribute('data-target'); // e.g. "#waitingDialogdelivery175"
+                    const match = target.match(/#waitingDialogdelivery(\d+)/);
+                    console.log("row clicked, match:", match);
+                    if (match) {
+                        console.log("setting lastCaseClickedCase:", match);
+                        window.lastCaseClickedCase = parseInt(match[1]);
+                        console.log("Clicked case ID:", window.lastCaseClickedCase);
+                    }
+                });
+            });
+
+        });
+    </script>
+    <script>
+
+        function setCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+        }
+
+        let datePickersInPage = $('.SDTP');
+        $(document).ready(function () {
+            $('.body-content').click(function (e) {
+                var body = jQuery('body');
+                var bodyposition = body.css('position');
+
+                if (bodyposition != 'relative') {
+
+
+                } else {
+                    if (body.hasClass('sidebar-open'))
+                        body.removeClass('sidebar-open');
+
+                }
+            });
+            if (datePickersInPage.length < 0)
+                setDateTimePickersInPage();
+            if (datePickersInPage.length != 0) {
+                $.datetimepicker.setDateFormatter('moment');
+                $.datetimepicker.setDateFormatter({
+                    parseDate: function (date, format) {
+                        var d = moment(date, format);
+                        return d.isValid() ? d.toDate() : false;
+                    },
+
+                    formatDate: function (date, format) {
+                        return moment(date).format(format);
+                    },
+
+                    //Optional if using mask input
+                    formatMask: function (format) {
+                        return format
+                            .replace(/Y{4}/g, '9999')
+                            .replace(/Y{2}/g, '99')
+                            .replace(/M{2}/g, '19')
+                            .replace(/D{2}/g, '39')
+                            .replace(/H{2}/g, '29')
+                            .replace(/m{2}/g, '59')
+                            .replace(/s{2}/g, '59');
+                    }
+                });
+                datePickersInPage.each(function () {
+                    let loadedDate = new Date($(this).val());
+                    let formattedForPicker = moment(loadedDate).format('DD MMM, YYYY hh:mm a');
+                    $(this).val(formattedForPicker);
+                });
+                datePickersInPage.each(function () {
+                    $(this).datetimepicker({
+
+                        format: 'DD MMM, YYYY hh:mm a',
+                        formatTime: 'hh:mm a',
+                        formatDate: 'DD MMM, YYYY',
+                        step: 30,
+                        widgetPositioning: {
+                            horizontal: 'right',
+                            vertical: 'top'
+                        }
+
+                    });
+                });
+                $('form').submit(formatDateForSubmittion);
+            }
+
+
+            $(".clearOnAll").on("changed.bs.select", function (e, clickedIndex, isSelected, oldValue) {
+                    console.log('clear on all');
+                    if (clickedIndex == null && isSelected == null) {
+                        var selectedItems = ($(this).selectpicker('val') || []).length;
+                        var allItems = $(this).find('option:not([disabled])').length;
+                        if (selectedItems == allItems) {
+                            console.log('selected all');
+                        } else {
+                            console.log('deselected all');
+                        }
+                    } else {
+
+                        var selectedD = $(this).find('option').eq(clickedIndex).text().trim();
+                        console.log('selectedD');
+                        console.log(selectedD);
+                        //console.log('selectedD: ' + selectedD +  ' oldValue: ' + oldValue);
+                        if (selectedD == "All" || selectedD == "All") {
+                            $(this).val('all');
+                            $(this).selectpicker('refresh');
+                            console.log('inside if all')
+                        } else {
+                            $(this).children("option[value='all']").prop("selected", false);
+                            $(this).selectpicker('refresh');
+                        }
+                    }
+                }
+            );
+
+
+            $('.reOverlay').hover(
+                function () {
+                    // When hover the #slide_img img hide the div.shadow
+                    $('.reOverlay').hide();
+                }, function () {
+                    // When out of hover the #slide_img img show the div.shadow
+                    $('.reOverlay').show();
+                }
+            );
+        });
+
+        function setDateTimePickersInPage() {
+            datePickersInPage = $('.SDTP');
+        }
+
+        function formatDateForSubmittion() {
+            if (datePickersInPage.length < 0)
+                setDateTimePickersInPage();
+            datePickersInPage.each(function () {
+                var d = $(this).datetimepicker('getValue');
+                var dateFormattedForDB = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ":" + d.getMinutes();
+                console.log("Date value: " + d + ' formatted : ' + dateFormattedForDB);
+                $(this).val(dateFormattedForDB);
+            });
+        }
+
+
+        let tables = $('.globalTable');
+        if (tables) {
+            tables.DataTable({
+                "pageLength": 25,
+                "searching": false,
+                "lengthChange": false,
+
+                "columnDefs": [
+                    {targets: [0], visible: false}
+                ]
+
+
+            });
+            tables.addClass("hover compact  stripe");
+        }
+        var tables2 = $('.casesFlowTable');
+        if (tables2) {
+            tables2.DataTable({
+                "pageLength": 25,
+                "searching": false,
+                "lengthChange": false,
+                "fixedHeader": true,
+
+            });
+            tables2.addClass("nowrap compact  stripe");
+        }
+
+        //            var myVar;
+        //
+        //            function myFunction() {
+        //            myVar = setTimeout(showPage, 3000);
+        //        }
+        //
+        //            function showPage() {
+        //            document.getElementById("loader").style.display = "none";
+        //            document.getElementById("myDiv").style.display = "block";
+        //        }
+
+
+    </script>
+
+    <script>
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     // Select all forms on the page
+        //     const forms = document.querySelectorAll('form');
+
+        //     // Loop through each form
+        //     forms.forEach(function (form) {
+        //         // Listen for the submit event on the form
+        //         form.addEventListener('submit', function (event) {
+        //             // Prevent the default form submission (if you want to handle it with AJAX, etc.)
+        //             // event.preventDefault();
+
+        //             // Select all submit buttons within the current form
+        //             const submitButtons = form.querySelectorAll('button[type="submit"], input[type="submit"]');
+
+        //             // Disable all submit buttons
+        //             submitButtons.forEach(function (button) {
+        //                 button.disabled = true; // Disable the button
+        //                 button.innerHTML = `<div class="spinner-grow text-success" role="status"><span class="sr-only">Submitting...</span></div>`; // Optionally change button text
+        //             });
+
+        //             // Simulate form submission (e.g., using AJAX)
+
+        //         });
+        //     });
+        // });
+    </script>
+    <script>
+        const navbarToggle = document.querySelector('.solent-mobile-sidebar-toggle');
+        const sidebarClose = document.querySelector('.solent-sidebar-close');
+        const overlay = document.getElementById('overlay');
+
+        const setSidebarOpen = function (isOpen) {
+            document.documentElement.classList.toggle('nav-open', isOpen);
+            document.body.classList.toggle('no-scroll', isOpen);
+
+            if (navbarToggle) {
+                navbarToggle.classList.toggle('toggled', isOpen);
+                navbarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                navbarToggle.setAttribute('aria-label', isOpen
+                    ? (window.SolentI18n?.messages?.['Close menu'] || 'Close menu')
+                    : (window.SolentI18n?.messages?.['Open menu'] || 'Open menu'));
+            }
+
+            if (overlay) {
+                overlay.classList.toggle('active', isOpen);
+            }
+        };
+
+        if (navbarToggle) {
+            navbarToggle.setAttribute('aria-expanded', 'false');
+            navbarToggle.addEventListener('click', function () {
+                setSidebarOpen(!document.documentElement.classList.contains('nav-open'));
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', function () {
+                setSidebarOpen(false);
+            });
+        }
+
+        if (sidebarClose) {
+            sidebarClose.addEventListener('click', function () {
+                setSidebarOpen(false);
+                navbarToggle?.focus();
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && document.documentElement.classList.contains('nav-open')) {
+                setSidebarOpen(false);
+                navbarToggle?.focus();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 991 && document.documentElement.classList.contains('nav-open')) {
+                setSidebarOpen(false);
+            }
+        });
+    </script>
+
+    <div class="copyright">
+        <span class="su-690ecd693d solent-app-release" dir="ltr" style="margin-inline-end: 12px;white-space: nowrap;">
+            Version 1.3 &middot; Updated Nov 2026
+        </span>
+        2026
+        <a target="_blank">©  <b  class="su-86d1edcf8c"> Korvion </b></a>
+
+    </div>
+    <script>
+        if (typeof $.fn.dataTable === 'undefined' && typeof jQuery.fn.dataTable !== 'undefined') {
+            $.fn.dataTable = jQuery.fn.dataTable;
+            $.fn.DataTable = jQuery.fn.DataTable;
+        }
+    </script>
+    <script src="http://solent.test/assets/js/solent-i18n.js"></script>
+    
+        <script src="http://solent.test/assets/js/ysh-custom-js/adminProductionControlV2.js?v=20260901-4"></script>
+    
+
+</footer>
+
+</html>

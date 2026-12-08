@@ -1,7 +1,4 @@
 /* Existing shell geometry and selectors, with Field CRM surfaces. */
-:root { --sidebar-closed-offset: -100%; }
-html[dir="rtl"] { --sidebar-closed-offset: 100%; }
-
 body.white-content .wrapper > .sidebar,
 .wrapper > .sidebar,
 .sidebar {
@@ -9,19 +6,21 @@ body.white-content .wrapper > .sidebar,
     flex-direction: column !important;
     position: fixed !important;
     inset-block-start: 0 !important;
-    inset-inline: 0 auto !important;
+    inset-inline-start: 0 !important;
     width: var(--sidebar-width) !important;
     height: 100dvh !important;
-    margin-inline: 0 !important;
+    margin-inline-start: 0 !important;
     margin-block-start: 0 !important;
     background: var(--surface-subtle) !important;
     box-shadow: none !important;
     border-inline-end: 1px solid var(--sidebar-border) !important;
     border-radius: 0 !important;
+    --sidebar-closed-offset: -100%;
     transition: transform var(--sidebar-transition-duration) ease,
-        opacity var(--sidebar-transition-duration) ease,
         visibility 0s linear var(--sidebar-visibility-delay, 0s) !important;
 }
+
+html[dir="rtl"] .sidebar { --sidebar-closed-offset: 100%; }
 
 body.white-content .wrapper > .sidebar::before,
 body.white-content .wrapper > .sidebar::after,
@@ -751,7 +750,8 @@ html[dir="ltr"] .solent-sidebar-account .dropdown-menu .solent-sidebar-language 
 }
 
 .main-panel {
-    margin-inline: var(--sidebar-width) 0 !important;
+    margin-inline-start: var(--sidebar-width) !important;
+    margin-inline-end: 0 !important;
     width: calc(100% - var(--sidebar-width)) !important;
     min-height: 100vh;
     float: none;
@@ -859,7 +859,6 @@ body.white-content .main-panel > .content {
     body.solent-theme:has(.solent-desktop-sidebar-toggle[open]) .wrapper > .sidebar {
         --sidebar-visibility-delay: var(--sidebar-transition-duration);
         visibility: hidden;
-        opacity: 0;
         pointer-events: none;
         transform: translateX(var(--sidebar-closed-offset)) !important;
     }
@@ -880,7 +879,6 @@ body.white-content .main-panel > .content {
         --sidebar-visibility-delay: var(--sidebar-transition-duration);
         z-index: 1031 !important;
         visibility: hidden;
-        opacity: 0;
         pointer-events: none;
         transform: translateX(var(--sidebar-closed-offset)) !important;
     }
@@ -888,7 +886,6 @@ body.white-content .main-panel > .content {
     html.nav-open .sidebar {
         --sidebar-visibility-delay: 0s;
         visibility: visible;
-        opacity: 1;
         pointer-events: auto;
         transform: none !important;
         box-shadow: 0 10px 35px var(--shadow-1) !important;

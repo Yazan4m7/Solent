@@ -1,0 +1,213 @@
+/* Shared visual ownership. Feature geometry stays in its existing stylesheet. */
+body.solent-theme {
+    background: var(--surface-raised);
+    color: var(--text-1);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+body.solent-theme .wrapper,
+body.solent-theme .main-panel,
+body.solent-theme .content { background: var(--surface-raised) !important; }
+body.solent-theme, body.solent-theme input, body.solent-theme button, body.solent-theme select, body.solent-theme textarea,
+body.solent-theme label, body.solent-theme table, body.solent-theme h1, body.solent-theme h2,
+body.solent-theme h3, body.solent-theme h4, body.solent-theme h5, body.solent-theme h6 { font-family: var(--solent-font-family); }
+.solent-page-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.solent-page-header__copy { min-width: 0; }
+.solent-page-header h1 { font-size: 27px; line-height: 1.2; margin: 0; }
+.solent-page-header p { color: var(--text-2); font-size: 12px; margin: 7px 0 0; }
+.solent-eyebrow { color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+.solent-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.solent-portal { min-height: 100dvh; padding: 24px 0; }
+.solent-portal .container { max-width: 1100px; }
+.solent-portal-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.solent-brand-image { height: 56px; max-width: 200px; object-fit: contain; background: var(--text-1); border-radius: var(--radius-control); padding: 6px; }
+.solent-portal .table { display: block; overflow-x: auto; max-width: 100%; }
+.solent-portal .form-check-label { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 767.98px) {
+    .solent-page-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .solent-page-header h1 { font-size: 24px; }
+    .solent-page-actions { width: 100%; }
+}
+body.solent-theme h1, body.solent-theme h2, body.solent-theme h3, body.solent-theme h4, body.solent-theme h5, body.solent-theme h6 {
+    color: var(--text-1);
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+body.solent-theme a { color: var(--accent); }
+body.solent-theme a:hover { color: var(--accent-hover); }
+body.solent-theme :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+body.solent-theme .text-muted, body.solent-theme .card-category, body.solent-theme .form-text, body.solent-theme .dataTables_info { color: var(--text-2) !important; }
+body.solent-theme .pageTitleContainer {
+    background: transparent;
+    border-image: none;
+    border-inline-start: 3px solid var(--accent);
+}
+body.solent-theme .pageTitle {
+    color: var(--text-1);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+body.solent-theme .card,
+body.solent-theme .kt-portlet,
+body.solent-theme .portlet,
+body.solent-theme .invoice-box {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-panel) !important;
+    box-shadow: 0 2px 3px var(--shadow-2) !important;
+    color: var(--text-1);
+    min-width: 0;
+}
+body.solent-theme .card-body, body.solent-theme .kt-portlet__body {
+    background: var(--surface);
+    padding: var(--space-5);
+}
+body.solent-theme .card-header, body.solent-theme .card-footer {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+    color: var(--text-1);
+}
+body.solent-theme .card-title { font-size: 15px; font-weight: 600; color: var(--text-1); }
+body.solent-theme .btn {
+    border-radius: var(--radius-control);
+    background-image: none !important;
+    box-shadow: none;
+    font-size: 12px !important;
+    font-weight: 500;
+    line-height: 1.5;
+}
+body.solent-theme .btn:not(.toggle):not(.toggle-on):not(.toggle-off):not(.toggle-handle) {
+    min-height: 38px;
+    padding: 8px 14px;
+}
+body.solent-theme .btn-sm:not(.toggle):not(.toggle-on):not(.toggle-off) { min-height: 32px; padding: 6px 11px; }
+body.solent-theme .btn-primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--surface) !important; }
+body.solent-theme .btn-primary:not(:disabled):not(.disabled):hover,
+body.solent-theme .btn-primary:not(:disabled):not(.disabled):active { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; }
+body.solent-theme .btn-secondary, body.solent-theme .btn-default, body.solent-theme .btn-light, body.solent-theme .btn-info { background: var(--surface-subtle) !important; border: 1px solid var(--border) !important; color: var(--text-1) !important; }
+body.solent-theme .btn-success { background: var(--success) !important; border-color: var(--success) !important; color: var(--surface) !important; }
+body.solent-theme .btn-danger, body.solent-theme .deleteBtn { background: var(--danger) !important; border-color: var(--danger) !important; color: var(--surface) !important; }
+body.solent-theme .btn-warning, body.solent-theme .deleteBtn2 { background: var(--warning) !important; border-color: var(--warning) !important; color: var(--surface) !important; }
+body.solent-theme .btn-outline-primary { color: var(--accent); border-color: var(--accent-lt); }
+body.solent-theme .btn-outline-primary:hover { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+body.solent-theme .btn-outline-danger { color: var(--danger); border-color: var(--danger); }
+body.solent-theme .btn-outline-danger:hover { color: var(--surface); background: var(--danger); }
+body.solent-theme .btn:disabled, body.solent-theme .btn.disabled { opacity: .55; }
+body.solent-theme .form-control,
+body.solent-theme .bootstrap-select > .dropdown-toggle,
+body.solent-theme .dataTables_filter input,
+body.solent-theme .dataTables_length select {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-control) !important;
+    color: var(--text-1) !important;
+    font-size: 12px;
+    min-height: 40px;
+    padding: 9px 12px;
+}
+body.solent-theme .form-control::placeholder { color: var(--text-3); opacity: 1; }
+body.solent-theme .form-control:focus,
+body.solent-theme .bootstrap-select > .dropdown-toggle:focus,
+body.solent-theme .dataTables_filter input:focus,
+body.solent-theme .dataTables_length select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-bg) !important; }
+body.solent-theme .form-control:disabled, body.solent-theme .form-control[readonly] { background-color: var(--surface-raised) !important; }
+body.solent-theme textarea.form-control { height: auto; min-height: 100px; }
+body.solent-theme label { color: var(--text-2); font-weight: 600; }
+body.solent-theme input[type="checkbox"], body.solent-theme input[type="radio"] { accent-color: var(--accent); }
+body.solent-theme .form-control.is-invalid { border-color: var(--danger) !important; }
+body.solent-theme .form-control.is-valid { border-color: var(--success) !important; }
+body.solent-theme .invalid-feedback { color: var(--danger); }
+body.solent-theme .custom-control-input:checked ~ .custom-control-label::before { background-color: var(--accent); border-color: var(--accent); }
+body.solent-theme .custom-control-input:focus ~ .custom-control-label::before { box-shadow: 0 0 0 3px var(--accent-bg); }
+/* Keep plugin popup positioning and z-index; only adapt the visual primitives. */
+body.solent-theme .dropdown-menu:not(.inner), body.solent-theme .select2-dropdown {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-control) !important;
+    box-shadow: 0 10px 24px var(--shadow-1) !important;
+    color: var(--text-1);
+}
+body.solent-theme .dropdown-item,
+body.solent-theme .bootstrap-select .dropdown-menu li a { color: var(--text-1) !important; }
+body.solent-theme .dropdown-item:hover, body.solent-theme .dropdown-item:focus, body.solent-theme .bootstrap-select .dropdown-menu li a:hover, body.solent-theme .bootstrap-select .dropdown-menu li a:focus { background: var(--accent-bg) !important; }
+body.solent-theme .nav-tabs .nav-link {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--text-2);
+    min-height: 44px;
+}
+body.solent-theme .nav-tabs .nav-link.active { background: transparent; border-bottom-color: var(--accent); color: var(--accent); }
+body.solent-theme .macaw-aurora-tabs [role="tab"], body.solent-theme .macaw-silk-tabs [role="tab"] { background: var(--surface-subtle); color: var(--text-1); border-color: var(--border); }
+body.solent-theme .macaw-aurora-tabs [aria-selected="true"], body.solent-theme .macaw-silk-tabs [aria-selected="true"] { background: var(--accent-bg); color: var(--accent); }
+/* No column hiding, reinitialization or table-wide overflow changes here. */
+body.solent-theme .dataTables_wrapper { background: var(--surface); border-radius: var(--radius-panel); padding: 10px; }
+body.solent-theme table.dataTable, body.solent-theme .sunriseTable { border-color: var(--border); color: var(--text-1); }
+body.solent-theme table.dataTable thead th, body.solent-theme .sunriseTable thead th, body.solent-theme table.table thead th {
+    background-color: var(--surface-subtle) !important;
+    color: var(--text-2) !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    padding: 10px 12px;
+}
+body.solent-theme table.dataTable tbody td, body.solent-theme .sunriseTable tbody td { border-color: var(--border-06); vertical-align: middle; }
+body.solent-theme table.dataTable tbody tr:not(.selected):not(.table-danger):not(.table-warning):not(.table-success):nth-child(even) > *,
+body.solent-theme table.sunriseTable tbody tr:not(.selected):not(.table-danger):not(.table-warning):not(.table-success):nth-child(even) > * { background-color: var(--surface-subtle); }
+body.solent-theme table.dataTable tbody tr:not(.selected):not(.table-danger):not(.table-warning):not(.table-success):nth-child(odd) > *,
+body.solent-theme table.sunriseTable tbody tr:not(.selected):not(.table-danger):not(.table-warning):not(.table-success):nth-child(odd) > * { background-color: var(--surface); }
+body.solent-theme table.dataTable tbody tr:not(.selected):hover > * { background-color: var(--accent-bg); }
+body.solent-theme .dataTables_wrapper .dataTables_paginate .paginate_button,
+body.solent-theme .page-link { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius-control); color: var(--text-1) !important; }
+body.solent-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+body.solent-theme .page-item.active .page-link { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--surface) !important; }
+body.solent-theme .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+body.solent-theme .page-item.disabled .page-link { color: var(--text-2) !important; opacity: .55; }
+body.solent-theme .badge, body.solent-theme .activeBadge, body.solent-theme .waitingBadge {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-badge);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    padding: 3px 8px;
+}
+body.solent-theme .badge-primary, body.solent-theme .activeBadge { background: var(--accent-bg) !important; border-color: var(--accent-lt) !important; color: var(--accent) !important; }
+body.solent-theme .badge-info, body.solent-theme .badge-secondary { background: var(--surface-raised) !important; color: var(--text-2) !important; }
+body.solent-theme .badge-success { background: var(--success-bg) !important; color: var(--success) !important; }
+body.solent-theme .badge-warning, body.solent-theme .waitingBadge { background: var(--warning-bg) !important; color: var(--warning) !important; }
+body.solent-theme .badge-danger { background: var(--danger-bg) !important; color: var(--danger) !important; }
+/* Fixed footprint retained for dense case/delivery columns; semantic classes win. */
+body.solent-theme .solent-case-status-badge {
+    align-items: center; display: flex; justify-content: center;
+    inline-size: 104px !important; max-inline-size: 104px; width: 104px !important;
+    min-block-size: 28px; margin-inline: auto; padding: 5px 9px;
+    border-radius: var(--radius-badge); text-align: center; white-space: normal;
+}
+body.solent-theme th.solent-case-status-column, body.solent-theme td.solent-case-status-column { min-inline-size: 112px; width: 112px !important; overflow: visible; }
+body.solent-theme .alert { border-radius: 6px; padding: 14px 17px; font-size: 12px; }
+body.solent-theme .alert-success { background: var(--success-bg); border-color: var(--surface-subtle); color: var(--success); }
+body.solent-theme .alert-warning { background: var(--warning-bg); border-color: var(--surface-subtle); color: var(--warning); }
+body.solent-theme .alert-danger { background: var(--danger-bg); border-color: var(--surface-subtle); color: var(--danger); }
+body.solent-theme .modal-content { background: var(--surface) !important; border: 1px solid var(--border); border-radius: var(--radius-panel); box-shadow: 0 20px 60px var(--shadow-1); }
+body.solent-theme .modal-header, body.solent-theme .modal-footer { background: var(--surface); border-color: var(--border); padding: 17px 22px; }
+body.solent-theme .modal-title { color: var(--text-1); font-size: 18px; font-weight: 600; }
+body.solent-theme .modal-body { background: var(--surface); color: var(--text-1); padding: 22px; }
+@media (max-width: 991.98px) {
+    body.solent-theme .pageTitle { font-size: 24px; }
+    body.solent-theme .card-body, body.solent-theme .kt-portlet__body { padding: 17px; }
+    body.solent-theme .btn:not(.toggle):not(.toggle-on):not(.toggle-off):not(.toggle-handle),
+    body.solent-theme .form-control,
+    body.solent-theme .bootstrap-select > .dropdown-toggle,
+    body.solent-theme .dataTables_filter input,
+    body.solent-theme .dataTables_length select { min-height: 44px; }
+    body.solent-theme .form-control, body.solent-theme .bootstrap-select > .dropdown-toggle, body.solent-theme .dataTables_filter input, body.solent-theme .dataTables_length select { font-size: 16px !important; }
+    body.solent-theme .dataTables_paginate .paginate_button { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.solent-theme .btn, body.solent-theme .form-control { transition: none; }
+}

@@ -695,7 +695,7 @@
                             targets: [nameColumnOffset, nameColumnOffset + 1],
                             className: 'solent-table-name'
                         }],
-                        dom: "<'YSH-operations-table-tools solent-datatable-toolbar'Bf>r<'solent-table-scroll't><'YSH-operations-table-footer'lip>",
+                        dom: "<'YSH-operations-table-tools solent-datatable-toolbar'Bfl>r<'solent-table-scroll't><'YSH-operations-table-footer'ip>",
                         language: Object.assign({}, (window.SolentI18n && window.SolentI18n.dataTables) || {}, {
                             search: '',
                             searchPlaceholder: @json(trans('ui.dom')['Search cases...'] ?? 'Search cases...')

@@ -260,7 +260,7 @@
                 "lengthChange": true,
                 "responsive": false,
                 "autoWidth": false,
-                "dom": "<'solent-datatable-toolbar'Bf>r<'solent-table-scroll't><'solent-datatable-foot'lip>",
+                "dom": "<'solent-datatable-toolbar'Bfl>r<'solent-table-scroll't><'solent-datatable-foot'ip>",
                 "columnDefs": [
                     { "targets": [0, 1], "className": "solent-table-name" },
                     { "width": "18%", "targets": 5 }

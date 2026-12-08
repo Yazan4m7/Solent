@@ -10,7 +10,7 @@
     }
     html body.solent-theme .container { min-inline-size: 0 !important; }
     body.solent-theme .wrapper > .sidebar,
-    body.solent-theme :is(.sidebar, .solent-floating-topbar, .solent-quick-nav, .app-version-footer, .solent-workspace-footer, #solent-workspace-support, .solent-flash-stack, .solent-processing-overlay, .phpdebugbar) { display: none !important; }
+    body.solent-theme :is(.sidebar, .solent-floating-topbar, .solent-quick-nav, .app-version-footer, .solent-workspace-footer, .solent-help, .solent-flash-stack, .solent-processing-overlay, .phpdebugbar) { display: none !important; }
     body.solent-theme .main-panel { inline-size: 100% !important; max-inline-size: none !important; margin: 0 !important; float: none; transform: none !important; }
     body.solent-theme .wrapper { display: block !important; inline-size: 100%; max-inline-size: 100%; }
     body.solent-theme .main-panel > .content { margin: 0 !important; padding: 0 !important; }

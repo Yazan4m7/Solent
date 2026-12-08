@@ -12,4 +12,6 @@ Route::prefix('stock')->name('stock.')->middleware(['auth', AuthorizeStock::clas
     Route::post('/materials/{material}/movements', [StockController::class, 'recordMovement'])
         ->whereNumber('material')->name('movements.store');
     Route::get('/movements', [StockController::class, 'movements'])->name('movements.index');
+    Route::get('/suppliers', [StockController::class, 'suppliers'])->name('suppliers.index');
+    Route::post('/suppliers', [StockController::class, 'storeSupplier'])->name('suppliers.store');
 });

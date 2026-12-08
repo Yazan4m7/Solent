@@ -5,6 +5,7 @@
     const search = topbar.querySelector('#search');
     const desktopToggle = topbar.querySelector('.solent-desktop-sidebar-toggle > summary');
     const mobileToggle = topbar.querySelector('.solent-mobile-sidebar-toggle');
+    const help = document.querySelector('.solent-help');
     const sidebar = document.getElementById('solent-sidebar');
     const popupSelector = '.solent-topbar-account, .solent-topbar-notifications, .solent-sidebar-account';
     const focusable = scope => Array.from(scope.querySelectorAll(
@@ -33,6 +34,16 @@
         if (document.documentElement.classList.contains('nav-open')) toggleSidebar();
         window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
+    document.querySelectorAll('.solent-open-help').forEach(button => {
+        button.addEventListener('click', () => {
+            if (!help) return;
+            const dropdown = button.closest('.dropdown-menu.show');
+            const toggle = dropdown?.parentElement.querySelector('[data-toggle="dropdown"]');
+            if (toggle) toggle.click();
+            help.open = true;
+            requestAnimationFrame(() => help.querySelector('summary').focus());
+        });
+    });
 
     window.jQuery?.(document).on('shown.bs.dropdown', popupSelector, function (event) {
         const menu = this.querySelector('.dropdown-menu');
@@ -42,7 +53,7 @@
         });
     });
 
-    window.jQuery?.('#solent-workspace-profile, #solent-workspace-support')
+    window.jQuery?.('#solent-workspace-profile')
         .on('shown.bs.modal', function () {
             this.querySelector('.modal-header [data-dismiss="modal"]')?.focus();
         })
@@ -72,6 +83,15 @@
                 toggle.focus();
                 return;
             }
+        }
+        if (event.key === 'Escape' && help?.open) {
+            const hadFocus = help.contains(document.activeElement);
+            help.open = false;
+            if (hadFocus) {
+                event.preventDefault();
+                help.querySelector('summary').focus();
+            }
+            return;
         }
         if (!(event.ctrlKey || event.metaKey)) return;
         if (event.code === 'KeyK' && search) {

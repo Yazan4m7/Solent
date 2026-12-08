@@ -3,7 +3,11 @@
 @section('content')
     @php($isArabic = app()->isLocale('ar'))
 
-    <x-page-header :title="$isArabic ? 'فيديوهات شرح Solent' : 'Solent Video Guides'" />
+    <x-page-header :title="$isArabic ? 'فيديوهات شرح Solent' : 'Solent Video Guides'">
+        <a class="btn btn-outline-secondary" href="{{ route('solent-help.index') }}">
+            {{ $isArabic ? 'مكتبة التدريب' : 'Training library' }}
+        </a>
+    </x-page-header>
 
     <section class="solent-help-videos" aria-label="{{ $isArabic ? 'فيديوهات الشرح' : 'Video guides' }}">
         @forelse ($videos as $key => $video)

@@ -1,0 +1,355 @@
+[
+  {
+    "source": "app/Modules/Admin/Resources/views/admin/intel_dashboard.blade.php",
+    "module": "reports",
+    "scope": "s-0ca7af42b7",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Admin/Resources/views/admin/mobile-access-stats.blade.php",
+    "module": "management",
+    "scope": "s-8d002e23a5",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/admin-dashboardv2.blade.php",
+    "module": "reports",
+    "scope": "s-0ac0cb1afd",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/create.blade.php",
+    "module": "workflows",
+    "scope": "s-fd6b376b35",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/edit-case.blade.php",
+    "module": "workflows",
+    "scope": "s-ab6dd4fd6e",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/index.blade.php",
+    "module": "workflows",
+    "scope": "s-85a6595264",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/invoice.blade.php",
+    "module": "finance",
+    "scope": "s-68aa9632ba",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/partials/operations-view-toggle.blade.php",
+    "module": "workflows",
+    "scope": "s-b03408d52c",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/rejected-cases.blade.php",
+    "module": "workflows",
+    "scope": "s-269a86bc2c",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/view-edit-case.blade.php",
+    "module": "workflows",
+    "scope": "s-866e61834e",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Cases/Resources/views/cases/viewOnly.blade.php",
+    "module": "workflows",
+    "scope": "s-8f62e47053",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Clients/Resources/views/clients/index.blade.php",
+    "module": "finance",
+    "scope": "s-cd60e81867",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Clients/Resources/views/clients/statement.blade.php",
+    "module": "finance",
+    "scope": "s-59da3d6d62",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Delivery/Resources/views/delivery/driver-dashboard.blade.php",
+    "module": "reports",
+    "scope": "s-f5827ca1b3",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Delivery/Resources/views/delivery/view-voucher.blade.php",
+    "module": "finance",
+    "scope": "s-2db8907e7c",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Failures/Resources/views/failures/modify-case.blade.php",
+    "module": "workflows",
+    "scope": "s-3ca9b9f8cc",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Failures/Resources/views/failures/redo-case.blade.php",
+    "module": "workflows",
+    "scope": "s-4e44d2fc0e",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Failures/Resources/views/failures/reject-case.blade.php",
+    "module": "workflows",
+    "scope": "s-7bf66f5fdc",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Failures/Resources/views/failures/repeat-case.blade.php",
+    "module": "workflows",
+    "scope": "s-ffe9a0265c",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Materials/Resources/views/_form-styles.blade.php",
+    "module": "management",
+    "scope": "s-deab191f39",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Reports/Resources/views/reports/implants.blade.php",
+    "module": "reports",
+    "scope": "s-da11b4d4ed",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Reports/Resources/views/reports/jobTypes.blade.php",
+    "module": "reports",
+    "scope": "s-961b432a61",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Reports/Resources/views/reports/numOfUnits.blade.php",
+    "module": "reports",
+    "scope": "s-6534c00916",
+    "removedBlocks": 2
+  },
+  {
+    "source": "app/Modules/Reports/Resources/views/reports/partials/report-ui.blade.php",
+    "module": "reports",
+    "scope": "s-943328e07c",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Reports/Resources/views/reports/QC.blade.php",
+    "module": "reports",
+    "scope": "s-95203a687e",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Reports/Resources/views/reports/repeats.blade.php",
+    "module": "reports",
+    "scope": "s-03ec59b11d",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Tags/Resources/views/tags/create.blade.php",
+    "module": "management",
+    "scope": "s-c2440a04ac",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Tags/Resources/views/tags/edit.blade.php",
+    "module": "management",
+    "scope": "s-d2bb692040",
+    "removedBlocks": 1
+  },
+  {
+    "source": "app/Modules/Users/Resources/views/users/_form-styles.blade.php",
+    "module": "management",
+    "scope": "s-d36ef08cfb",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/dashboard.blade.php",
+    "module": "reports",
+    "scope": "s-cb9b836055",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/create-invoice.blade.php",
+    "module": "finance",
+    "scope": "s-06c3584c1f",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/defaultScreen.blade.php",
+    "module": "management",
+    "scope": "s-a5948a8a8a",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/emp-cases.blade.php",
+    "module": "workflows",
+    "scope": "s-292ed71ab1",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/invoice-view.blade.php",
+    "skipped": "runtime CSS"
+  },
+  {
+    "source": "resources/views/generic/invoices-list.blade.php",
+    "module": "finance",
+    "scope": "s-56203f26b4",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/oops.blade.php",
+    "module": "management",
+    "scope": "s-0f5917c465",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/payment-invoice.blade.php",
+    "skipped": "runtime CSS"
+  },
+  {
+    "source": "resources/views/generic/screen.blade.php",
+    "module": "management",
+    "scope": "s-78ebb619fd",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/screenFourBoxes1Column.blade.php",
+    "module": "management",
+    "scope": "s-e1e5cea6f5",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/generic/screenThreeColumns.blade.php",
+    "module": "management",
+    "scope": "s-276a9a1bb1",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/layout/partials/head.blade.php",
+    "module": "management",
+    "scope": "s-39fdf2ee79",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/layouts/app.blade.php",
+    "module": "management",
+    "scope": "s-4e52e2a63b",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/partials/jordan-dashboard-map.blade.php",
+    "module": "reports",
+    "scope": "s-bfb89f773f",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/sysconfig.blade.php",
+    "module": "management",
+    "scope": "s-3d0901131a",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/system/databases/index.blade.php",
+    "module": "management",
+    "scope": "s-5e64c854da",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/system/tenants/index.blade.php",
+    "module": "management",
+    "scope": "s-fec482f3ed",
+    "removedBlocks": 1
+  },
+  {
+    "source": "resources/views/system/tenants/logo.blade.php",
+    "module": "management",
+    "scope": "s-0b77330c54",
+    "removedBlocks": 1
+  },
+  {
+    "source": "public/assets/css/theme.css",
+    "module": "plugins",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/callouts.css",
+    "module": "plugins",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/ysh-custom-css/dialog.css",
+    "module": "plugins",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/custom-styling.css",
+    "module": "plugins",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/brand-overrides.css",
+    "module": "plugins",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/solent-demo.css",
+    "module": "workflows",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/rtl.css",
+    "module": "shell",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/site-typography.css",
+    "module": "plugins",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/solent-quick-nav.css",
+    "module": "shell",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/elegant-dashboard.css",
+    "module": "reports",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/solent-case-workflows.css",
+    "module": "workflows",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/admin-production-control-v2.css",
+    "module": "workflows",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/employee-production-board-v2.css",
+    "module": "workflows",
+    "retired": true
+  },
+  {
+    "source": "public/assets/css/timeline.css",
+    "module": "workflows",
+    "retired": true
+  },
+  {
+    "source": "public/css/ysh-custom-css/machine-images.css",
+    "module": "plugins",
+    "retired": true
+  }
+]

@@ -1,0 +1,114 @@
+.solent-tutorials {
+    max-width: 56rem;
+    margin: 1.5rem auto 3rem;
+    padding: 0 clamp(.75rem, 3vw, 1.5rem);
+    font-family: Cairo, sans-serif;
+    color: var(--color-text, #0f172a);
+    text-align: start;
+}
+
+.solent-tutorials__intro {
+    margin-block-end: 1.5rem;
+}
+
+.solent-tutorials__intro h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 4vw, 2.15rem);
+    font-weight: 800;
+    color: inherit;
+}
+
+.solent-tutorials__intro p {
+    margin: .5rem 0 0;
+    color: var(--color-muted, #475569);
+}
+
+.solent-tutorials__section {
+    margin-block-start: 1.4rem;
+}
+
+.solent-tutorials__section h2 {
+    margin-block: 0 .65rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: inherit;
+}
+
+.solent-tutorials__rows {
+    overflow: hidden;
+    border: 1px solid var(--color-card-border, #d5d7de);
+    border-radius: .7rem;
+    background: var(--color-card, #fff);
+}
+
+.solent-tutorials__lesson + .solent-tutorials__lesson {
+    border-block-start: 1px solid var(--color-card-border, #d5d7de);
+}
+
+.solent-tutorials__lesson summary,
+.solent-tutorials__lesson--pending {
+    padding: .85rem 1rem;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.solent-tutorials__lesson summary {
+    cursor: pointer;
+}
+
+.solent-tutorials__lesson summary:focus-visible {
+    outline: 2px solid var(--brand-primary, #4f46e5);
+    outline-offset: -3px;
+}
+
+.solent-tutorials__lesson summary:hover,
+.solent-tutorials__lesson[open] summary {
+    background: var(--color-surface-alt, #f3f5f9);
+}
+
+.solent-tutorials__lesson--pending {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+}
+
+.solent-tutorials__lesson--pending small {
+    color: var(--color-muted, #475569);
+}
+
+.solent-tutorials__player {
+    padding: .5rem clamp(.5rem, 2vw, 1rem) 1rem;
+}
+
+.solent-tutorials__player video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1312 / 844;
+    max-height: 72vh;
+    border-radius: .45rem;
+    background: #101a2f;
+}
+
+.solent-tutorials__screen { position: relative; }
+.solent-tutorials__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: clamp(3rem, 9vw, 4.5rem);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 50%;
+    background: #0f335e;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+    cursor: pointer;
+}
+.solent-tutorials__play[hidden] { display: none; }
+.solent-tutorials__play:hover { background: #194b80; }
+.solent-tutorials__play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.solent-tutorials__play svg { width: 50%; height: 50%; }

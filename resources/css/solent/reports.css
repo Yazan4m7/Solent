@@ -1405,7 +1405,8 @@ body[data-theme-screens~="cases-cases-admin-dashboardv2"] .macaw-aurora-tabs > [
         }
 
         body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dt-buttons,
-        body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dataTables_filter {
+        body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dataTables_filter,
+        body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dataTables_length {
             float: none;
             margin: 0;
         }
@@ -1447,7 +1448,6 @@ body[data-theme-screens~="cases-cases-admin-dashboardv2"] .macaw-aurora-tabs > [
             padding-top: 12px;
         }
 
-        body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-footer .dataTables_length,
         body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-footer .dataTables_info,
         body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-footer .dataTables_paginate {
             float: none;
@@ -1471,15 +1471,14 @@ body[data-theme-screens~="cases-cases-admin-dashboardv2"] .macaw-aurora-tabs > [
                 flex-direction: column;
             }
 
-            body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dt-buttons {
-                position: relative;
-            }
-
             body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .dt-buttons .dt-button-collection {
-                inset-inline: auto 0 !important;
+                inset-inline-start: 0 !important;
+                inset-inline-end: auto !important;
+                max-width: calc(100vw - 48px);
             }
 
             body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dt-buttons,
+            body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .YSH-operations-table-tools .dataTables_length,
             body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .dataTables_wrapper .dataTables_filter,
             body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .dataTables_wrapper .dataTables_filter label,
             body[data-theme-screens~="cases-cases-admin-dashboardv2"] .ops-dashboard .dataTables_wrapper .dataTables_filter input {
@@ -3865,7 +3864,7 @@ body[data-theme-screens~="partials-jordan-dashboard-map"] .solent-dash-jordan-ma
     }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 760px) {
     .solent-dash .solent-dash-load-body,
     .solent-dash .solent-dash-layout,
     .solent-dash .solent-dash-mid-layout {
@@ -3873,7 +3872,6 @@ body[data-theme-screens~="partials-jordan-dashboard-map"] .solent-dash-jordan-ma
     }
 
     .solent-dash .solent-dash-layout {
-        grid-auto-rows: auto;
         grid-template-areas:
       "delivery-chart"
       "revenue"
@@ -3955,20 +3953,10 @@ body[data-theme-screens~="partials-jordan-dashboard-map"] .solent-dash-jordan-ma
         font-size: 21px;
     }
 
-    .solent-dash .solent-dash-layout > .solent-dash-panel {
-        min-block-size: 0;
-    }
-
-    .solent-dash .solent-dash-delivery-chart__days {
-        grid-template-rows: repeat(4, 32px) auto;
-    }
-
     .solent-dash .solent-dash-chart-tall,
     .solent-dash .solent-dash-chart-medium {
-        flex: none;
-        min-block-size: 0;
-        block-size: clamp(164px, 46vw, 220px);
-        inline-size: 100%;
+        min-height: 190px;
+        width: 100%;
     }
 
     .solent-dash .solent-dash-load-chart {
@@ -3996,6 +3984,30 @@ body[data-theme-screens~="partials-jordan-dashboard-map"] .solent-dash-jordan-ma
         justify-self: start;
     }
 
+}
+
+
+/* Let the stacked dashboard cards size independently on phones. */
+@media (max-width: 767.98px) {
+    .solent-dash .solent-dash-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "delivery-chart" "revenue" "delivery" "service" "orders";
+        grid-auto-rows: auto;
+    }
+    .solent-dash .solent-dash-layout > .solent-dash-panel {
+        min-block-size: 0;
+    }
+    .solent-dash .solent-dash-delivery-chart__days {
+        grid-template-rows: repeat(4, 32px) auto;
+    }
+    .solent-dash .solent-dash-chart-tall,
+    .solent-dash .solent-dash-chart-medium {
+        flex: none;
+        min-block-size: 0;
+        block-size: clamp(164px, 46vw, 220px);
+        inline-size: 100%;
+    }
 }
 
 /* Dashboard charts keep a stable height regardless of the number of upcoming cases. */

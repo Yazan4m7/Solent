@@ -1,0 +1,6 @@
+app/Support/DashboardRegionActivity.php
+app/Modules/Reports/Http/Controllers/ReportsController.php
+resources/views/dashboard.blade.php
+resources/css/solent/reports.css
+public/assets/css/solent-theme.css
+public/mix-manifest.json

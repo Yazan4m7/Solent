@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "A",
+    "pages": 2,
+    "images": true,
+    "footerCounts": [
+      0,
+      1
+    ],
+    "overflow": [],
+    "forbidden": false,
+    "phoneTitle": false
+  },
+  {
+    "variant": "B",
+    "pages": 2,
+    "images": true,
+    "footerCounts": [
+      0,
+      1
+    ],
+    "overflow": [],
+    "forbidden": false,
+    "phoneTitle": false
+  }
+]

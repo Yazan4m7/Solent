@@ -1,0 +1,19 @@
+{
+  "citation": "Nusairat FT, Al-Shogran SW, Almortadi N, Alzoubi KH. Clin Cosmet Investig Dent. 2024;16:441-451.",
+  "doi": "10.2147/CCIDE.S483308",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539824/",
+  "study_system": "Xanthus, not Solent",
+  "comparison": "traditional versus digital groups, not a before-after Solent trial",
+  "table1_tooth_specified": [
+    77.2,
+    98.3
+  ],
+  "table2_median_days": [
+    5,
+    4
+  ],
+  "table2_no_recommunication": [
+    52.1,
+    63.5
+  ]
+}

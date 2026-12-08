@@ -1,0 +1,1 @@
+async (page) => page.evaluate(() => [...document.querySelectorAll('.dt-button-collection')].map(e => ({html:e.outerHTML.slice(0,350),rect:e.getBoundingClientRect().toJSON(),parent:e.parentElement.className,css:{position:getComputedStyle(e).position,left:getComputedStyle(e).left,right:getComputedStyle(e).right,transform:getComputedStyle(e).transform}})))

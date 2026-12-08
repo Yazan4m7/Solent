@@ -1,0 +1,75 @@
+{
+  "pages": 2,
+  "images": true,
+  "indices": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+  ],
+  "headings": [
+    "التوصيل وتقليل التأخير",
+    "تقارير وأرقام مختبرك قدامك",
+    "تسعير حسب كل طبيب",
+    "كل حالة وتاريخها بمكان واحد",
+    "بوابة خاصة للأطباء",
+    "نظام كامل، مش شاشة وحدة"
+  ],
+  "hasProfit": false,
+  "featureCount": 8,
+  "overflow": [],
+  "sections": [
+    {
+      "class": "row merged-row",
+      "top": 1254.796875,
+      "bottom": 1455.109375,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 200.3125
+    },
+    {
+      "class": "row portal-row",
+      "top": 1492.90625,
+      "bottom": 1681.875,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 188.96875
+    },
+    {
+      "class": "row system-row",
+      "top": 1727.234375,
+      "bottom": 1942.765625,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 215.53125
+    },
+    {
+      "class": "studies",
+      "top": 1980.453125,
+      "bottom": 2161.859375,
+      "left": 53.0625,
+      "right": 740.9375,
+      "width": 687.875,
+      "height": 181.40625
+    }
+  ],
+  "sectionGaps": [
+    37.796875,
+    45.359375,
+    37.6875
+  ],
+  "sourceGap": 5,
+  "footers": [
+    0,
+    1
+  ],
+  "titleSizes": {
+    "first": "29.3333px",
+    "second": "40px"
+  }
+}

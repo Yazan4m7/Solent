@@ -1,0 +1,11 @@
+routes/web.php
+app/Modules/System/Http/Controllers/TenantController.php
+app/Support/Branding/BrandingTheme.php
+app/Support/Branding/TenantColorScheme.php
+resources/views/system/tenants/index.blade.php
+resources/views/system/tenants/show.blade.php
+resources/views/system/tenants/colors.blade.php
+resources/views/layouts/portal.blade.php
+resources/css/solent/management.css
+public/assets/css/solent-theme.css
+public/mix-manifest.json

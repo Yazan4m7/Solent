@@ -1,0 +1,23 @@
+<?php
+require __DIR__ . '/../../vendor/autoload.php';
+$app = require __DIR__ . '/../../bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+config(['cache.default' => 'array', 'session.driver' => 'array', 'app.debug' => false]);
+Illuminate\Support\Facades\URL::forceRootUrl('http://127.0.0.1:8991');
+app(App\Support\Branding\BrandingManager::class)->setCurrent(App\Support\Branding\BrandingSettings::fromConfig('preview'));
+$user = new App\User(['first_name' => 'Platform', 'is_admin' => 1]);
+$user->id = 999999;
+Illuminate\Support\Facades\Auth::setUser($user);
+$tenant = new App\Models\Tenant(['name' => 'Smileart preview', 'slug' => 'smileart', 'uuid' => 'layout-preview', 'database_name' => 'preview_only', 'status' => 'active']);
+$tenant->id = 999999;
+$tenant->setRelation('primaryDomain', new App\Models\TenantDomain(['host' => 'smileart.solentjo.com']));
+$html = view('system.tenants.colors', ['tenant' => $tenant, 'scheme' => ['enabled' => true, 'colors' => App\Support\Branding\TenantColorScheme::DEFAULTS], 'errors' => new Illuminate\Support\ViewErrorBag()])->render();
+file_put_contents(__DIR__ . '/fixtures/tenant-colors.html', $html);
+$settings = App\Support\Branding\BrandingSettings::fromConfig('color-probe');
+$settings->primaryColor = '#125678'; $settings->secondaryColor = '#435667';
+$settings->accentColor = '#456789'; $settings->backgroundColor = '#edf5fa';
+$settings->extra['theme_colors_enabled'] = true;
+$probe = file_get_contents(__DIR__ . '/fixtures/operations.html');
+$probe = str_replace('</head>', app(App\Support\Branding\BrandingTheme::class)->renderStyleTag($settings) . '</head>', $probe);
+file_put_contents(__DIR__ . '/fixtures/tenant-color-probe.html', $probe);
+echo "Synthetic tenant color editor rendered.\n";

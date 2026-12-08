@@ -1,0 +1,1239 @@
+[
+  {
+    "screen": "dashboard",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "dashboard",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "dashboard",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "dashboard",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "dashboard",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "cases",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "casesTable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "cases",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "casesTable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "cases",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "casesTable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "cases",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "casesTable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "cases",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "casesTable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "screen": "operations",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations-classic",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "DataTables_Table_0_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      },
+      {
+        "id": "DataTables_Table_1_wrapper",
+        "info": "عرض 1 إلى 9 من أصل 9 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_2_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_3_wrapper",
+        "info": "عرض 1 إلى 8 من أصل 8 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_4_wrapper",
+        "info": "عرض 1 إلى 3 من أصل 3 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_5_wrapper",
+        "info": "عرض 1 إلى 6 من أصل 6 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_6_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_7_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_8_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_9_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_10_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_11_wrapper",
+        "info": "عرض 1 إلى 1 من أصل 1 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_12_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_13_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_14_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_15_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_16_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_17_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations-classic",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "DataTables_Table_0_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      },
+      {
+        "id": "DataTables_Table_1_wrapper",
+        "info": "عرض 1 إلى 9 من أصل 9 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_2_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_3_wrapper",
+        "info": "عرض 1 إلى 8 من أصل 8 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_4_wrapper",
+        "info": "عرض 1 إلى 3 من أصل 3 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_5_wrapper",
+        "info": "عرض 1 إلى 6 من أصل 6 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_6_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_7_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_8_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_9_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_10_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_11_wrapper",
+        "info": "عرض 1 إلى 1 من أصل 1 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_12_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_13_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_14_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_15_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_16_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_17_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations-classic",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "DataTables_Table_0_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      },
+      {
+        "id": "DataTables_Table_1_wrapper",
+        "info": "عرض 1 إلى 9 من أصل 9 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_2_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_3_wrapper",
+        "info": "عرض 1 إلى 8 من أصل 8 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_4_wrapper",
+        "info": "عرض 1 إلى 3 من أصل 3 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_5_wrapper",
+        "info": "عرض 1 إلى 6 من أصل 6 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_6_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_7_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_8_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_9_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_10_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_11_wrapper",
+        "info": "عرض 1 إلى 1 من أصل 1 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_12_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_13_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_14_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_15_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_16_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_17_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations-classic",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "DataTables_Table_0_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      },
+      {
+        "id": "DataTables_Table_1_wrapper",
+        "info": "عرض 1 إلى 9 من أصل 9 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_2_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_3_wrapper",
+        "info": "عرض 1 إلى 8 من أصل 8 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_4_wrapper",
+        "info": "عرض 1 إلى 3 من أصل 3 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_5_wrapper",
+        "info": "عرض 1 إلى 6 من أصل 6 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_6_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_7_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_8_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_9_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_10_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_11_wrapper",
+        "info": "عرض 1 إلى 1 من أصل 1 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_12_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_13_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_14_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_15_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_16_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_17_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "operations-classic",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "DataTables_Table_0_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      },
+      {
+        "id": "DataTables_Table_1_wrapper",
+        "info": "عرض 1 إلى 9 من أصل 9 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_2_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_3_wrapper",
+        "info": "عرض 1 إلى 8 من أصل 8 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_4_wrapper",
+        "info": "عرض 1 إلى 3 من أصل 3 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_5_wrapper",
+        "info": "عرض 1 إلى 6 من أصل 6 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_6_wrapper",
+        "info": "عرض 1 إلى 4 من أصل 4 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_7_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_8_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_9_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_10_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_11_wrapper",
+        "info": "عرض 1 إلى 1 من أصل 1 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_12_wrapper",
+        "info": "عرض 1 إلى 2 من أصل 2 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_13_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_14_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_15_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_16_wrapper",
+        "info": "عرض 1 إلى 5 من أصل 5 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      },
+      {
+        "id": "DataTables_Table_17_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": false
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "new-case",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "new-case",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "new-case",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "new-case",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "new-case",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [
+      {
+        "id": "cc-patient-name",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "cc-delivery-date",
+        "font": "12px"
+      },
+      {
+        "id": "cc-impression-type",
+        "font": "12px"
+      },
+      {
+        "id": "jobType",
+        "font": "12px"
+      },
+      {
+        "id": "material_id",
+        "font": "12px"
+      },
+      {
+        "id": "color",
+        "font": "12px"
+      },
+      {
+        "id": "images",
+        "font": "12px"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "screen": "deliveries",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 1 إلى 25 من أصل 33 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "deliveries",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 1 إلى 25 من أصل 33 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "deliveries",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 1 إلى 25 من أصل 33 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "deliveries",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 1 إلى 25 من أصل 33 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "deliveries",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 1 إلى 25 من أصل 33 سجل",
+        "lengthVisible": true,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [
+      {
+        "id": "deliveryFrom",
+        "font": "12px"
+      },
+      {
+        "id": "deliveryTo",
+        "font": "12px"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "screen": "clients",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "clients",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "clients",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "clients",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "clients",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [],
+    "smallInputs": [
+      {
+        "id": "from",
+        "font": "12px"
+      },
+      {
+        "id": "active",
+        "font": "12px"
+      },
+      {
+        "id": "doctor-filter",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "screen": "invoices",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "invoices",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "invoices",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "invoices",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "invoices",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "screen": "report-material",
+    "status": 200,
+    "width": 360,
+    "documentWidth": 360,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "report-material",
+    "status": 200,
+    "width": 390,
+    "documentWidth": 390,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "report-material",
+    "status": 200,
+    "width": 430,
+    "documentWidth": 430,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "report-material",
+    "status": 200,
+    "width": 768,
+    "documentWidth": 768,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [],
+    "overflow": false
+  },
+  {
+    "screen": "report-material",
+    "status": 200,
+    "width": 1440,
+    "documentWidth": 1440,
+    "mainPanelLeft": 0,
+    "tables": [
+      {
+        "id": "datatable_wrapper",
+        "info": "عرض 0 إلى 0 من أصل 0 سجل",
+        "lengthVisible": false,
+        "searchVisible": true
+      }
+    ],
+    "smallInputs": [
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      },
+      {
+        "id": "",
+        "font": "12px"
+      }
+    ],
+    "overflow": false
+  }
+]

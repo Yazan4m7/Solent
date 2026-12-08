@@ -36,9 +36,14 @@ body.platform-login {
 
 .platform-login__language {
     position: fixed;
-    inset-inline-end: 20px;
-    inset-block-start: 18px;
+    right: 20px;
+    top: 18px;
     z-index: 3;
+}
+
+html[dir="rtl"] .platform-login__language {
+    left: 20px;
+    right: auto;
 }
 
 .platform-login__shell {
@@ -298,17 +303,8 @@ body.platform-login {
 
 @media (max-width: 820px) {
     body.platform-login {
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        gap: var(--space-3);
-        padding: 16px 20px 24px;
-    }
-
-    .platform-login__language {
-        position: static;
-        align-self: flex-end;
-        margin-inline-end: max(0px, calc((100% - 540px) / 2));
+        align-items: flex-start;
+        padding: 58px 20px 24px;
     }
 
     .platform-login__shell {
@@ -342,7 +338,7 @@ body.platform-login {
 
 @media (max-width: 430px) {
     body.platform-login {
-        padding: 16px 12px;
+        padding: 54px 12px 16px;
     }
 
     .platform-login__shell {

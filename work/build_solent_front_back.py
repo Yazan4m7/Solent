@@ -1,0 +1,55 @@
+from pathlib import Path
+import base64, shutil, hashlib, json, re
+ROOT=Path(__file__).resolve().parents[1]
+BASE=ROOT/'output/pdf/solent-handout-versions'
+V1=BASE/'version-1'; OUT=BASE/'version-2'
+V1.mkdir(parents=True,exist_ok=True); OUT.mkdir(parents=True,exist_ok=True)
+original=ROOT/'output/pdf/solent-visit-v4/Solent-A4-two-pages.pdf'
+frozen=V1/'Solent-Version-1.pdf'
+if not frozen.exists(): shutil.copyfile(original,frozen)
+assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256(frozen.read_bytes()).digest()
+(V1/'preservation.json').write_text(json.dumps({'source':str(original),'sha256':hashlib.sha256(frozen.read_bytes()).hexdigest()},indent=2))
+def data(p,m='image/png'): return 'data:'+m+';base64,'+base64.b64encode(Path(p).read_bytes()).decode()
+a={
+'dashboard':data(ROOT/'output/pdf/solent-visit-v2/production.png'),
+'monitor':data(r'C:\Users\Yazan\AppData\Local\Temp\codex-clipboard-c978f796-8931-429e-a28f-1bf64d3b72db.png'),
+'case':data(ROOT/'output/playwright/full-case-detail-1440.png'),
+'statement':data(ROOT/'output/pdf/solent-visit-v2/statement.png'),
+'logo':data(r'C:\Users\Yazan\Desktop\Projects\Solent\logo\solent_h_png.png'),
+'korvion':data(r'C:\Users\Yazan\Desktop\Projects\Korvion\logo\Untitled-1-01-01.png'),
+'qr':data(ROOT/'output/pdf/solent-visit/whatsapp.svg','image/svg+xml'),
+'font':data(ROOT/'output/pdf/assets/Cairo-VariableFont.ttf','font/ttf')}
+def img(k,cls=''): return f'<img class="{cls}" src="{a[k]}" alt="{k}">'
+crop_serial=0
+def crop(k,box,size):
+    global crop_serial
+    crop_serial+=1
+    x,y,w,h=box; iw,ih=size
+    cid='shot-'+str(crop_serial)
+    return f'<svg viewBox="{x} {y} {w} {h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath></defs><image clip-path="url(#{cid})" href="{a[k]}" width="{iw}" height="{ih}"/></svg>'
+native_logo=re.search(r'<svg\b.*?</svg>',Path(r'C:\Users\Yazan\Desktop\Projects\Solent\logo\solent_h_svg.svg').read_text(encoding='utf-8'),re.S).group(0).replace('<svg ','<svg class="logo" ',1)
+def brand(back=False):
+    mark='<strong style="font:700 25pt Arial;color:#142e3a">Solent</strong>' if back else native_logo
+    return '<header class="brand">'+mark+'<span>'+('التفاصيل اللي بتفرق بشغل مختبرك' if back else 'لمختبرات الأسنان')+'</span></header>'
+
+css='''
+@font-face{font-family:Cairo;src:url(__FONT__);font-weight:200 1000}@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#fff;color:#142e3a;font-family:Cairo,Arial,sans-serif;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{position:relative;width:210mm;height:297mm;margin:auto;overflow:hidden;background:white;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}.brand{position:absolute;top:12mm;left:14mm;right:14mm;height:12mm;display:flex;justify-content:space-between;align-items:center}.logo{width:41mm;filter:brightness(0);display:block}.brand span{font-size:9pt;font-weight:700;color:#13857f}
+.hook{position:absolute;top:34mm;left:14mm;right:14mm;margin:0;font-size:36pt;font-weight:850;line-height:1.4;letter-spacing:-.6px}.hook span{color:#13857f}.dashboard{position:absolute;top:88mm;left:14mm;right:14mm;height:113mm;border:1px solid #d8e2e5;border-radius:3mm;overflow:hidden;background:white}.windowbar{height:7mm;border-bottom:1px solid #e3e9eb;display:flex;align-items:center;justify-content:space-between;padding:0 3mm;direction:ltr;font-family:Arial;font-size:7pt;color:#748b95}.dots{display:flex;gap:1mm}.dots i{width:1.1mm;height:1.1mm;background:#b6c8cd;border-radius:50%}.dashboard svg{display:block;width:100%;height:calc(100% - 7mm)}.shot-note{position:absolute;top:203mm;left:14mm;right:14mm;font-size:7pt;color:#8a9ca3;text-align:left}
+.benefits{position:absolute;top:216mm;left:14mm;right:14mm;display:flex;flex-direction:column;gap:3mm}.benefit{display:flex;gap:4mm;align-items:center;font-size:16pt;line-height:1.5;font-weight:750}.benefit i{width:2.2mm;height:2.2mm;border-radius:50%;background:#13857f;display:block;flex:none}.definition{position:absolute;left:14mm;right:14mm;top:278mm;margin:0;border-top:1px solid #dce6e8;padding-top:3mm;font-size:10pt;line-height:1.7;color:#5b7480}
+.back-title{position:absolute;top:29mm;left:14mm;right:14mm;margin:0;font-size:22pt;font-weight:850;line-height:1.4}.items{position:absolute;left:14mm;right:14mm;top:43mm;height:18mm;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;gap:2mm;border-top:1px solid #dce6e8;border-bottom:1px solid #dce6e8}.item{text-align:center;font-size:8.8pt;line-height:1.65;font-weight:750}.item small{font-family:Arial;display:block;font-size:7pt;color:#13857f;line-height:1.4}
+.evidence-row{position:absolute;left:14mm;right:14mm;display:grid;grid-template-columns:42mm 132mm;justify-content:space-between;align-items:center;direction:rtl}.evidence-row .copy{padding-left:3mm}.evidence-row h3{font-size:13pt;line-height:1.6;font-weight:800;margin:0 0 2mm}.evidence-row p{font-size:8.6pt;line-height:1.8;color:#64808b;margin:0}.crop{height:100%;width:132mm;overflow:hidden;border:1px solid #dde6e9;border-radius:2mm;background:white}.crop svg{display:block;width:100%;height:100%}.monitor{top:68mm;height:43mm}.case{top:118mm;height:36mm}.statement{top:161mm;height:42mm}
+.study{position:absolute;top:210mm;left:14mm;right:14mm;height:32mm;border-top:1.4px solid #13857f;border-bottom:1px solid #dce6e8;padding-top:2mm}.study-head{display:flex;justify-content:space-between;font-size:8.2pt;line-height:1.6;font-weight:800}.study-head span{color:#6c838c;font-size:7.1pt;font-weight:500}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:1.2mm}.stat{text-align:center}.stat strong{display:block;font-family:Arial;font-size:15.2pt;line-height:1.5;color:#13857f;direction:ltr}.stat label{display:block;font-size:7.4pt;line-height:1.6}.study-note{font-size:6.6pt;line-height:1.5;color:#69828c;margin-top:1mm}.study-note a{color:#466572;text-decoration:none;font-family:Arial}.next-step{position:absolute;top:246mm;left:14mm;right:14mm;font-size:10.2pt;line-height:1.7;font-weight:750}.next-step span{color:#13857f}
+.contact{position:absolute;top:259mm;left:14mm;right:14mm;height:19mm;display:flex;gap:4mm;align-items:center;justify-content:space-between;direction:ltr}.qr{width:18mm;height:18mm;display:block;flex:none}.qr img{width:100%;height:100%;display:block}.contact-data{flex:1;font-family:Arial;text-align:left;direction:ltr}.person{font-size:9.4pt;font-weight:700;line-height:1.6}.number{color:#142e3a;font-size:18pt;line-height:1.35;font-weight:700;text-decoration:none;display:block;letter-spacing:.3px}.company{width:27mm}.prepared{position:absolute;top:283mm;left:14mm;right:14mm;display:flex;justify-content:space-between;border-top:1px solid #dce6e8;padding-top:2.5mm;font-size:9pt;line-height:1.5;color:#617c88}.line{display:inline-block;width:62mm;border-bottom:1px solid #8da3ad;height:4mm;margin-right:2mm}.date-line{width:34mm}.foot-mark{position:absolute;bottom:5mm;left:14mm;font-family:Arial;font-size:6pt;letter-spacing:1px;color:#9cabb0}
+@media screen{body{background:#eaf0f1}.page{margin:14px auto;box-shadow:0 6px 30px #142e3a22}}
+'''.replace('__FONT__',a['font'])+'''.brand .logo{filter:none;height:auto}.foot-mark{display:none}'''
+front='<main class="page front">'+brand()+'''<h1 class="hook">بتعرف كل حالة<br><span>وين وصلت؟</span></h1><section class="dashboard"><div class="windowbar"><div class="dots"><i></i><i></i><i></i></div><span>SOLENT / PRODUCTION CONTROL</span></div>'''+crop('dashboard',(260,62,1217,650),(1496,722))+'''</section><div class="shot-note">واجهة فعلية من Solent • بيانات تجريبية</div><section class="benefits"><div class="benefit"><i></i>أنجز وسلّم أسرع.</div><div class="benefit"><i></i>شوف كل حالة مباشرة، بأي مرحلة.</div><div class="benefit"><i></i>حسابات الأطباء وكشوفاتهم جاهزة.</div></section><p class="definition">Solent نظام لإدارة مختبرات الأسنان، من استلام الحالة لحد التسليم والحسابات.</p><span class="foot-mark">VERSION 2 / FRONT</span></main>'''
+labels=['أرقام<br>المختبر','تسعير<br>الأطباء','متابعة<br>الحالات','أرشيف<br>الحالات','بوابة<br>الأطباء','التسليم<br>والتوصيل']
+items=''.join('<div class="item"><small>'+str(i+1).zfill(2)+'</small>'+t+'</div>' for i,t in enumerate(labels))
+back='<main class="page back">'+brand(True)+'<h2 class="back-title">شو بتاخد مع Solent؟</h2><section class="items">'+items+'</section>'
+back+='<section class="evidence-row monitor"><div class="copy"><h3>متابعة الحالات</h3><p>المرحلة والمسؤول<br>قدّامك بوضوح.</p></div><div class="crop">'+crop('monitor',(491,8,474,146),(1466,688))+'</div></section>'
+back+='<section class="evidence-row case"><div class="copy"><h3>ملف الحالة</h3><p>تفاصيل المريض والطبيب<br>بمكان واحد.</p></div><div class="crop">'+crop('case',(425,185,650,120),(1440,1000))+'</div></section>'
+back+='<section class="evidence-row statement"><div class="copy"><h3>كشف الطبيب</h3><p>حركات الحساب<br>والرصيد بالتفصيل.</p></div><div class="crop">'+crop('statement',(743,280,405,128),(1262,726))+'</div></section>'
+back+='''<section class="study"><div class="study-head">شو بتقول دراسة أردنية مستقلة؟<span>مقارنة: تقليدي ← رقمي</span></div><div class="stats"><div class="stat"><strong>77.2% → 98.3%</strong><label>تحديد السن المطلوب</label></div><div class="stat"><strong>5 → 4</strong><label>وسيط مدة إنجاز الحالة / أيام</label></div><div class="stat"><strong>52.1% → 63.5%</strong><label>دون حاجة لإعادة التواصل</label></div></div><div class="study-note">دراسة على Xanthus، وليست قياسًا لأداء Solent. المصدر: <a href="https://doi.org/10.2147/CCIDE.S483308">Nusairat et al., 2024 · Tables 1–2 · doi:10.2147/CCIDE.S483308</a></div></section><div class="next-step"><span>الخطوة الجايّة:</span> عرض مختصر على شغل مختبرك، بدون التزام بالشراء.</div><section class="contact"><a class="qr" href="https://wa.me/962788160099">'''+img('qr')+'</a><div class="contact-data"><div class="person">Yazan Mohammad Shratih</div><a class="number" href="https://wa.me/962788160099">+962 788 16 0099</a></div>'+img('korvion','company')+'''</section><section class="prepared"><div>أُعدّ لـ<span class="line"></span></div><div>التاريخ<span class="line date-line"></span></div></section><span class="foot-mark">VERSION 2 / BACK</span></main>'''
+(OUT/'Solent-Version-2.html').write_text('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Solent | Version 2</title><style>'+css+'</style></head><body>'+front+back+'</body></html>',encoding='utf-8')
+(OUT/'study-source.json').write_text(json.dumps({'citation':'Nusairat FT, Al-Shogran SW, Almortadi N, Alzoubi KH. Clin Cosmet Investig Dent. 2024;16:441-451.','doi':'10.2147/CCIDE.S483308','url':'https://pmc.ncbi.nlm.nih.gov/articles/PMC11539824/','study_system':'Xanthus, not Solent','comparison':'traditional versus digital groups, not a before-after Solent trial','table1_tooth_specified':[77.2,98.3],'table2_median_days':[5,4],'table2_no_recommunication':[52.1,63.5]},indent=2),encoding='utf-8')
+print(OUT/'Solent-Version-2.html')

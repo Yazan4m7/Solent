@@ -14,29 +14,27 @@
 @endphp
 <footer class="solent-workspace-footer">
     <span><bdi dir="ltr">© {{ now()->year }}</bdi> {{ $workspaceBrand }}</span>
+    <button type="button" class="solent-open-help" aria-controls="solent-workspace-support">{{ __('workspace.support') }}</button>
 </footer>
-<div class="modal fade" id="solent-workspace-support" tabindex="-1" role="dialog" aria-labelledby="solent-workspace-support-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title h5" id="solent-workspace-support-title">{{ __('workspace.support') }}</h2>
-                <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('workspace.close') }}">&times;</button>
-            </div>
-            <div class="modal-body">
-                @if ($contactHref)
-                    <a href="{{ $contactHref }}"><bdi dir="ltr">{{ $contact }}</bdi></a>
-                @elseif ($contact !== '')
-                    <p>{{ $contact }}</p>
-                @else
-                    <p>{{ __('workspace.support_contact') }}</p>
-                @endif
-                @if (auth()->user()->is_admin && !$isPlatformAdminPage)
-                    <a href="{{ route('documentation.features') }}">{{ __('workspace.guide') }}</a>
-                @endif
-            </div>
-        </div>
+<details class="solent-help" id="solent-workspace-support">
+    <summary aria-label="{{ __('workspace.support') }}" title="{{ __('workspace.support') }}">
+        <i class="fa-regular fa-comments" aria-hidden="true"></i>
+    </summary>
+    <div class="solent-help__panel">
+        <strong>{{ __('workspace.support') }}</strong>
+        @include('solent-help.support-link')
+        @if ($contactHref)
+            <a href="{{ $contactHref }}"><bdi dir="ltr">{{ $contact }}</bdi></a>
+        @elseif ($contact !== '')
+            <p>{{ $contact }}</p>
+        @else
+            <p>{{ __('workspace.support_contact') }}</p>
+        @endif
+        @if (auth()->user()->is_admin && !$isPlatformAdminPage)
+            <a href="{{ route('documentation.features') }}">{{ __('workspace.guide') }}</a>
+        @endif
     </div>
-</div>
+</details>
 <div class="modal fade" id="solent-workspace-profile" tabindex="-1" role="dialog" aria-labelledby="solent-workspace-profile-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">

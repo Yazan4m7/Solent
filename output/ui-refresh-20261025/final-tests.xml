@@ -1,0 +1,1423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="" tests="60" assertions="505" errors="0" warnings="0" failures="2" skipped="0" time="2.200338">
+    <testsuite name="Feature" tests="60" assertions="505" errors="0" warnings="0" failures="2" skipped="0" time="2.200338">
+      <testsuite name="Tests\Feature\ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" tests="9" assertions="70" errors="0" warnings="0" failures="0" skipped="0" time="0.356201">
+        <testcase name="test_arabic_is_the_default_web_locale" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="13" assertions="1" time="0.162993"/>
+        <testcase name="test_locale_cookie_switches_web_ui_to_english" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="25" assertions="1" time="0.019666"/>
+        <testcase name="test_query_switch_is_persisted_and_removed_from_the_url" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="37" assertions="3" time="0.024649"/>
+        <testcase name="test_api_requests_keep_the_stable_english_locale" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="50" assertions="1" time="0.021306"/>
+        <testcase name="test_requested_ui_words_are_arabic_but_technical_terms_remain_english" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="61" assertions="13" time="0.023728"/>
+        <testcase name="test_shared_shell_declares_dynamic_direction_and_rtl_sidebar_rules" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="78" assertions="9" time="0.023530"/>
+        <testcase name="test_flash_alerts_and_client_actions_have_arabic_translations" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="98" assertions="4" time="0.026703"/>
+        <testcase name="test_reports_finance_and_user_management_terms_have_arabic_translations" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="110" assertions="30" time="0.027703"/>
+        <testcase name="test_all_layout_paths_load_the_shared_cairo_typography" class="Tests\Feature\ArabicLocalizationTest" classname="Tests.Feature.ArabicLocalizationTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\ArabicLocalizationTest.php" line="158" assertions="8" time="0.025923"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\CasesMonitorViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\CasesMonitorViewTest.php" tests="4" assertions="34" errors="0" warnings="0" failures="0" skipped="0" time="0.133057">
+        <testcase name="test_cases_monitor_uses_the_available_blank_layout" class="Tests\Feature\CasesMonitorViewTest" classname="Tests.Feature.CasesMonitorViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\CasesMonitorViewTest.php" line="9" assertions="8" time="0.030528"/>
+        <testcase name="test_cases_monitor_headers_are_rtl_safe_and_localized" class="Tests\Feature\CasesMonitorViewTest" classname="Tests.Feature.CasesMonitorViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\CasesMonitorViewTest.php" line="26" assertions="14" time="0.028569"/>
+        <testcase name="test_cases_monitor_uses_the_application_palette" class="Tests\Feature\CasesMonitorViewTest" classname="Tests.Feature.CasesMonitorViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\CasesMonitorViewTest.php" line="46" assertions="5" time="0.027391"/>
+        <testcase name="test_cases_monitor_badges_match_the_cases_list_status_classes" class="Tests\Feature\CasesMonitorViewTest" classname="Tests.Feature.CasesMonitorViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\CasesMonitorViewTest.php" line="57" assertions="7" time="0.046569"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" tests="26" assertions="327" errors="0" warnings="0" failures="2" skipped="0" time="1.173669">
+        <testcase name="test_dashboard_uses_the_new_scoped_dashboard_markup_and_css" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="10" assertions="8" time="0.037904"/>
+        <testcase name="test_dashboard_exposes_a_kpi_sized_sample_data_toggle" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="26" assertions="9" time="0.156082"/>
+        <testcase name="test_dashboard_can_render_real_zero_values_when_sample_mode_is_disabled_by_config" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="43" assertions="6" time="0.064126"/>
+        <testcase name="test_stage_daily_utilization_uses_vertical_active_waiting_case_chart" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="57" assertions="12" time="0.292622"/>
+        <testcase name="test_top_dashboard_cards_render_values_without_mini_charts" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="84" assertions="7" time="0.068853"/>
+        <testcase name="test_dashboard_polish_keeps_cards_compact_and_mobile_safe" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="98" assertions="14" time="0.021439"/>
+        <testcase name="test_dashboard_prioritizes_map_revenue_and_modern_order_trend" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="119" assertions="17" time="0.020597">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\DashboardScopedMarkupTest::test_dashboard_prioritizes_map_revenue_and_modern_order_trend
+Failed asserting that '@push('theme-scopes') dashboard @endpush\r\n
+@extends('layouts.app', ['pageSlug' =&gt; 'Dashboard'])\r\n
+\r\n
+\r\n
+@section('content')\r\n
+    @php\r\n
+        $currencyLabel = (string) ($currencyContext['display'] ?? $currencyContext['code'] ?? 'JOD');\r\n
+        $dashboardSampleDataMode = (bool) ($dashboardSampleDataMode ?? config('features.dashboard.sample_data', false));\r\n
+        $tenantDemoSupported = (bool) ($tenantDemoSupported ?? false);\r\n
+        $demoWebsite = (bool) ($demoWebsite ?? \App\Support\DemoMode::isDemoRequest(request()));\r\n
+        $tenantDemoAvailable = (bool) ($tenantDemoAvailable ?? false);\r\n
+        $demoToggleActive = $demoWebsite || ($tenantDemoSupported ? (bool) ($tenantDemoActive ?? false) : $dashboardSampleDataMode);\r\n
+        $demoToggleDisabled = $demoWebsite || ($tenantDemoSupported &amp;&amp; !$tenantDemoAvailable &amp;&amp; !$demoToggleActive);\r\n
+        $demoToggleTitle = $demoWebsite ? 'This demo website uses isolated sample data'\r\n
+            : ($demoToggleDisabled ? 'Sample preview is unavailable for this website' : ($demoToggleActive ? 'Return to real data' : 'Explore sample data'));\r\n
+\r\n
+        $paymentsReceivedToday = $paymentsReceivedToday ?? [];\r\n
+        $DeliveriesToday = $DeliveriesToday ?? [];\r\n
+        $dashboardUi = trans('ui.dom');\r\n
+        $deliveryScheduleDays = collect($deliveryScheduleDays ?? []);\r\n
+        if ($deliveryScheduleDays-&gt;isEmpty()) {\r\n
+            $deliveryScheduleDays = collect(range(0, 1))-&gt;map(function (int $offset) use ($DeliveriesToday) {\r\n
+                return [\r\n
+                    'key' =&gt; ['today', 'tomorrow'][$offset],\r\n
+                    'label' =&gt; ['Today', 'Tomorrow'][$offset],\r\n
+                    'date' =&gt; now()-&gt;copy()-&gt;addDays($offset)-&gt;toDateString(),\r\n
+                    'cases' =&gt; $offset === 0 ? collect($DeliveriesToday) : collect(),\r\n
+                ];\r\n
+            });\r\n
+        }\r\n
+        $deliveryCardCases = $deliveryScheduleDays\r\n
+            -&gt;filter(fn (array $day) =&gt; in_array(($day['key'] ?? ''), ['today', 'tomorrow'], true))\r\n
+            -&gt;flatMap(fn (array $day) =&gt; collect($day['cases'] ?? []))\r\n
+            -&gt;sortBy(function ($case) {\r\n
+                return method_exists($case, 'getRawOriginal')\r\n
+                    ? ($case-&gt;getRawOriginal('initial_delivery_date') ?: $case-&gt;initial_delivery_date)\r\n
+                    : $case-&gt;initial_delivery_date;\r\n
+            })\r\n
+            -&gt;values();\r\n
+        $compUnitsCount7Days = $compUnitsCount7Days ?? [];\r\n
+        $compCasesCount7Days = $compCasesCount7Days ?? [];\r\n
+        $collectionsInLast30Days = $collectionsInLast30Days ?? [];\r\n
+        $compCasesCount30Days = $compCasesCount30Days ?? [];\r\n
+        $compUnitsCount30Days = $compUnitsCount30Days ?? [];\r\n
+        $sales30Days = $sales30Days ?? [];\r\n
+        $last7DaysLabels = count($last7DaysLabels ?? []) ? $last7DaysLabels : collect(range(6, 0))-&gt;map(fn ($day) =&gt; now()-&gt;subDays($day)-&gt;format('Y-m-d'))-&gt;values()-&gt;all();\r\n
+        $last30DaysLabels = count($last30DaysLabels ?? []) ? $last30DaysLabels : collect(range(29, 0))-&gt;map(fn ($day) =&gt; now()-&gt;subDays($day)-&gt;format('Y-m-d'))-&gt;values()-&gt;all();\r\n
+\r\n
+        $paymentsCount = collect($paymentsReceivedToday)-&gt;count();\r\n
+        $deliveriesTodayCount = collect($DeliveriesToday)-&gt;count();\r\n
+        $completedUnits = (int) ($CompletedJobsToday ?? 0);\r\n
+        $activeUnits = (int) ($ActiveJobsToday ?? 0);\r\n
+        $waitingUnits = (int) ($waitingJobsToday ?? 0);\r\n
+        $revenueTotal = collect($collectionsInLast30Days)-&gt;sum();\r\n
+        $ordersTotal = collect($compCasesCount30Days)-&gt;sum();\r\n
+        $totalUnits = $completedUnits + $activeUnits + $waitingUnits;\r\n
+        $conversionRate = $totalUnits &gt; 0 ? round(($completedUnits / $totalUnits) * 100, 2) : 0;\r\n
+        $newCustomers = collect($DeliveriesToday)-&gt;pluck('client_id')-&gt;unique()-&gt;count();\r\n
+\r\n
+        $displayRevenueTotal = $dashboardSampleDataMode ? max($revenueTotal, 428540) : $revenueTotal;\r\n
+        $displayOrdersTotal = $dashboardSampleDataMode ? max($ordersTotal, 3721) : $ordersTotal;\r\n
+        $displayNewCustomers = $dashboardSampleDataMode ? max($newCustomers, 2145) : $newCustomers;\r\n
+        $displayConversionRate = $dashboardSampleDataMode ? max($conversionRate, 2.48) : $conversionRate;\r\n
+        $serviceRevenueRows = collect();\r\n
+\r\n
+        try {\r\n
+            $serviceMonthStart = now()-&gt;startOfMonth()-&gt;toDateTimeString();\r\n
+            $serviceMonthEnd = now()-&gt;endOfMonth()-&gt;toDateTimeString();\r\n
+\r\n
+            if (\Illuminate\Support\Facades\Schema::hasColumn('cases', 'service_type')) {\r\n
+                $serviceRevenueRows = \Illuminate\Support\Facades\DB::table('invoices')\r\n
+                    -&gt;join('cases', 'cases.id', '=', 'invoices.case_id')\r\n
+                    -&gt;selectRaw("COALESCE(NULLIF(cases.service_type, ''), 'Unassigned') as label, SUM(invoices.amount) as value")\r\n
+                    -&gt;whereBetween('invoices.date_applied', [$serviceMonthStart, $serviceMonthEnd])\r\n
+                    -&gt;where('invoices.status', 1)\r\n
+                    -&gt;whereNull('invoices.deleted_at')\r\n
+                    -&gt;whereNull('cases.deleted_at')\r\n
+                    -&gt;groupBy('label')\r\n
+                    -&gt;orderByDesc('value')\r\n
+                    -&gt;get();\r\n
+            } else {\r\n
+                $caseServiceQuery = \Illuminate\Support\Facades\DB::table('jobs')\r\n
+                    -&gt;leftJoin('job_types', 'job_types.id', '=', 'jobs.type')\r\n
+                    -&gt;selectRaw("jobs.case_id, COALESCE(MIN(NULLIF(job_types.name, '')), 'Unassigned') as service_label")\r\n
+                    -&gt;whereNull('jobs.deleted_at')\r\n
+                    -&gt;groupBy('jobs.case_id');\r\n
+\r\n
+                $serviceRevenueRows = \Illuminate\Support\Facades\DB::table('invoices')\r\n
+                    -&gt;join('cases', 'cases.id', '=', 'invoices.case_id')\r\n
+                    -&gt;leftJoinSub($caseServiceQuery, 'case_services', 'case_services.case_id', '=', 'cases.id')\r\n
+                    -&gt;selectRaw("COALESCE(case_services.service_label, 'Unassigned') as label, SUM(invoices.amount) as value")\r\n
+                    -&gt;whereBetween('invoices.date_applied', [$serviceMonthStart, $serviceMonthEnd])\r\n
+                    -&gt;where('invoices.status', 1)\r\n
+                    -&gt;whereNull('invoices.deleted_at')\r\n
+                    -&gt;whereNull('cases.deleted_at')\r\n
+                    -&gt;groupBy('label')\r\n
+                    -&gt;orderByDesc('value')\r\n
+                    -&gt;get();\r\n
+            }\r\n
+        } catch (\Throwable $exception) {\r\n
+            $serviceRevenueRows = collect();\r\n
+        }\r\n
+\r\n
+        if ($dashboardSampleDataMode &amp;&amp; $serviceRevenueRows-&gt;sum('value') &lt;= 0) {\r\n
+            $serviceRevenueRows = collect([\r\n
+                ['label' =&gt; 'Crowns', 'value' =&gt; 184200],\r\n
+                ['label' =&gt; 'Implants', 'value' =&gt; 126450],\r\n
+                ['label' =&gt; 'Bridges', 'value' =&gt; 74300],\r\n
+                ['label' =&gt; 'Models', 'value' =&gt; 28640],\r\n
+                ['label' =&gt; 'Repairs', 'value' =&gt; 14950],\r\n
+            ]);\r\n
+        }\r\n
+\r\n
+        $serviceRevenueTotal = (float) $serviceRevenueRows-&gt;sum('value');\r\n
+        $serviceRevenueRows = $serviceRevenueRows\r\n
+            -&gt;map(fn ($row) =&gt; [\r\n
+                'label' =&gt; (string) (is_array($row) ? $row['label'] : $row-&gt;label),\r\n
+                'value' =&gt; (float) (is_array($row) ? $row['value'] : $row-&gt;value),\r\n
+            ])\r\n
+            -&gt;sortByDesc('value')\r\n
+            -&gt;take(5)\r\n
+            -&gt;values()\r\n
+            -&gt;map(fn (array $row) =&gt; $row + [\r\n
+                'width' =&gt; $serviceRevenueTotal &gt; 0 ? round(($row['value'] / $serviceRevenueTotal) * 100, 1) : 0,\r\n
+            ]);\r\n
+\r\n
+        $productionLoadRows = collect($productionLoadRows ?? ($dashboardSampleDataMode ? [\r\n
+            ['label' =&gt; 'Design', 'jobs' =&gt; 42, 'active' =&gt; 31, 'waiting' =&gt; 11, 'utilization' =&gt; 82, 'jobsScaled' =&gt; 76],\r\n
+            ['label' =&gt; 'Milling', 'jobs' =&gt; 35, 'active' =&gt; 26, 'waiting' =&gt; 9, 'utilization' =&gt; 74, 'jobsScaled' =&gt; 64],\r\n
+            ['label' =&gt; '3D Printing', 'jobs' =&gt; 27, 'active' =&gt; 19, 'waiting' =&gt; 8, 'utilization' =&gt; 58, 'jobsScaled' =&gt; 50],\r\n
+            ['label' =&gt; 'Sintering', 'jobs' =&gt; 18, 'active' =&gt; 12, 'waiting' =&gt; 6, 'utilization' =&gt; 41, 'jobsScaled' =&gt; 34],\r\n
+        ] : [\r\n
+            ['label' =&gt; 'Design', 'jobs' =&gt; 0, 'active' =&gt; 0, 'waiting' =&gt; 0, 'utilization' =&gt; 0, 'jobsScaled' =&gt; 0],\r\n
+            ['label' =&gt; 'Milling', 'jobs' =&gt; 0, 'active' =&gt; 0, 'waiting' =&gt; 0, 'utilization' =&gt; 0, 'jobsScaled' =&gt; 0],\r\n
+            ['label' =&gt; '3D Printing', 'jobs' =&gt; 0, 'active' =&gt; 0, 'waiting' =&gt; 0, 'utilization' =&gt; 0, 'jobsScaled' =&gt; 0],\r\n
+            ['label' =&gt; 'Sintering', 'jobs' =&gt; 0, 'active' =&gt; 0, 'waiting' =&gt; 0, 'utilization' =&gt; 0, 'jobsScaled' =&gt; 0],\r\n
+        ]))-&gt;values();\r\n
+        $productionLoadHighlights = $productionLoadRows-&gt;sortByDesc('jobs')-&gt;values();\r\n
+\r\n
+        $dashboardMetrics = [\r\n
+            'clientCountries' =&gt; $dashboardSampleDataMode ? [\r\n
+                ['name' =&gt; 'Amman', 'value' =&gt; max(842, $ordersTotal + 220), 'width' =&gt; 96],\r\n
+                ['name' =&gt; 'Irbid', 'value' =&gt; max(312, $ordersTotal + 80), 'width' =&gt; 62],\r\n
+                ['name' =&gt; 'Zarqa', 'value' =&gt; max(221, $ordersTotal + 44), 'width' =&gt; 48],\r\n
+                ['name' =&gt; 'Aqaba', 'value' =&gt; max(198, $deliveriesTodayCount + 120), 'width' =&gt; 38],\r\n
+                ['name' =&gt; 'Salt', 'value' =&gt; max(152, $paymentsCount + 95), 'width' =&gt; 30],\r\n
+            ] : [],\r\n
+        ];\r\n
+\r\n
+        $revenueTrendLabels = collect($last30DaysLabels)-&gt;take(-7)-&gt;values()-&gt;all();\r\n
+        $revenueTrendValues = collect($collectionsInLast30Days)-&gt;take(-7)-&gt;values();\r\n
+        if ($dashboardSampleDataMode &amp;&amp; $revenueTrendValues-&gt;sum() &lt;= 0) {\r\n
+            $revenueTrendValues = collect([360, 320, 410, 620, 440, 660, 345]);\r\n
+        } elseif ($revenueTrendValues-&gt;isEmpty()) {\r\n
+            $revenueTrendValues = collect(array_fill(0, count($revenueTrendLabels), 0));\r\n
+        }\r\n
+\r\n
+        $ordersTrendLabels = collect($last7DaysLabels)-&gt;values()-&gt;all();\r\n
+        $ordersTrendSampleValues = collect([820, 710, 960, 880, 835, 930, 948]);\r\n
+        $ordersTrendValues = collect($compCasesCount7Days)\r\n
+            -&gt;values()\r\n
+            -&gt;map(fn ($value) =&gt; (int) max(0, round((float) $value)));\r\n
+        if ($dashboardSampleDataMode &amp;&amp; $ordersTrendValues-&gt;sum() &lt; $ordersTrendSampleValues-&gt;sum()) {\r\n
+            $ordersTrendValues = $ordersTrendSampleValues;\r\n
+        } elseif ($ordersTrendValues-&gt;isEmpty()) {\r\n
+            $ordersTrendValues = collect(array_fill(0, count($ordersTrendLabels), 0));\r\n
+        }\r\n
+\r\n
+        $activityItems = collect();\r\n
+        foreach ($paymentsReceivedToday as $payment) {\r\n
+            $activityItems-&gt;push([\r\n
+                'title' =&gt; 'Payment received from ' . ($payment-&gt;client-&gt;name ?? 'Doctor'),\r\n
+                'meta' =&gt; number_format((float) $payment-&gt;amount, 2) . ' ' . $currencyLabel,\r\n
+                'time' =&gt; optional($payment-&gt;created_at)-&gt;diffForHumans() ?? 'Today',\r\n
+                'icon' =&gt; 'fa-money-bill-wave',\r\n
+                'tone' =&gt; 'success',\r\n
+                'modal' =&gt; '#receivePaymentModal' . $payment-&gt;id,\r\n
+            ]);\r\n
+        }\r\n
+        foreach ($DeliveriesToday as $case) {\r\n
+            $activityItems-&gt;push([\r\n
+                'title' =&gt; 'Delivery scheduled for ' . ($case-&gt;client-&gt;name ?? 'Doctor'),\r\n
+                'meta' =&gt; $case-&gt;patient_name ?? 'Patient',\r\n
+                'time' =&gt; date('g:i a', strtotime(str_replace('T', ' ', $case-&gt;initial_delivery_date))),\r\n
+                'icon' =&gt; 'fa-truck-fast',\r\n
+                'tone' =&gt; 'warning',\r\n
+                'modal' =&gt; '#updateDeliveryDate' . $case-&gt;id,\r\n
+            ]);\r\n
+        }\r\n
+        if ($dashboardSampleDataMode &amp;&amp; $activityItems-&gt;isEmpty()) {\r\n
+            $activityItems = collect([\r\n
+                ['title' =&gt; 'New dental case #CASE-1256', 'meta' =&gt; 'Implant crown | Dr. Lina Haddad', 'time' =&gt; '2m ago', 'icon' =&gt; 'fa-clipboard-list', 'tone' =&gt; 'accent', 'modal' =&gt; null],\r\n
+                ['title' =&gt; 'Clinic payment received', 'meta' =&gt; '850.00 ' . $currencyLabel . ' | Abdoun Dental Center', 'time' =&gt; '15m ago', 'icon' =&gt; 'fa-money-bill-wave', 'tone' =&gt; 'success', 'modal' =&gt; null],\r\n
+                ['title' =&gt; 'Case ready for delivery', 'meta' =&gt; 'Zirconia bridge | Sweifieh Clinic', 'time' =&gt; '1h ago', 'icon' =&gt; 'fa-truck-fast', 'tone' =&gt; 'warning', 'modal' =&gt; null],\r\n
+            ]);\r\n
+        }\r\n
+\r\n
+        $kpiCards = [\r\n
+            ['label' =&gt; 'Total Revenue', 'prefix' =&gt; $currencyLabel, 'number' =&gt; number_format($displayRevenueTotal, 0)],\r\n
+            ['label' =&gt; 'Orders', 'prefix' =&gt; null, 'number' =&gt; number_format($displayOrdersTotal)],\r\n
+            ['label' =&gt; 'Customers', 'prefix' =&gt; null, 'number' =&gt; number_format($displayNewCustomers)],\r\n
+        ];\r\n
+\r\n
+    @endphp\r\n
+\r\n
+\r\n
+    &lt;div class="solent-dash" data-dashboard-sample-mode="{{ $demoToggleActive ? 'on' : 'off' }}"&gt;\r\n
+        &lt;main class="solent-dash-shell"&gt;\r\n
+            &lt;section class="solent-dash-kpis" aria-label="Dashboard key metrics"&gt;\r\n
+                @foreach ($kpiCards as $card)\r\n
+                    &lt;article class="solent-dash-kpi-card card-1"&gt;\r\n
+                        &lt;div class="solent-dash-kpi-head"&gt;\r\n
+                            &lt;div&gt;\r\n
+                                &lt;span class="solent-dash-label"&gt;{{ $card['label'] }}&lt;/span&gt;\r\n
+                                &lt;strong class="solent-dash-value" aria-label="{{ trim(($card['prefix'] ? $card['prefix'] . ' ' : '') . $card['number']) }}"&gt;\r\n
+                                    @if ($card['prefix'])\r\n
+                                        &lt;span class="solent-dash-value-prefix"&gt;{{ $card['prefix'] }}&lt;/span&gt;\r\n
+                                    @endif\r\n
+                                    &lt;span class="solent-dash-value-number"&gt;{{ $card['number'] }}&lt;/span&gt;\r\n
+                                &lt;/strong&gt;\r\n
+                            &lt;/div&gt;\r\n
+                        &lt;/div&gt;\r\n
+                    &lt;/article&gt;\r\n
+                @endforeach\r\n
+                &lt;article class="solent-dash-kpi-card solent-dash-sample-card card-1"&gt;\r\n
+                    &lt;form class="solent-dash-sample-toggle" method="{{ $tenantDemoSupported ? 'POST' : 'GET' }}" action="{{ $tenantDemoSupported ? route('tenant-demo.update') : route('home') }}"&gt;\r\n
+                        @if ($tenantDemoSupported)\r\n
+                            @csrf\r\n
+                        @endif\r\n
+                        &lt;div&gt;\r\n
+                            &lt;span class="solent-dash-label"&gt;Demo Data&lt;/span&gt;\r\n
+                            &lt;strong class="solent-dash-sample-status"&gt;\r\n
+                                {{ $demoToggleActive ? 'On' : 'Off' }}\r\n
+                            &lt;/strong&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;button\r\n
+                            type="submit"\r\n
+                            class="solent-dash-switch {{ $demoToggleActive ? 'is-active' : '' }}"\r\n
+                            name="{{ $tenantDemoSupported ? 'enabled' : 'sample_data' }}"\r\n
+                            value="{{ $demoToggleActive ? '0' : '1' }}"\r\n
+                            role="switch"\r\n
+                            aria-checked="{{ $demoToggleActive ? 'true' : 'false' }}"\r\n
+                            title="{{ $demoToggleTitle }}"\r\n
+                            {{ $demoToggleDisabled ? 'disabled' : '' }}\r\n
+                        &gt;\r\n
+                            &lt;span class="sr-only"&gt;{{ $demoToggleTitle }}&lt;/span&gt;\r\n
+                            &lt;span class="solent-dash-switch__track" aria-hidden="true"&gt;&lt;/span&gt;\r\n
+                        &lt;/button&gt;\r\n
+                    &lt;/form&gt;\r\n
+                &lt;/article&gt;\r\n
+            &lt;/section&gt;\r\n
+\r\n
+            &lt;section class="solent-dash-layout"&gt;\r\n
+                &lt;article class="solent-dash-panel solent-dash-customer-panel card-2"&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;div class="solent-dash-map-card-copy"&gt;\r\n
+                            &lt;span class="solent-dash-map-card-kicker"&gt;{{ $dashboardUi['Geographic activity'] ?? 'Geographic activity' }}&lt;/span&gt;\r\n
+                            &lt;h2 class="solent-dash-panel-title"&gt;{{ $dashboardUi['Case Activity by Governorate'] ?? 'Case Activity by Governorate' }}&lt;/h2&gt;\r\n
+                            &lt;p class="solent-dash-map-card-summary"&gt;Explore how active cases are distributed across Jordan.&lt;/p&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;button class="solent-dash-map-card-action" type="button" data-toggle="modal" data-target="#solentJordanMapModal" aria-label="Explore case activity by Jordan governorate"&gt;\r\n
+                            &lt;i class="fa-solid fa-expand" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                            &lt;span&gt;Explore&lt;/span&gt;\r\n
+                        &lt;/button&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-client-panel"&gt;\r\n
+                        &lt;div class="solent-dash-map-stage" aria-hidden="true" inert&gt;\r\n
+                            @include('partials.jordan-dashboard-map')\r\n
+                        &lt;/div&gt;\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+\r\n
+                &lt;article class="solent-dash-panel solent-dash-panel-large card-2"&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;div&gt;\r\n
+                            &lt;h2 class="solent-dash-panel-title"&gt;Revenue Overview&lt;/h2&gt;\r\n
+                            &lt;p class="solent-dash-panel-value"&gt;{{ $currencyLabel }} {{ number_format($displayRevenueTotal, 0) }}&lt;/p&gt;\r\n
+                        &lt;/div&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-chart-tall"&gt;&lt;canvas id="solentDashRevenueOverview"&gt;&lt;/canvas&gt;&lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+\r\n
+                &lt;article class="solent-dash-panel solent-dash-delivery-panel card-2" data-dashboard-delivery-card&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;h2 class="solent-dash-panel-title"&gt;{{ $dashboardUi['Case delivery'] ?? 'Case delivery' }}&lt;/h2&gt;\r\n
+                        &lt;a class="solent-dash-delivery-link" href="{{ route('delivery-schedule') }}" aria-label="{{ $dashboardUi['View delivery schedule'] ?? 'View delivery schedule' }}"&gt;\r\n
+                            &lt;i class="fa-regular fa-calendar" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                            &lt;span&gt;{{ $dashboardUi['View delivery schedule'] ?? 'View delivery schedule' }}&lt;/span&gt;\r\n
+                        &lt;/a&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-delivery-case-list" data-dashboard-delivery-cases&gt;\r\n
+                        @forelse ($deliveryCardCases as $deliveryCase)\r\n
+                            @php\r\n
+                                $rawDeliveryDate = method_exists($deliveryCase, 'getRawOriginal')\r\n
+                                    ? ($deliveryCase-&gt;getRawOriginal('initial_delivery_date') ?: $deliveryCase-&gt;initial_delivery_date)\r\n
+                                    : $deliveryCase-&gt;initial_delivery_date;\r\n
+                                $deliveryMoment = \Carbon\Carbon::parse(str_replace('T', ' ', (string) $rawDeliveryDate));\r\n
+                                $deliveryDoctor = $deliveryCase-&gt;client-&gt;name ?? ($dashboardUi['Doctor'] ?? 'Doctor');\r\n
+                                $deliveryPatient = $deliveryCase-&gt;patient_name ?? ($dashboardUi['Patient'] ?? 'Patient');\r\n
+                            @endphp\r\n
+                            &lt;a class="solent-dash-delivery-case" href="{{ route('view-case', ['id' =&gt; $deliveryCase-&gt;id, 'stage' =&gt; -2]) }}"&gt;\r\n
+                                &lt;span class="solent-dash-delivery-case-copy"&gt;\r\n
+                                    &lt;span class="solent-dash-delivery-case-field"&gt;\r\n
+                                        &lt;small&gt;{{ $dashboardUi['Doctor'] ?? 'Doctor' }}&lt;/small&gt;\r\n
+                                        &lt;strong title="{{ $deliveryDoctor }}"&gt;{{ $deliveryDoctor }}&lt;/strong&gt;\r\n
+                                    &lt;/span&gt;\r\n
+                                    &lt;span class="solent-dash-delivery-case-field"&gt;\r\n
+                                        &lt;small&gt;{{ $dashboardUi['Patient'] ?? 'Patient' }}&lt;/small&gt;\r\n
+                                        &lt;strong title="{{ $deliveryPatient }}"&gt;{{ $deliveryPatient }}&lt;/strong&gt;\r\n
+                                    &lt;/span&gt;\r\n
+                                &lt;/span&gt;\r\n
+                                &lt;time datetime="{{ $deliveryMoment-&gt;toIso8601String() }}" dir="ltr"&gt;\r\n
+                                    &lt;small&gt;{{ $dashboardUi['Delivery time'] ?? 'Delivery time' }}&lt;/small&gt;\r\n
+                                    &lt;strong&gt;{{ $deliveryMoment-&gt;translatedFormat('d M') }} · {{ $deliveryMoment-&gt;format('H:i') }}&lt;/strong&gt;\r\n
+                                &lt;/time&gt;\r\n
+                            &lt;/a&gt;\r\n
+                        @empty\r\n
+                            &lt;div class="solent-dash-delivery-empty"&gt;\r\n
+                                &lt;i class="fa-regular fa-circle-check" aria-hidden="true"&gt;&lt;/i&gt;\r\n
+                                &lt;span&gt;{{ $dashboardUi['No cases scheduled'] ?? 'No cases scheduled' }}&lt;/span&gt;\r\n
+                            &lt;/div&gt;\r\n
+                        @endforelse\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+\r\n
+                &lt;article class="solent-dash-panel solent-dash-service-panel card-2"&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;h2 class="solent-dash-panel-title"&gt;Revenue by Service Type&lt;/h2&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-service-total"&gt;\r\n
+                        &lt;span&gt;This month&lt;/span&gt;\r\n
+                        &lt;strong&gt;{{ $currencyLabel }} {{ number_format($serviceRevenueTotal, 0) }}&lt;/strong&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-service-bars"&gt;\r\n
+                        @forelse ($serviceRevenueRows as $serviceRevenueRow)\r\n
+                            &lt;div class="solent-dash-service-row"&gt;\r\n
+                                &lt;div class="solent-dash-service-line"&gt;\r\n
+                                    &lt;span&gt;{{ $serviceRevenueRow['label'] }}&lt;/span&gt;\r\n
+                                    &lt;strong&gt;{{ $currencyLabel }} {{ number_format($serviceRevenueRow['value'], 0) }}&lt;/strong&gt;\r\n
+                                &lt;/div&gt;\r\n
+                                &lt;div class="solent-dash-service-track"&gt;\r\n
+                                    &lt;span style="width: {{ $serviceRevenueRow['width'] }}%"&gt;&lt;/span&gt;\r\n
+                                &lt;/div&gt;\r\n
+                            &lt;/div&gt;\r\n
+                        @empty\r\n
+                            &lt;div class="solent-dash-service-empty"&gt;No service revenue this month&lt;/div&gt;\r\n
+                        @endforelse\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+\r\n
+                &lt;article class="solent-dash-panel solent-dash-orders-panel card-2"&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;div&gt;\r\n
+                            &lt;h2 class="solent-dash-panel-title"&gt;Orders Over Time&lt;/h2&gt;\r\n
+                            &lt;p class="solent-dash-panel-value"&gt;{{ number_format($displayOrdersTotal) }}&lt;/p&gt;\r\n
+                        &lt;/div&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-chart-medium"&gt;&lt;canvas id="solentDashOrdersOverTime"&gt;&lt;/canvas&gt;&lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+            &lt;/section&gt;\r\n
+\r\n
+            &lt;section class="solent-dash-mid-layout solent-dash-hidden-section" hidden&gt;\r\n
+                &lt;article class="solent-dash-panel solent-dash-load-panel solent-dash-hidden-card card-2" hidden&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;div&gt;\r\n
+                            &lt;span class="solent-dash-load-kicker"&gt;Production Load&lt;/span&gt;\r\n
+                            &lt;h2 class="solent-dash-panel-title"&gt;Stage Daily Utilization&lt;/h2&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;button class="solent-dash-chip" type="button"&gt;Current cases&lt;/button&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-load-body"&gt;\r\n
+                        &lt;div&gt;\r\n
+                            &lt;div class="solent-dash-load-chart"&gt;&lt;canvas id="solentDashProductionLoad"&gt;&lt;/canvas&gt;&lt;/div&gt;\r\n
+                            &lt;div class="solent-dash-load-legend" aria-hidden="true"&gt;\r\n
+                                &lt;span&gt;&lt;i class="solent-dash-load-swatch solent-dash-load-swatch-primary"&gt;&lt;/i&gt;Active cases&lt;/span&gt;\r\n
+                                &lt;span&gt;&lt;i class="solent-dash-load-swatch solent-dash-load-swatch-secondary"&gt;&lt;/i&gt;Waiting cases&lt;/span&gt;\r\n
+                            &lt;/div&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;div class="solent-dash-load-list"&gt;\r\n
+                            @foreach ($productionLoadHighlights as $stageLoad)\r\n
+                                &lt;div class="solent-dash-load-item card-3"&gt;\r\n
+                                    &lt;div&gt;\r\n
+                                        &lt;strong&gt;{{ $stageLoad['label'] }}&lt;/strong&gt;\r\n
+                                        &lt;span&gt;{{ number_format($stageLoad['active']) }} active cases&lt;/span&gt;\r\n
+                                        &lt;span&gt;{{ number_format($stageLoad['waiting']) }} waiting cases&lt;/span&gt;\r\n
+                                    &lt;/div&gt;\r\n
+                                    &lt;span class="solent-dash-load-jobs"&gt;{{ number_format($stageLoad['jobs']) }} total cases&lt;/span&gt;\r\n
+                                &lt;/div&gt;\r\n
+                            @endforeach\r\n
+                        &lt;/div&gt;\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+\r\n
+                &lt;article class="solent-dash-panel solent-dash-activity-panel solent-dash-hidden-card card-2" hidden&gt;\r\n
+                    &lt;div class="solent-dash-panel-head"&gt;\r\n
+                        &lt;h2 class="solent-dash-panel-title"&gt;Recent Activity&lt;/h2&gt;\r\n
+                        &lt;button class="solent-dash-chip" type="button"&gt;View all&lt;/button&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="solent-dash-activity-list"&gt;\r\n
+                        @forelse ($activityItems-&gt;take(5) as $activity)\r\n
+                            &lt;a class="solent-dash-activity-item card-3" href="{{ $activity['modal'] ?: '#' }}" @if($activity['modal']) data-toggle="modal" @endif&gt;\r\n
+                                &lt;span class="solent-dash-activity-icon tone-{{ $activity['tone'] }}"&gt;&lt;i class="fa-solid {{ $activity['icon'] }}"&gt;&lt;/i&gt;&lt;/span&gt;\r\n
+                                &lt;span&gt;\r\n
+                                    &lt;strong&gt;{{ $activity['title'] }}&lt;/strong&gt;\r\n
+                                    &lt;span&gt;{{ $activity['meta'] }}&lt;/span&gt;\r\n
+                                &lt;/span&gt;\r\n
+                                &lt;span class="solent-dash-activity-meta"&gt;{{ $activity['time'] }}&lt;/span&gt;\r\n
+                            &lt;/a&gt;\r\n
+                        @empty\r\n
+                            &lt;div class="solent-dash-activity-empty"&gt;No recent activity&lt;/div&gt;\r\n
+                        @endforelse\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/article&gt;\r\n
+            &lt;/section&gt;\r\n
+        &lt;/main&gt;\r\n
+    &lt;/div&gt;\r\n
+\r\n
+    &lt;div class="modal fade solent-dash-map-modal" id="solentJordanMapModal" tabindex="-1" role="dialog" aria-labelledby="solentJordanMapModalTitle" aria-hidden="true"&gt;\r\n
+        &lt;div class="modal-dialog modal-dialog-centered modal-lg" role="document"&gt;\r\n
+            &lt;div class="modal-content"&gt;\r\n
+                &lt;div class="modal-header"&gt;\r\n
+                    &lt;div class="solent-dash-map-modal-copy"&gt;\r\n
+                        &lt;span class="solent-dash-map-modal-eyebrow"&gt;Regional overview&lt;/span&gt;\r\n
+                        &lt;h5 class="modal-title" id="solentJordanMapModalTitle"&gt;Case Activity Across Jordan&lt;/h5&gt;\r\n
+                        &lt;p class="solent-dash-map-modal-summary"&gt;Select a governorate to inspect its case activity in more detail.&lt;/p&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;button type="button" class="close" data-dismiss="modal" aria-label="Close"&gt;&lt;span aria-hidden="true"&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;\r\n
+                &lt;/div&gt;\r\n
+                &lt;div class="modal-body"&gt;\r\n
+                    &lt;div class="solent-dash-map-stage"&gt;\r\n
+                        @include('partials.jordan-dashboard-map', ['expanded' =&gt; true, 'drilldown' =&gt; true])\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/div&gt;\r\n
+    &lt;/div&gt;\r\n
+\r\n
+    &lt;div class="modal fade solent-dash-map-detail-modal" id="solentJordanGovernorateModal" tabindex="-1" role="dialog" aria-labelledby="solentJordanGovernorateModalTitle" aria-hidden="true"&gt;\r\n
+        &lt;div class="modal-dialog modal-dialog-centered modal-lg" role="document"&gt;\r\n
+            &lt;div class="modal-content"&gt;\r\n
+                &lt;div class="modal-header"&gt;\r\n
+                    &lt;div class="solent-dash-map-modal-copy"&gt;\r\n
+                        &lt;span class="solent-dash-map-modal-eyebrow"&gt;Governorate detail&lt;/span&gt;\r\n
+                        &lt;h5 class="modal-title" id="solentJordanGovernorateModalTitle"&gt;Governorate Detail&lt;/h5&gt;\r\n
+                        &lt;p class="solent-dash-map-detail-meta" id="solentJordanGovernorateModalMeta"&gt;0 cases in this governorate&lt;/p&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;button type="button" class="close" data-dismiss="modal" aria-label="Close"&gt;&lt;span aria-hidden="true"&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;\r\n
+                &lt;/div&gt;\r\n
+                &lt;div class="modal-body"&gt;\r\n
+                    &lt;div class="solent-dash-map-stage"&gt;\r\n
+                        @include('partials.jordan-dashboard-map', ['expanded' =&gt; true, 'focusRegion' =&gt; ''])\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/div&gt;\r\n
+    &lt;/div&gt;\r\n
+\r\n
+    @foreach ($paymentsReceivedToday as $payment)\r\n
+        &lt;div class="modal fade" id="receivePaymentModal{{ $payment-&gt;id }}" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="exampleModalLabelform"&gt;\r\n
+            &lt;div class="modal-dialog modal-dialog-centered" role="document"&gt;\r\n
+                &lt;div class="modal-content"&gt;\r\n
+                    &lt;div class="modal-header"&gt;\r\n
+                        &lt;h5 class="modal-title" id="exampleModalLabel"&gt;Receive Payment&lt;/h5&gt;\r\n
+                        &lt;button type="button" class="close" data-dismiss="modal" aria-label="Close"&gt;&lt;span aria-hidden="true"&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="modal-body lightGrayTopBorder"&gt;\r\n
+                        &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Doctor:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;client-&gt;name }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                        &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Collected from doctor by: &lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;collectorFullName() }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                        &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Payment Amount:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;amount }} {{ $currencyLabel }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                        &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Collected On:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;created_at }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        @if ($payment-&gt;isCollected())\r\n
+                            &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Received On:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;recieved_on }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                            &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Received by:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;receiverFullName() }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        @endif\r\n
+                        &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                        &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Payment Method: &lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $payment-&gt;notes }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        @if ($payment-&gt;additional_notes)\r\n
+                            &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-12"&gt;{{ $payment-&gt;additional_notes }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        @endif\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div class="modal-footer"&gt;\r\n
+                        &lt;button type="button" class="btn btn-secondary" data-dismiss="modal"&gt;Close&lt;/button&gt;\r\n
+                        @if (! $payment-&gt;isCollected())\r\n
+                            &lt;a href="{{ route('receive-payment', $payment-&gt;id) }}"&gt;&lt;button type="button" class="btn btn-danger"&gt;Receive&lt;/button&gt;&lt;/a&gt;\r\n
+                        @endif\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;small  class="su-94d4af84f7"&gt;PAYMENT ID : {{ $payment-&gt;id }}&lt;/small&gt;\r\n
+                &lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/div&gt;\r\n
+    @endforeach\r\n
+\r\n
+    @foreach ($DeliveriesToday as $case)\r\n
+        &lt;div class="modal fade" id="updateDeliveryDate{{ $case-&gt;id }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabelform" aria-hidden="true"&gt;\r\n
+            &lt;div class="modal-dialog modal-dialog-centered" role="document"&gt;\r\n
+                &lt;div class="modal-content"&gt;\r\n
+                    &lt;form action="{{ route('edit-delivery-date') }}" method="POST"&gt;\r\n
+                        @csrf\r\n
+                        &lt;input type="hidden" name="id" value="{{ $case-&gt;id }}"&gt;\r\n
+                        &lt;div class="modal-header"&gt;\r\n
+                            &lt;h5 class="modal-title" id="exampleModalLabel"&gt;Update Delivery Time&lt;/h5&gt;\r\n
+                            &lt;button type="button" class="close" data-dismiss="modal" aria-label="Close"&gt;&lt;span aria-hidden="true"&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;div class="modal-body"&gt;\r\n
+                            @php $time = date('Y-m-d g:i a', strtotime($case-&gt;initial_delivery_date)); @endphp\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Doctor Name &lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $case-&gt;client-&gt;name ?? 'Unknown Doctor' }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                            &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Patient Name:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $case-&gt;patient_name }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                            &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Current Delivery Time:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;{{ $time }}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                            &lt;hr class="noMargin lightGrayTopBorder"&gt;\r\n
+                            &lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;&lt;strong&gt;Change To:&lt;/strong&gt;&lt;/div&gt;&lt;div class="col-md-6"&gt;&lt;input class="form-control SDTP" name="delivery_date" type="text" value="{{ $time }}" required readonly /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;div class="modal-footer"&gt;\r\n
+                            &lt;button type="button" class="btn btn-secondary" data-dismiss="modal"&gt;Close&lt;/button&gt;\r\n
+                            &lt;button type="submit" class="btn btn-danger"&gt;UPDATE&lt;/button&gt;\r\n
+                        &lt;/div&gt;\r\n
+                        &lt;small  class="su-94d4af84f7"&gt;CASE ID : {{ $case-&gt;id }}&lt;/small&gt;\r\n
+                    &lt;/form&gt;\r\n
+                &lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/div&gt;\r\n
+    @endforeach\r\n
+@endsection\r\n
+\r\n
+@push('js')\r\n
+    &lt;script src="{{ asset('white') }}/js/plugins/chartjs.min.js"&gt;&lt;/script&gt;\r\n
+    &lt;script&gt;\r\n
+        const solentDashStyles = getComputedStyle(document.documentElement);\r\n
+        const solentDashCss = function (name) {\r\n
+            return solentDashStyles.getPropertyValue(name).trim();\r\n
+        };\r\n
+        const solentDashPalette = {\r\n
+            accent: solentDashCss('--accent'),\r\n
+            accentLt: solentDashCss('--accent-lt'),\r\n
+            accentBg: solentDashCss('--accent-bg'),\r\n
+            success: solentDashCss('--success'),\r\n
+            warning: solentDashCss('--warning'),\r\n
+            danger: solentDashCss('--danger'),\r\n
+            text1: solentDashCss('--text-1'),\r\n
+            text2: solentDashCss('--text-2'),\r\n
+            surface: solentDashCss('--surface'),\r\n
+            grid: solentDashCss('--chart-grid')\r\n
+        };\r\n
+        solentDashPalette.stageAccent = solentDashPalette.accent;\r\n
+\r\n
+        const solentDashData = {\r\n
+            revenueLabels: {!! json_encode($revenueTrendLabels) !!},\r\n
+            revenueValues: {!! json_encode($revenueTrendValues-&gt;values()-&gt;all()) !!},\r\n
+            orderLabels: {!! json_encode($ordersTrendLabels) !!},\r\n
+            orderValues: {!! json_encode($ordersTrendValues-&gt;values()-&gt;all()) !!},\r\n
+            productionLoad: {\r\n
+                labels: {!! json_encode($productionLoadRows-&gt;pluck('label')-&gt;values()-&gt;all()) !!},\r\n
+                active: {!! json_encode($productionLoadRows-&gt;pluck('active')-&gt;values()-&gt;all()) !!},\r\n
+                waiting: {!! json_encode($productionLoadRows-&gt;pluck('waiting')-&gt;values()-&gt;all()) !!},\r\n
+                jobs: {!! json_encode($productionLoadRows-&gt;pluck('jobs')-&gt;values()-&gt;all()) !!}\r\n
+            }\r\n
+        };\r\n
+\r\n
+        document.addEventListener('DOMContentLoaded', function () {\r\n
+            solentDashInitJordanMapDrilldown();\r\n
+            solentDashInitRevenue();\r\n
+            solentDashInitOrders();\r\n
+        });\r\n
+\r\n
+        function solentDashInitJordanMapDrilldown() {\r\n
+            const sourceModal = document.getElementById('solentJordanMapModal');\r\n
+            const targetModal = document.getElementById('solentJordanGovernorateModal');\r\n
+            const targetTitle = document.getElementById('solentJordanGovernorateModalTitle');\r\n
+            const targetMeta = document.getElementById('solentJordanGovernorateModalMeta');\r\n
+            const targetMap = targetModal ? targetModal.querySelector('[data-solent-jordan-map]') : null;\r\n
+\r\n
+            if (!sourceModal || !targetModal || !targetMap) return;\r\n
+\r\n
+            function formatCaseCount(value) {\r\n
+                const caseCount = Number(value) || 0;\r\n
+                return caseCount.toLocaleString() + (caseCount === 1 ? ' case' : ' cases') + ' in this governorate';\r\n
+            }\r\n
+\r\n
+            document.addEventListener('solent:jordan-region-selected', function (event) {\r\n
+                if (!sourceModal.contains(event.target)) return;\r\n
+\r\n
+                const detail = event.detail || {};\r\n
+                targetMap.dataset.focusRegion = detail.normalizedName || '';\r\n
+                targetTitle.textContent = (detail.name || 'Governorate') + ' Governorate';\r\n
+                targetMeta.textContent = formatCaseCount(detail.cases);\r\n
+\r\n
+                if (typeof window.solentJordanMapRerender === 'function') {\r\n
+                    window.solentJordanMapRerender(targetMap, false);\r\n
+                }\r\n
+\r\n
+                if (window.jQuery) {\r\n
+                    window.jQuery(targetModal).modal({ backdrop: false, keyboard: true, show: true });\r\n
+                }\r\n
+            });\r\n
+\r\n
+            if (window.jQuery) {\r\n
+                const $sourceModal = window.jQuery(sourceModal);\r\n
+                const $targetModal = window.jQuery(targetModal);\r\n
+\r\n
+                $targetModal\r\n
+                    .on('show.bs.modal', function () {\r\n
+                        sourceModal.setAttribute('aria-hidden', 'true');\r\n
+                    })\r\n
+                    .on('hidden.bs.modal', function () {\r\n
+                        if ($sourceModal.hasClass('show')) {\r\n
+                            document.body.classList.add('modal-open');\r\n
+                            sourceModal.setAttribute('aria-hidden', 'false');\r\n
+                            const sourceCloseButton = sourceModal.querySelector('.modal-header .close');\r\n
+                            if (sourceCloseButton) sourceCloseButton.focus();\r\n
+                        }\r\n
+                    });\r\n
+            }\r\n
+        }\r\n
+\r\n
+        function solentDashGradient(ctx, color, height, topOpacity) {\r\n
+            const gradient = ctx.createLinearGradient(0, 0, 0, height);\r\n
+            gradient.addColorStop(0, Chart.helpers.color(color).alpha(topOpacity || 0.35).rgbString());\r\n
+            gradient.addColorStop(1, Chart.helpers.color(color).alpha(0).rgbString());\r\n
+            return gradient;\r\n
+        }\r\n
+\r\n
+        function solentDashDateLabel(value) {\r\n
+            const date = new Date(value);\r\n
+            if (Number.isNaN(date.getTime())) {\r\n
+                return value;\r\n
+            }\r\n
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });\r\n
+        }\r\n
+\r\n
+        function solentDashBaseOptions(extra) {\r\n
+            return Object.assign({\r\n
+                responsive: true,\r\n
+                maintainAspectRatio: false,\r\n
+                legend: { display: false },\r\n
+                tooltips: {\r\n
+                    backgroundColor: solentDashPalette.text1,\r\n
+                    titleFontColor: solentDashPalette.surface,\r\n
+                    bodyFontColor: solentDashPalette.surface,\r\n
+                    displayColors: false\r\n
+                }\r\n
+            }, extra || {});\r\n
+        }\r\n
+\r\n
+        if (!window.solentDashOrderValueLabelsRegistered) {\r\n
+            Chart.plugins.register({\r\n
+                afterDatasetsDraw: function (chart) {\r\n
+                    if (chart.canvas.id !== 'solentDashOrdersOverTime') return;\r\n
+\r\n
+                    const bars = chart.getDatasetMeta(0).data;\r\n
+                    const values = chart.data.datasets[0].data;\r\n
+                    const context = chart.ctx;\r\n
+\r\n
+                    context.save();\r\n
+                    context.fillStyle = '#312e81';\r\n
+                    context.font = '600 11px Inter, Arial, sans-serif';\r\n
+                    context.textAlign = 'center';\r\n
+                    context.textBaseline = 'bottom';\r\n
+\r\n
+                    bars.forEach(function (bar, index) {\r\n
+                        const value = Math.max(0, Math.round(Number(values[index]) || 0));\r\n
+                        const position = bar.tooltipPosition();\r\n
+                        context.fillText(value.toLocaleString(), position.x, position.y - 7);\r\n
+                    });\r\n
+\r\n
+                    context.restore();\r\n
+                }\r\n
+            });\r\n
+            window.solentDashOrderValueLabelsRegistered = true;\r\n
+        }\r\n
+\r\n
+        function solentDashInitRevenue() {\r\n
+            const canvas = document.getElementById('solentDashRevenueOverview');\r\n
+            if (!canvas) return;\r\n
+            const ctx = canvas.getContext('2d');\r\n
+            const revenueAccent = solentDashPalette.accent;\r\n
+            const revenueGradient = solentDashGradient(ctx, revenueAccent, 240, 0.4);\r\n
+            new Chart(ctx, {\r\n
+                type: 'line',\r\n
+                data: {\r\n
+                    labels: solentDashData.revenueLabels,\r\n
+                    datasets: [{\r\n
+                        data: solentDashData.revenueValues,\r\n
+                        borderColor: revenueAccent,\r\n
+                        backgroundColor: revenueGradient,\r\n
+                        borderWidth: 2.5,\r\n
+                        pointBackgroundColor: revenueAccent,\r\n
+                        pointBorderColor: solentDashPalette.surface,\r\n
+                        pointBorderWidth: 2,\r\n
+                        pointRadius: 3,\r\n
+                        fill: true,\r\n
+                        lineTension: 0.38\r\n
+                    }]\r\n
+                },\r\n
+                options: solentDashBaseOptions({\r\n
+                    layout: { padding: { right: 10 } },\r\n
+                    scales: {\r\n
+                        xAxes: [{ gridLines: { display: false }, ticks: { callback: solentDashDateLabel, fontColor: solentDashPalette.text2, fontSize: 11, autoSkip: true, autoSkipPadding: 12, maxRotation: 0, minRotation: 0 } }],\r\n
+                        yAxes: [{\r\n
+                            ticks: {\r\n
+                                beginAtZero: true,\r\n
+                                callback: function (value) {\r\n
+                                    const roundedValue = Number(Number(value).toFixed(1));\r\n
+                                    return roundedValue === 0 ? '0' : roundedValue + 'K';\r\n
+                                },\r\n
+                                fontColor: solentDashPalette.text2,\r\n
+                                fontSize: 11\r\n
+                            },\r\n
+                            gridLines: { color: solentDashPalette.grid, drawBorder: false }\r\n
+                        }]\r\n
+                    },\r\n
+                    tooltips: {\r\n
+                        callbacks: {\r\n
+                            label: function (tooltipItem) {\r\n
+                                return 'JOD ' + Number(tooltipItem.yLabel || 0).toLocaleString();\r\n
+                            }\r\n
+                        }\r\n
+                    }\r\n
+                })\r\n
+            });\r\n
+        }\r\n
+\r\n
+        function solentDashInitOrders() {\r\n
+            const canvas = document.getElementById('solentDashOrdersOverTime');\r\n
+            if (!canvas) return;\r\n
+            const ctx = canvas.getContext('2d');\r\n
+            const orderValues = solentDashData.orderValues.map(function (value) {\r\n
+                return Math.max(0, Math.round(Number(value) || 0));\r\n
+            });\r\n
+            const orderAxisMax = Math.max.apply(null, orderValues.concat([0]));\r\n
+            const orderTickStep = orderAxisMax &gt;= 500 ? 200 : (orderAxisMax &gt;= 100 ? 50 : (orderAxisMax &gt;= 20 ? 10 : 1));\r\n
+            const orderGradient = ctx.createLinearGradient(0, 0, 0, 280);\r\n
+            orderGradient.addColorStop(0, Chart.helpers.color(solentDashPalette.accent).alpha(0.92).rgbString());\r\n
+            orderGradient.addColorStop(0.62, Chart.helpers.color(solentDashPalette.accentLt).alpha(0.56).rgbString());\r\n
+            orderGradient.addColorStop(1, Chart.helpers.color(solentDashPalette.accentLt).alpha(0.22).rgbString());\r\n
+            new Chart(ctx, {\r\n
+                type: 'bar',\r\n
+                data: {\r\n
+                    labels: solentDashData.orderLabels,\r\n
+                    datasets: [\r\n
+                        {\r\n
+                            label: 'Orders',\r\n
+                            data: orderValues,\r\n
+                            backgroundColor: orderGradient,\r\n
+                            hoverBackgroundColor: solentDashPalette.accent,\r\n
+                            borderColor: solentDashPalette.accent,\r\n
+                            borderWidth: 1,\r\n
+                            barPercentage: 0.56,\r\n
+                            categoryPercentage: 0.72,\r\n
+                            maxBarThickness: 30\r\n
+                        },\r\n
+                        {\r\n
+                            type: 'line',\r\n
+                            label: 'Order trend',\r\n
+                            data: orderValues,\r\n
+                            borderColor: solentDashPalette.accent,\r\n
+                            backgroundColor: 'transparent',\r\n
+                            borderWidth: 2,\r\n
+                            pointBackgroundColor: solentDashPalette.surface,\r\n
+                            pointBorderColor: solentDashPalette.accent,\r\n
+                            pointBorderWidth: 2,\r\n
+                            pointRadius: 2.5,\r\n
+                            pointHoverRadius: 4,\r\n
+                            fill: false,\r\n
+                            lineTension: 0.34,\r\n
+                            orderTrend: true\r\n
+                        }\r\n
+                    ]\r\n
+                },\r\n
+                options: solentDashBaseOptions({\r\n
+                    layout: { padding: { top: 18 } },\r\n
+                    hover: { mode: 'index', intersect: false },\r\n
+                    scales: {\r\n
+                        xAxes: [{ gridLines: { display: false }, ticks: { callback: solentDashDateLabel, fontColor: solentDashPalette.text2, fontSize: 11 } }],\r\n
+                        yAxes: [{\r\n
+                            ticks: {\r\n
+                                beginAtZero: true,\r\n
+                                precision: 0,\r\n
+                                stepSize: orderTickStep,\r\n
+                                suggestedMax: orderAxisMax &gt;= 500 ? Math.ceil(orderAxisMax / 200) * 200 : undefined,\r\n
+                                fontColor: solentDashPalette.text2,\r\n
+                                fontSize: 11,\r\n
+                                callback: function (value) {\r\n
+                                    return Number.isInteger(value) ? value.toLocaleString() : '';\r\n
+                                }\r\n
+                            },\r\n
+                            gridLines: { color: solentDashPalette.grid, drawBorder: false }\r\n
+                        }]\r\n
+                    },\r\n
+                    tooltips: {\r\n
+                        mode: 'index',\r\n
+                        intersect: false,\r\n
+                        filter: function (tooltipItem, chartData) {\r\n
+                            return !chartData.datasets[tooltipItem.datasetIndex].orderTrend;\r\n
+                        },\r\n
+                        callbacks: {\r\n
+                            label: function (tooltipItem) {\r\n
+                                return Number(tooltipItem.yLabel || 0).toLocaleString() + ' orders';\r\n
+                            }\r\n
+                        }\r\n
+                    }\r\n
+                })\r\n
+            });\r\n
+        }\r\n
+\r\n
+        function solentDashInitProductionLoad() {\r\n
+            const canvas = document.getElementById('solentDashProductionLoad');\r\n
+            if (!canvas) return;\r\n
+            new Chart(canvas.getContext('2d'), {\r\n
+                type: 'bar',\r\n
+                data: {\r\n
+                    labels: solentDashData.productionLoad.labels,\r\n
+                    datasets: [\r\n
+                        {\r\n
+                            label: @json(trans('ui.dom')['Active cases'] ?? 'Active cases'),\r\n
+                            data: solentDashData.productionLoad.active,\r\n
+                            backgroundColor: solentDashPalette.stageAccent,\r\n
+                            hoverBackgroundColor: solentDashPalette.stageAccent,\r\n
+                            borderColor: solentDashPalette.stageAccent,\r\n
+                            borderWidth: 0,\r\n
+                            barThickness: 14,\r\n
+                            maxBarThickness: 18\r\n
+                        },\r\n
+                        {\r\n
+                            label: @json(trans('ui.dom')['Waiting cases'] ?? 'Waiting cases'),\r\n
+                            data: solentDashData.productionLoad.waiting,\r\n
+                            backgroundColor: solentDashPalette.accentBg,\r\n
+                            borderWidth: 0,\r\n
+                            barThickness: 14,\r\n
+                            maxBarThickness: 18\r\n
+                        }\r\n
+                    ]\r\n
+                },\r\n
+                options: solentDashBaseOptions({\r\n
+                    scales: {\r\n
+                        xAxes: [{\r\n
+                            ticks: { fontColor: solentDashPalette.text1, fontSize: 10, fontStyle: '600' },\r\n
+                            gridLines: { display: false }\r\n
+                        }],\r\n
+                        yAxes: [{\r\n
+                            ticks: {\r\n
+                                beginAtZero: true,\r\n
+                                precision: 0,\r\n
+                                fontColor: solentDashPalette.text2,\r\n
+                                fontSize: 10,\r\n
+                                callback: function (value) {\r\n
+                                    return Number.isInteger(value) ? value.toLocaleString() : '';\r\n
+                                }\r\n
+                            },\r\n
+                            gridLines: { color: solentDashPalette.grid, drawBorder: false }\r\n
+                        }]\r\n
+                    },\r\n
+                    tooltips: {\r\n
+                        backgroundColor: solentDashPalette.text1,\r\n
+                        titleFontColor: solentDashPalette.surface,\r\n
+                        bodyFontColor: solentDashPalette.surface,\r\n
+                        callbacks: {\r\n
+                            label: function (tooltipItem, data) {\r\n
+                                const dataset = data.datasets[tooltipItem.datasetIndex];\r\n
+                                const cases = dataset.data[tooltipItem.index] || 0;\r\n
+                                return dataset.label + ': ' + Number(cases).toLocaleString() + ' cases';\r\n
+                            }\r\n
+                        }\r\n
+                    }\r\n
+                })\r\n
+            });\r\n
+        }\r\n
+    &lt;/script&gt;\r\n
+@endpush\r\n
+\n
+\r\n
+.solent-dash {\r\n
+            position: relative;\r\n
+        }\r\n
+\r\n
+' contains "data-dashboard-delivery-days".
+
+C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php:143</failure>
+        </testcase>
+        <testcase name="test_case_delivery_card_flattens_today_and_tomorrow_into_case_rows" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="163" assertions="18" time="0.082630"/>
+        <testcase name="test_dashboard_loads_one_pending_delivery_window_for_the_next_three_days" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="216" assertions="7" time="0.017240"/>
+        <testcase name="test_delivery_voucher_uses_the_solent_logo" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="229" assertions="1" time="0.017914">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\DashboardScopedMarkupTest::test_delivery_voucher_uses_the_solent_logo
+Failed asserting that '@push('theme-scopes') delivery-delivery-view-voucher @endpush\r\n
+\r\n
+\r\n
+&lt;?php $__env-&gt;startSection('content'); ?&gt;\r\n
+&lt;meta name="csrf-token" content="&lt;?php echo e(csrf_token()); ?&gt;"&gt;\r\n
+\r\n
+\r\n
+&lt;div class="row voucher-page"&gt;\r\n
+    &lt;?php\r\n
+        $voucherBrandName = $brandingName ?? config('branding.defaults.name', 'Solent');\r\n
+        $voucherBrandLogo = asset($brandingLogoPath ?? config('branding.defaults.logo_path'));\r\n
+        $voucherContact = data_get($brandingSettings ?? null, 'copy.contact');\r\n
+    ?&gt;\r\n
+    &lt;div class="col-md-12"&gt;\r\n
+        &lt;div class="print-button-container"&gt;\r\n
+            &lt;button class="btn-print" onclick="window.print()"&gt;\r\n
+                &lt;i class="fas fa-print"&gt;&lt;/i&gt;\r\n
+                Print Voucher\r\n
+            &lt;/button&gt;\r\n
+        &lt;/div&gt;\r\n
+\r\n
+        &lt;div class="receipt-container"&gt;\r\n
+            &lt;!-- Header --&gt;\r\n
+            &lt;div class="header"&gt;\r\n
+                &lt;img src="&lt;?php echo e($voucherBrandLogo); ?&gt;" alt="&lt;?php echo e($voucherBrandName); ?&gt; Dental Laboratory Logo"&gt;\r\n
+                &lt;h1&gt;&lt;?php echo e($voucherBrandName); ?&gt; Dental Laboratory&lt;/h1&gt;\r\n
+\r\n
+                &lt;?php if($voucherContact): ?&gt;\r\n
+                    &lt;p style="margin-top: 5px;" class="su-a114530036"&gt;&lt;?php echo e($voucherContact); ?&gt;&lt;/p&gt;\r\n
+                &lt;?php endif; ?&gt;\r\n
+            &lt;/div&gt;\r\n
+\r\n
+            &lt;!-- Voucher Title --&gt;\r\n
+            &lt;div class="voucher-title"&gt;Receipt Voucher | سند استلام&lt;/div&gt;\r\n
+\r\n
+            &lt;!-- Case Information --&gt;\r\n
+            &lt;div class="info-row"&gt;\r\n
+                &lt;div&gt;&lt;span class="label"&gt;Dentist:&lt;/span&gt; &lt;?php echo e($case-&gt;client-&gt;name); ?&gt;&lt;/div&gt;\r\n
+                &lt;div class="value"&gt;&lt;span class="label"&gt;Date:&lt;/span&gt; &lt;?php echo e(now()-&gt;format('Y-m-d H:i')); ?&gt;&lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+            &lt;div class="info-row"&gt;\r\n
+                &lt;div&gt;&lt;span class="label"&gt;Patient:&lt;/span&gt; &lt;?php echo e($case-&gt;patient_name); ?&gt;&lt;/div&gt;\r\n
+                &lt;div class="value"&gt;&lt;span class="label"&gt;Case ID:&lt;/span&gt; &lt;?php echo e($case-&gt;case_id); ?&gt;&lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+\r\n
+            &lt;!-- Jobs Table --&gt;\r\n
+            &lt;div class="table-container"&gt;\r\n
+                &lt;table&gt;\r\n
+                    &lt;thead&gt;\r\n
+                    &lt;tr&gt;\r\n
+                        &lt;th&gt;ID&lt;/th&gt;\r\n
+                        &lt;th&gt;Job Type&lt;/th&gt;\r\n
+                        &lt;th&gt;Material&lt;/th&gt;\r\n
+                        &lt;th&gt;Color&lt;/th&gt;\r\n
+                        &lt;th&gt;Style&lt;/th&gt;\r\n
+                        &lt;th&gt;Quantity&lt;/th&gt;\r\n
+                    &lt;/tr&gt;\r\n
+                    &lt;/thead&gt;\r\n
+                    &lt;tbody&gt;\r\n
+                    &lt;?php $i = 1; ?&gt;\r\n
+                    &lt;?php $__currentLoopData = $case-&gt;jobs; $__env-&gt;addLoop($__currentLoopData); foreach($__currentLoopData as $job): $__env-&gt;incrementLoopIndices(); $loop = $__env-&gt;getLastLoop(); ?&gt;\r\n
+                    &lt;tr&gt;\r\n
+                        &lt;td  class="su-65f9d5a3d9"&gt;&lt;?php echo e($i); ?&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;?php echo e($job-&gt;jobType-&gt;name ?? '-'); ?&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;?php echo e($job-&gt;material-&gt;name ?? '-'); ?&gt;&lt;/td&gt;\r\n
+                        &lt;td  class="su-65f9d5a3d9"&gt;&lt;?php echo e($job-&gt;color == 0 ? 'None' : $job-&gt;color); ?&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;?php echo e($job-&gt;style ?? '-'); ?&gt;&lt;/td&gt;\r\n
+                        &lt;td  class="su-65f9d5a3d9"&gt;&lt;?php echo e($job-&gt;unit_num ? count(explode(',', $job-&gt;unit_num)) : 0); ?&gt;&lt;/td&gt;\r\n
+                    &lt;/tr&gt;\r\n
+                        &lt;?php $i++; ?&gt;\r\n
+                    &lt;?php endforeach; $__env-&gt;popLoop(); $loop = $__env-&gt;getLastLoop(); ?&gt;\r\n
+\r\n
+\r\n
+                    &lt;?php for($j = $i; $j &lt;= 5; $j++): ?&gt;\r\n
+                    &lt;tr&gt;\r\n
+                        &lt;td  class="su-65f9d5a3d9"&gt;&lt;?php echo e($j); ?&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;/td&gt;\r\n
+                        &lt;td&gt;&lt;/td&gt;\r\n
+                    &lt;/tr&gt;\r\n
+                    &lt;?php endfor; ?&gt;\r\n
+                    &lt;/tbody&gt;\r\n
+                &lt;/table&gt;\r\n
+            &lt;/div&gt;\r\n
+\r\n
+            &lt;!-- Signature Section --&gt;\r\n
+            &lt;div class="signature-section"&gt;\r\n
+                &lt;div class="signature-row"&gt;\r\n
+                    &lt;div&gt;\r\n
+                        &lt;span class="label"&gt;Received By:&lt;/span&gt;\r\n
+                        &lt;span class="signature-line"&gt;&lt;/span&gt;\r\n
+                    &lt;/div&gt;\r\n
+                    &lt;div  class="su-30489cbd39"&gt;\r\n
+                        &lt;span class="label"&gt;Stamp / Signature:&lt;/span&gt;\r\n
+                        &lt;span class="signature-line"&gt;&lt;/span&gt;\r\n
+                    &lt;/div&gt;\r\n
+                &lt;/div&gt;\r\n
+\r\n
+                &lt;div class="footer-note"&gt;\r\n
+                    Thank you for choosing &lt;?php echo e($voucherBrandName); ?&gt; Dental Lab\r\n
+                &lt;/div&gt;\r\n
+            &lt;/div&gt;\r\n
+        &lt;/div&gt;\r\n
+    &lt;/div&gt;\r\n
+&lt;/div&gt;\r\n
+\r\n
+&lt;?php $__env-&gt;stopSection(); ?&gt;\r\n
+\r\n
+&lt;?php echo $__env-&gt;make('layouts.app', ['pageSlug' =&gt; 'View' . ' '. $voucher], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))-&gt;render(); ?&gt;&lt;?php /**PATH C:\Users\Yazan\Desktop\cCL\alsolent\alsolent_web_app\resources\views/delivery/view-voucher.blade.php ENDPATH**/ ?&gt;\r\n
+\n
+\r\n
+{\r\n
+        font-family: var(--solent-font-family);\r\n
+        background-color: var(--surface-subtle);\r\n
+        page: solent-delivery-delivery-view-voucher;\r\n
+    }\r\n
+    .print-button-container {\r\n
+        margin-bottom: 20px;\r\n
+        text-align: center;\r\n
+    }\r\n
+\r\n
+    .btn-print {\r\n
+        background: var(--surface);\r\n
+        border: none;\r\n
+        border-radius: 10px;\r\n
+        padding: 14px 32px;\r\n
+        color: var(--surface);\r\n
+        font-weight: 600;\r\n
+        font-size: 1rem;\r\n
+        text-transform: uppercase;\r\n
+        letter-spacing: 0.5px;\r\n
+        box-shadow: 0 2px 8px var(--shadow-2);\r\n
+        transition: all 0.3s ease;\r\n
+        cursor: pointer;\r\n
+        min-width: 200px;\r\n
+    }\r\n
+\r\n
+    .btn-print:hover {\r\n
+        transform: translateY(-2px);\r\n
+        box-shadow: 0 2px 8px var(--shadow-2);\r\n
+    }\r\n
+\r\n
+    .btn-print i {\r\n
+        margin-right: 8px;\r\n
+    }\r\n
+    .receipt-container {\r\n
+        width: 500px;\r\n
+        margin: 0 auto;\r\n
+        background-color: var(--surface);\r\n
+        padding: 30px;\r\n
+        border: 2px solid var(--text-1);\r\n
+        box-shadow: 0 2px 8px var(--shadow-2);\r\n
+        position: relative;\r\n
+        transform: scale(0.9);\r\n
+        transform-origin: top center;\r\n
+    }\r\n
+    .header {\r\n
+        text-align: center;\r\n
+        margin-bottom: 20px;\r\n
+        border-bottom: 2px solid var(--text-1);\r\n
+        padding-bottom: 15px;\r\n
+    }\r\n
+\r\n
+    .header img {\r\n
+        max-width: 120px;\r\n
+        margin-bottom: 10px;\r\n
+    }\r\n
+\r\n
+    .header h1 {\r\n
+        font-size: 24px;\r\n
+        margin: 5px 0;\r\n
+        color: var(--text-1);\r\n
+        font-weight: 600;\r\n
+    }\r\n
+\r\n
+    .header p {\r\n
+        font-size: 13px;\r\n
+        color: var(--text-2);\r\n
+        margin: 3px 0;\r\n
+    }\r\n
+    .voucher-title {\r\n
+        font-size: 20px;\r\n
+        font-weight: 600;\r\n
+        text-align: center;\r\n
+        margin-bottom: 25px;\r\n
+        color: var(--text-1);\r\n
+        padding: 10px;\r\n
+        background: var(--surface);\r\n
+        border-radius: 5px;\r\n
+    }\r\n
+    .info-row {\r\n
+        display: flex;\r\n
+        justify-content: space-between;\r\n
+        margin-bottom: 10px;\r\n
+        font-size: 14px;\r\n
+    }\r\n
+\r\n
+    .info-row div {\r\n
+        flex: 1;\r\n
+    }\r\n
+\r\n
+    .info-row .label {\r\n
+        font-weight: 600;\r\n
+        color: var(--text-1);\r\n
+    }\r\n
+\r\n
+    .info-row .value {\r\n
+        text-align: right;\r\n
+    }\r\n
+    .table-container {\r\n
+        margin-top: 25px;\r\n
+        margin-bottom: 30px;\r\n
+        border: 2px solid var(--text-1);\r\n
+        border-radius: 5px;\r\n
+        overflow: hidden;\r\n
+    }\r\n
+\r\n
+    table {\r\n
+        width: 100%;\r\n
+        border-collapse: collapse;\r\n
+        font-size: 13px;\r\n
+    }\r\n
+\r\n
+    th, td {\r\n
+        border: 1px solid var(--border);\r\n
+        padding: 10px 8px;\r\n
+        text-align: left;\r\n
+    }\r\n
+\r\n
+    th {\r\n
+        background: var(--surface);\r\n
+        color: var(--surface);\r\n
+        font-weight: 600;\r\n
+        text-align: center;\r\n
+    }\r\n
+\r\n
+    tbody tr:nth-child(odd) {\r\n
+        background-color: var(--surface-subtle);\r\n
+    }\r\n
+\r\n
+    tbody tr:nth-child(even) {\r\n
+        background-color: var(--surface);\r\n
+    }\r\n
+    .signature-section {\r\n
+        margin-top: 80px;\r\n
+        padding-top: 20px;\r\n
+        border-top: 2px dashed var(--border);\r\n
+    }\r\n
+\r\n
+    .signature-row {\r\n
+        display: flex;\r\n
+        justify-content: space-between;\r\n
+        margin-bottom: 15px;\r\n
+        font-size: 14px;\r\n
+    }\r\n
+\r\n
+    .signature-row .label {\r\n
+        font-weight: 600;\r\n
+        color: var(--text-1);\r\n
+    }\r\n
+\r\n
+    .signature-line {\r\n
+        display: inline-block;\r\n
+        border-bottom: 1px solid var(--text-1);\r\n
+        min-width: 150px;\r\n
+        margin-left: 10px;\r\n
+    }\r\n
+\r\n
+    .footer-note {\r\n
+        margin-top: 20px;\r\n
+        font-size: 11px;\r\n
+        color: var(--text-2);\r\n
+        text-align: center;\r\n
+    }\r\n
+    @media  print {\r\n
+        @page solent-delivery-delivery-view-voucher {\r\n
+            size: A4 portrait;\r\n
+            margin: 12mm;\r\n
+        }\r\n
+\r\n
+        ,\r\n
+        {\r\n
+            background: var(--surface) !important;\r\n
+            width: auto !important;\r\n
+            min-height: 0 !important;\r\n
+            margin: 0 !important;\r\n
+            padding: 0 !important;\r\n
+        }\r\n
+        html body.white-content .wrapper &gt; .sidebar,\r\n
+        html .wrapper &gt; .sidebar,\r\n
+        body.white-content .solent-floating-topbar,\r\n
+        body.white-content .solent-quick-nav,\r\n
+        .solent-floating-topbar,\r\n
+        .solent-quick-nav,\r\n
+        .main-panel &gt; .navbar,\r\n
+        .main-panel &gt; footer,\r\n
+        .sidebar,\r\n
+        .print-button-container,\r\n
+        .btn-print,\r\n
+        nav,\r\n
+        .navbar,\r\n
+        .footer,\r\n
+        .overlay,\r\n
+        #overlay {\r\n
+            display: none !important;\r\n
+        }\r\n
+\r\n
+        .wrapper {\r\n
+            display: block !important;\r\n
+            min-height: 0 !important;\r\n
+            overflow: visible !important;\r\n
+        }\r\n
+\r\n
+        html body.white-content .wrapper &gt; .main-panel,\r\n
+        html .wrapper &gt; .main-panel,\r\n
+        .main-panel,\r\n
+        .container-fluid {\r\n
+            float: none !important;\r\n
+            width: 100% !important;\r\n
+            min-height: 0 !important;\r\n
+            margin: 0 !important;\r\n
+            padding: 0 !important;\r\n
+            max-width: 100% !important;\r\n
+            transform: none !important;\r\n
+            overflow: visible !important;\r\n
+        }\r\n
+\r\n
+        html body.white-content .wrapper &gt; .main-panel &gt; .content,\r\n
+        html .wrapper &gt; .main-panel &gt; .content,\r\n
+        .main-panel &gt; .content,\r\n
+        .content {\r\n
+            width: 100% !important;\r\n
+            min-height: 0 !important;\r\n
+            margin: 0 !important;\r\n
+            padding: 0 !important;\r\n
+            max-width: 100% !important;\r\n
+            transform: none !important;\r\n
+            overflow: visible !important;\r\n
+        }\r\n
+\r\n
+        .voucher-page,\r\n
+        .voucher-page &gt; .col-md-12 {\r\n
+            display: block !important;\r\n
+            float: none !important;\r\n
+            flex: none !important;\r\n
+            width: 100% !important;\r\n
+            max-width: 100% !important;\r\n
+            margin: 0 !important;\r\n
+            padding: 0 !important;\r\n
+        }\r\n
+\r\n
+        .receipt-container {\r\n
+            box-sizing: border-box !important;\r\n
+            width: 100% !important;\r\n
+            max-width: none !important;\r\n
+            min-height: 0 !important;\r\n
+            margin: 0 !important;\r\n
+            padding: 8mm !important;\r\n
+            border: none !important;\r\n
+            box-shadow: none !important;\r\n
+            transform: none !important;\r\n
+            overflow: visible !important;\r\n
+            font-size: 9pt;\r\n
+        }\r\n
+\r\n
+        .header {\r\n
+            margin-bottom: 4mm;\r\n
+            padding-bottom: 3mm;\r\n
+        }\r\n
+\r\n
+        .header img {\r\n
+            max-width: 26mm;\r\n
+            max-height: 24mm;\r\n
+        }\r\n
+\r\n
+        .header h1 {\r\n
+            font-size: 15pt;\r\n
+            margin: 1mm 0;\r\n
+        }\r\n
+\r\n
+        .header p {\r\n
+            font-size: 8pt !important;\r\n
+            margin: 1mm 0 !important;\r\n
+        }\r\n
+\r\n
+        .voucher-title {\r\n
+            font-size: 12pt;\r\n
+            margin-bottom: 4mm;\r\n
+            padding: 2.5mm;\r\n
+        }\r\n
+\r\n
+        .info-row {\r\n
+            font-size: 9pt;\r\n
+            margin-bottom: 2mm;\r\n
+        }\r\n
+\r\n
+        .table-container {\r\n
+            margin-top: 4mm;\r\n
+            margin-bottom: 6mm;\r\n
+            overflow: visible !important;\r\n
+        }\r\n
+\r\n
+        table {\r\n
+            width: 100% !important;\r\n
+            table-layout: fixed;\r\n
+            font-size: 8.5pt;\r\n
+        }\r\n
+\r\n
+        th, td {\r\n
+            padding: 2.2mm;\r\n
+            overflow-wrap: anywhere;\r\n
+        }\r\n
+\r\n
+        thead {\r\n
+            display: table-header-group;\r\n
+        }\r\n
+\r\n
+        tr,\r\n
+        .header,\r\n
+        .voucher-title,\r\n
+        .info-section,\r\n
+        .signature-section {\r\n
+            break-inside: avoid;\r\n
+            page-break-inside: avoid;\r\n
+        }\r\n
+\r\n
+        .signature-section {\r\n
+            margin-top: 12mm;\r\n
+            padding-top: 4mm;\r\n
+        }\r\n
+\r\n
+        .signature-row {\r\n
+            font-size: 9pt;\r\n
+            margin-bottom: 3mm;\r\n
+        }\r\n
+\r\n
+        .signature-line {\r\n
+            min-width: 35mm;\r\n
+        }\r\n
+\r\n
+        .footer-note {\r\n
+            font-size: 7.5pt;\r\n
+            margin-top: 3mm;\r\n
+        }\r\n
+\r\n
+        * {\r\n
+            -webkit-print-color-adjust: exact;\r\n
+            print-color-adjust: exact;\r\n
+        }\r\n
+    }\r\n
+\r\n
+' contains "asset('images/brands/solent/solent_h.svg')".
+
+C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php:233</failure>
+        </testcase>
+        <testcase name="test_home_uses_top_floating_search_without_bottom_search" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="240" assertions="10" time="0.018886"/>
+        <testcase name="test_payments_index_renders_formatted_total_without_raw_blade_expression" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="258" assertions="6" time="0.024617"/>
+        <testcase name="test_authenticated_layout_uses_floating_search_and_sidebar_account" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="272" assertions="10" time="0.020733"/>
+        <testcase name="test_floating_search_and_sidebar_are_mobile_safe" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="292" assertions="6" time="0.019302"/>
+        <testcase name="test_footer_mobile_nav_toggle_is_null_safe_and_animates_the_bars" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="304" assertions="8" time="0.018785"/>
+        <testcase name="test_sidebar_brand_header_supports_the_mobile_close_control" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="318" assertions="4" time="0.018521"/>
+        <testcase name="test_main_sidebar_uses_reconstructed_navigation_hierarchy" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="328" assertions="57" time="0.019755"/>
+        <testcase name="test_delivery_schedule_uses_reconstructed_delivery_workspace" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="382" assertions="22" time="0.019349"/>
+        <testcase name="test_shared_footer_provides_delivery_exports_without_the_live_clock" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="414" assertions="8" time="0.019640"/>
+        <testcase name="test_case_activity_card_enables_the_expandable_jordan_map" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="428" assertions="29" time="0.023198"/>
+        <testcase name="test_dashboard_sample_activity_is_dental_lab_specific" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="465" assertions="5" time="0.026830"/>
+        <testcase name="test_operations_dashboard_case_rows_open_the_rendered_case_actions_modal" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="476" assertions="14" time="0.019841"/>
+        <testcase name="test_case_actions_modal_keeps_each_job_compact_and_hover_actions_readable" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="498" assertions="7" time="0.023892"/>
+        <testcase name="test_sidebar_uses_inline_svg_icons_without_material_symbol_font" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="513" assertions="7" time="0.019372"/>
+        <testcase name="test_summary_reports_share_the_datatable_initializer" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="528" assertions="33" time="0.022870"/>
+        <testcase name="test_demo_website_starts_with_sample_data_on_without_a_switch_to_real_records" class="Tests\Feature\DashboardScopedMarkupTest" classname="Tests.Feature.DashboardScopedMarkupTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\DashboardScopedMarkupTest.php" line="574" assertions="2" time="0.078671"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\LoginBrandingViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\LoginBrandingViewTest.php" tests="1" assertions="7" errors="0" warnings="0" failures="0" skipped="0" time="0.050770">
+        <testcase name="test_login_view_initializes_and_renders_branding_variables" class="Tests\Feature\LoginBrandingViewTest" classname="Tests.Feature.LoginBrandingViewTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\LoginBrandingViewTest.php" line="10" assertions="7" time="0.050770"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" tests="18" assertions="62" errors="0" warnings="0" failures="0" skipped="0" time="0.451508">
+        <testcase name="test_each_website_has_its_own_deterministic_database_and_session_key" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="66" assertions="3" time="0.027774"/>
+        <testcase name="test_preview_readiness_checks_ownership_and_keeps_real_records_untouched" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="75" assertions="3" time="0.025483"/>
+        <testcase name="test_unprovisioned_preview_is_not_offered_and_stale_switch_stays_off" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="83" assertions="5" time="0.031334"/>
+        <testcase name="test_only_configured_demo_hosts_are_identified_as_demo_websites" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="101" assertions="3" time="0.025382"/>
+        <testcase name="test_copied_connection_does_not_inherit_the_real_eloquent_connection_name" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="119" assertions="3" time="0.055833"/>
+        <testcase name="test_active_mode_switches_page_queries_but_preserves_identity_branding_and_real_records" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="154" assertions="9" time="0.026432"/>
+        <testcase name="test_admin_defaults_to_real_data_even_when_sample_database_is_unavailable" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="174" assertions="6" time="0.024309"/>
+        <testcase name="test_explicit_off_and_employee_sessions_stay_on_real_data" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="190" assertions="4" time="0.019557"/>
+        <testcase name="test_old_off_preference_remains_on_real_data" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="209" assertions="2" time="0.018556"/>
+        <testcase name="test_explicit_demo_blocks_writes_but_switch_and_logout_remain_available" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="221" assertions="5" time="0.021177"/>
+        <testcase name="test_switch_on_and_off_is_session_only" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="240" assertions="4" time="0.020315"/>
+        <testcase name="test_missing_or_wrong_owner_sample_database_never_falls_back_to_real_data" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="256" assertions="3" time="0.020504"/>
+        <testcase name="test_demo_connection_itself_rejects_writes" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="269" assertions="1" time="0.027971"/>
+        <testcase name="test_legacy_get_and_post_changes_are_blocked_in_sample_mode" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="276" assertions="2" time="0.024505"/>
+        <testcase name="test_old_tab_cannot_mutate_real_data_after_switching_off" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="285" assertions="2" time="0.023734"/>
+        <testcase name="test_fresh_real_page_actions_and_demo_exit_remain_allowed" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="297" assertions="3" time="0.020015"/>
+        <testcase name="test_non_admin_cannot_switch_to_sample_database" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="311" assertions="1" time="0.018333"/>
+        <testcase name="test_middleware_order_resolves_real_auth_and_branding_before_sample_bindings" class="Tests\Feature\TenantDemoDatabaseTest" classname="Tests.Feature.TenantDemoDatabaseTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\TenantDemoDatabaseTest.php" line="318" assertions="3" time="0.020294"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\UiRefreshBehaviorTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\UiRefreshBehaviorTest.php" tests="2" assertions="5" errors="0" warnings="0" failures="0" skipped="0" time="0.035132">
+        <testcase name="test_language_switcher_preserves_filters_after_transport_query_is_removed" class="Tests\Feature\UiRefreshBehaviorTest" classname="Tests.Feature.UiRefreshBehaviorTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\UiRefreshBehaviorTest.php" line="10" assertions="3" time="0.017768"/>
+        <testcase name="test_language_switcher_works_when_transport_was_the_only_query_parameter" class="Tests\Feature\UiRefreshBehaviorTest" classname="Tests.Feature.UiRefreshBehaviorTest" file="C:\Users\Yazan\Desktop\Projects\Solent\app\tests\Feature\UiRefreshBehaviorTest.php" line="27" assertions="2" time="0.017365"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

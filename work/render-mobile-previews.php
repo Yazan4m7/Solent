@@ -17,6 +17,8 @@ foreach (['Design', 'Printing', 'Milling', 'Sintering', 'Pressing', 'MetalWork',
     $stages['w'.$stage] = collect();
 }
 $previews = [
+    'login' => ['auth.login', []],
+    'platform-login' => ['auth.platform-login', []],
     'dashboard' => ['dashboard', ['dashboardSampleDataMode' => true]],
     'invoices' => ['generic.invoices-list', ['invoices' => collect()]],
     'deliveries' => ['delivery.delivery-schedule', ['data' => ['from' => '2026-08-01', 'to' => '2026-08-30']]],
@@ -47,8 +49,9 @@ document.querySelectorAll('.solent-table-frame table.sunriseTable').forEach(func
 HTML;
         // The script runs immediately before the footer starts loading page scripts.
         $html = str_replace('</body>', $fixtureScript.'</body>', $html);
-        if (!is_dir(__DIR__.'/mobile-previews')) mkdir(__DIR__.'/mobile-previews', 0777, true);
-        file_put_contents(__DIR__.'/mobile-previews/'.$name.'.html', $html);
+        $previewDirectory = getenv('SOLENT_PREVIEW_DIR') ?: __DIR__.'/mobile-previews';
+        if (!is_dir($previewDirectory)) mkdir($previewDirectory, 0777, true);
+        file_put_contents($previewDirectory.'/'.$name.'.html', $html);
         echo $name." rendered\n";
     } catch (Throwable $error) {
         echo $name.': '.$error->getMessage()."\n";

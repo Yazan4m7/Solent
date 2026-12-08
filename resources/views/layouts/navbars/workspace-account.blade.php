@@ -31,7 +31,7 @@
                 <i class="fa-solid fa-chevron-right solent-account-menu__chevron" aria-hidden="true"></i>
             </a>
         @endif
-        <button type="button" class="dropdown-item solent-account-menu__row solent-open-help" data-toggle="modal" data-target="#solent-workspace-support">
+        <button type="button" class="dropdown-item solent-account-menu__row solent-open-help" aria-controls="solent-workspace-support">
             <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
             <span><strong>{{ __('workspace.support') }}</strong><small>{{ __('workspace.support_hint') }}</small></span>
             <i class="fa-solid fa-chevron-right solent-account-menu__chevron" aria-hidden="true"></i>

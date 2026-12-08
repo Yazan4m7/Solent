@@ -1,0 +1,37 @@
+{
+  "pages": 2,
+  "footerCounts": [
+    0,
+    1
+  ],
+  "order": [
+    "التوصيل وتقليل التأخير",
+    "أرقام مختبرك قدّامك",
+    "تسعير حسب كل طبيب",
+    "تفاصيل الحالة بمكان واحد",
+    "معلومات أي حالة بكبستين",
+    "بوابة خاصة للأطباء"
+  ],
+  "overflow": [],
+  "gaps": [
+    [
+      33.75,
+      33.75
+    ],
+    [
+      15.61,
+      21.42
+    ]
+  ],
+  "removed": true,
+  "hanging": 0,
+  "footer": {
+    "sourceGap": 5,
+    "topAlignment": 0,
+    "contactGap": 7.546875,
+    "qrInsidePage": true,
+    "name": "Yazan Mohammad Shrateh",
+    "headlineRemoved": true,
+    "taglineRemoved": true
+  }
+}

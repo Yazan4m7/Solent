@@ -29,6 +29,35 @@
                         value="{{ old('quantity') }}" maxlength="13" dir="ltr" required>
                 </div>
             </div>
+            @if ($suppliers !== null)
+                <fieldset id="stock-receipt-details">
+                    <legend class="h6">{{ __('stock.receipt_details') }}</legend>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="stock-supplier">{{ __('stock.supplier') }}</label>
+                            <select id="stock-supplier" name="stock_supplier_id" class="form-control">
+                                <option value="">{{ __('stock.no_supplier_selected') }}</option>
+                                @foreach ($suppliers as $supplier)
+                                    <option value="{{ $supplier->id }}" @if ((string) old('stock_supplier_id') === (string) $supplier->id) selected @endif>{{ $supplier->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="stock-receipt-reference">{{ __('stock.receipt_reference') }}</label>
+                            <input id="stock-receipt-reference" name="receipt_reference" class="form-control" maxlength="80" value="{{ old('receipt_reference') }}">
+                        </div>
+                    </div>
+                </fieldset>
+                <script>
+                    (() => {
+                        const type = document.getElementById('stock-type');
+                        const details = document.getElementById('stock-receipt-details');
+                        const sync = () => { details.disabled = details.hidden = type.value !== 'receive'; };
+                        type.addEventListener('change', sync);
+                        sync();
+                    })();
+                </script>
+            @endif
             <div class="form-group">
                 <label for="stock-notes">{{ __('stock.notes') }}</label>
                 <textarea id="stock-notes" name="notes" class="form-control" maxlength="500" rows="2">{{ old('notes') }}</textarea>
@@ -36,4 +65,6 @@
             <button type="submit" class="btn btn-primary">{{ __('stock.save_movement') }}</button>
         </div>
     </form>
+    <h2 class="h5 mt-4">{{ __('stock.movements') }}</h2>
+    @include('stock::movement-list', ['showMaterial' => false])
 @endsection

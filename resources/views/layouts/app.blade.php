@@ -133,13 +133,6 @@
                         </div>
                     </div>
                     <x-language-switcher class="solent-topbar-language" compact />
-                    @unless ($isPlatformAdminPage)
-                        <a href="{{ route('help.index') }}" class="solent-topbar-control solent-topbar-help"
-                            aria-label="{{ $ui['Help'] ?? 'Help' }}" title="{{ $ui['Help'] ?? 'Help' }}"
-                            @if (request()->routeIs('help.index')) aria-current="page" @endif>
-                            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
-                        </a>
-                    @endunless
                     @include('layouts.navbars.workspace-account')
                 </div>
 

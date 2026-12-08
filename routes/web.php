@@ -25,9 +25,13 @@ Route::middleware('ViewPayments')->group(function (): void {
 
 Route::middleware(['web', 'auth'])->group(function (): void {
 
-    Route::get('/help', [App\Modules\Documentation\Http\Controllers\HelpVideoController::class, 'index'])->name('help.index');
+    Route::get('/help', [App\Http\Controllers\SolentHelpController::class, 'index'])->name('help.index');
+    Route::get('/help/client-management', [App\Modules\Documentation\Http\Controllers\HelpVideoController::class, 'index'])->name('help.client-management');
     Route::get('/help/videos/{video}', [App\Modules\Documentation\Http\Controllers\HelpVideoController::class, 'show'])
-        ->where('video', '[a-z0-9-]+')->name('help.video');
+        ->where('video', '[a-z][a-z0-9-]*')->name('help.video');
+    Route::get('/help/training', [App\Http\Controllers\SolentHelpController::class, 'index'])->name('solent-help.index');
+    Route::get('/help/videos/{id}', [App\Http\Controllers\SolentHelpController::class, 'video'])
+        ->where('id', '0[1-9]')->name('solent-help.video');
 
     Route::post('/demo-data', [App\Http\Controllers\TenantDemoController::class, 'update'])->name('tenant-demo.update');
 
