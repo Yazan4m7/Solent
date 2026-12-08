@@ -1,0 +1,44 @@
+# Include in the server block for the Solent host that will run LedgerOne.
+# Set the public directory and socket to those of the LedgerOne installation.
+# In LedgerOne's environment, set APP_URL to this host plus /modules/accounting,
+# SESSION_COOKIE=ledgerone_session, SESSION_PATH=/modules/accounting and
+# SESSION_SECURE_COOKIE=true for HTTPS. Leave SESSION_DOMAIN unset.
+# After verifying this mount, enable the sidebar link with
+# SOLENT_MODULES_HOST=<this host> and SOLENT_MODULES_ACCOUNTING=true in Solent.
+
+location = /modules/accounting {
+    return 308 /modules/accounting/$is_args$args;
+}
+
+location = /modules/accounting/app.css {
+    alias /var/www/ledgerone/public/app.css;
+}
+
+location = /modules/accounting/app.js {
+    alias /var/www/ledgerone/public/app.js;
+}
+
+location ^~ /modules/accounting/ {
+    # A fixed front controller preserves the prefix for Laravel URL generation.
+    fastcgi_param SCRIPT_FILENAME /var/www/ledgerone/public/index.php;
+    fastcgi_param SCRIPT_NAME /modules/accounting/index.php;
+    fastcgi_param DOCUMENT_ROOT /var/www/ledgerone/public;
+    fastcgi_param REQUEST_URI $request_uri;
+    fastcgi_param QUERY_STRING $query_string;
+    fastcgi_param REQUEST_METHOD $request_method;
+    fastcgi_param CONTENT_TYPE $content_type;
+    fastcgi_param CONTENT_LENGTH $content_length;
+    fastcgi_param SERVER_PROTOCOL $server_protocol;
+    fastcgi_param REQUEST_SCHEME $scheme;
+    fastcgi_param HTTPS $https if_not_empty;
+    fastcgi_param GATEWAY_INTERFACE CGI/1.1;
+    fastcgi_param SERVER_SOFTWARE nginx/$nginx_version;
+    fastcgi_param REMOTE_ADDR $remote_addr;
+    fastcgi_param REMOTE_PORT $remote_port;
+    fastcgi_param SERVER_ADDR $server_addr;
+    fastcgi_param SERVER_PORT $server_port;
+    fastcgi_param SERVER_NAME $server_name;
+    fastcgi_param REDIRECT_STATUS 200;
+    fastcgi_param HTTP_PROXY "";
+    fastcgi_pass unix:/run/php/ledgerone.sock;
+}

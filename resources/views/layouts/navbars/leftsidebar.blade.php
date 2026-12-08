@@ -1258,6 +1258,7 @@
                     </div>
                 </li>
             @endif
+            @include('layouts.navbars.partials.module-navigation')
         </ul>
         @endif
     </div>
