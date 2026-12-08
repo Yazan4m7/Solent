@@ -41,7 +41,7 @@ class InvoiceViewCompilationTest extends TestCase
 
     public function test_invoice_print_css_uses_a4_content_driven_geometry(): void
     {
-        $source = file_get_contents(resource_path('views/generic/invoice-view.blade.php'));
+        $source = \Tests\Support\ThemeSources::read(resource_path('views/generic/invoice-view.blade.php'));
 
         $this->assertStringContainsString('size: A4 portrait;', $source);
         $this->assertStringContainsString('margin: 12mm;', $source);

@@ -1,0 +1,374 @@
+/* Platform guard is unchanged; only its authentication surface is themed. */
+body.platform-login {
+    --admin-bg: var(--surface-raised);
+    --admin-panel: var(--surface);
+    --admin-panel-strong: var(--surface);
+    --admin-border: var(--border);
+    --admin-text: var(--text-1);
+    --admin-muted: var(--text-2);
+    --admin-accent: var(--accent);
+    --admin-accent-strong: var(--accent-hover);
+    --admin-danger: var(--danger);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.platform-login {
+    align-items: center;
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    display: flex;
+    font-family: var(--solent-font-family);
+    justify-content: center;
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px;
+}
+
+.platform-login__language {
+    position: fixed;
+    inset-inline-end: 20px;
+    inset-block-start: 18px;
+    z-index: 3;
+}
+
+.platform-login__shell {
+    background: var(--admin-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--panel-shadow);
+    display: grid;
+    grid-template-columns: minmax(300px, 0.92fr) minmax(390px, 1.08fr);
+    max-width: 980px;
+    min-height: 570px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.platform-login__identity {
+    background: var(--surface-subtle);
+    border-inline-end: 1px solid var(--admin-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 54px 46px 44px;
+}
+
+.platform-login__wordmark {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.platform-login__mark {
+    align-items: center;
+    background: var(--accent);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+    color: var(--surface);
+    display: flex;
+    flex: 0 0 54px;
+    font-size: 30px;
+    font-weight: 600;
+    height: 54px;
+    justify-content: center;
+    line-height: 1;
+}
+
+.platform-login__brand-name {
+    display: block;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: 1;
+}
+
+.platform-login__brand-label {
+    color: var(--admin-accent);
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-top: 7px;
+    text-transform: uppercase;
+}
+
+.platform-login__intro {
+    margin-top: 72px;
+}
+
+.platform-login__intro h1 {
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1px;
+    line-height: 1.13;
+    margin: 0 0 16px;
+}
+
+.platform-login__intro p,
+.platform-login__security {
+    color: var(--admin-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.platform-login__security {
+    align-items: center;
+    display: flex;
+    gap: 9px;
+}
+
+.platform-login__security svg {
+    color: var(--admin-accent);
+    flex: 0 0 17px;
+    height: 17px;
+    width: 17px;
+}
+
+.platform-login__form-panel {
+    align-self: center;
+    padding: 54px 58px;
+}
+
+.platform-login__eyebrow {
+    color: var(--admin-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin: 0 0 9px;
+    text-transform: uppercase;
+}
+
+.platform-login__form-panel h2 {
+    font-size: 29px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+
+.platform-login__subtitle {
+    color: var(--admin-muted);
+    font-size: 14px;
+    margin: 0 0 30px;
+}
+
+.platform-login__alert {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-bg);
+    border-radius: var(--radius-control);
+    color: var(--admin-danger);
+    font-size: 13px;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+}
+
+.platform-login__field {
+    margin-bottom: 18px;
+}
+
+.platform-login__field label {
+    color: var(--text-2);
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.platform-login__input {
+    position: relative;
+}
+
+.platform-login__input > svg {
+    color: var(--text-2);
+    height: 18px;
+    inset-inline-start: 15px;
+    pointer-events: none;
+    position: absolute;
+    top: 15px;
+    width: 18px;
+}
+
+.platform-login__input input {
+    background: var(--admin-panel-strong);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-control);
+    color: var(--admin-text);
+    font: inherit;
+    font-size: 16px;
+    height: 50px;
+    outline: none;
+    padding-inline: 46px 14px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+    width: 100%;
+}
+
+.platform-login__input input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.platform-login__input input.is-invalid {
+    border-color: var(--danger);
+}
+
+.platform-login__error {
+    color: var(--admin-danger);
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.platform-login__options {
+    align-items: center;
+    color: var(--admin-muted);
+    display: flex;
+    font-size: 13px;
+    justify-content: space-between;
+    margin: 4px 0 25px;
+}
+
+.platform-login__remember {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.platform-login__remember input {
+    accent-color: var(--admin-accent-strong);
+    height: 16px;
+    margin: 0;
+    width: 16px;
+}
+
+.platform-login__forgot {
+    color: var(--admin-accent);
+    text-decoration: none;
+}
+
+.platform-login__forgot:hover,
+.platform-login__forgot:focus-visible {
+    text-decoration: underline;
+}
+
+.platform-login__submit {
+    background: var(--accent);
+    border: 0;
+    border-radius: var(--radius-control);
+    color: var(--surface);
+    cursor: pointer;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    height: 50px;
+    transition: filter .16s ease, transform .1s ease;
+    width: 100%;
+}
+
+.platform-login__submit:hover,
+.platform-login__submit:focus-visible {
+    filter: brightness(1.06);
+}
+
+.platform-login__submit:active {
+    transform: translateY(1px);
+}
+
+.platform-login__submit:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+.platform-login__notice {
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 20px 0 0;
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    body.platform-login {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--space-3);
+        padding: 16px 20px 24px;
+    }
+
+    .platform-login__language {
+        position: static;
+        align-self: flex-end;
+        margin-inline-end: max(0px, calc((100% - 540px) / 2));
+    }
+
+    .platform-login__shell {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+    }
+
+    .platform-login__identity {
+        border-block-end: 1px solid var(--admin-border);
+        border-inline: 0;
+        gap: 34px;
+        padding: 32px;
+    }
+
+    html[dir="rtl"] .platform-login__identity {
+        border-inline: 0;
+    }
+
+    .platform-login__intro {
+        margin-top: 28px;
+    }
+
+    .platform-login__security {
+        display: none;
+    }
+
+    .platform-login__form-panel {
+        padding: 38px 32px 42px;
+    }
+}
+
+@media (max-width: 430px) {
+    body.platform-login {
+        padding: 16px 12px;
+    }
+
+    .platform-login__shell {
+        border-radius: var(--radius-panel);
+    }
+
+    .platform-login__identity,
+    .platform-login__form-panel {
+        padding-inline: 22px;
+    }
+
+    .platform-login__identity {
+        padding-block: 26px;
+    }
+
+    .platform-login__intro h1 {
+        font-size: 29px;
+    }
+
+    .platform-login__form-panel {
+        padding-block: 32px 36px;
+    }
+
+    .platform-login__options {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+}

@@ -1,306 +1,9 @@
+@push('theme-scopes') system-tenants-logo @endpush
 @extends('layouts.app', ['pageSlug' => 'Edit Tenant Logo', 'platformAdminPage' => true])
 
 @section('content')
     <link rel="stylesheet" href="{{ asset('assets/css/intel-dashboard-css/formplugins/cropperjs/cropper.css') }}">
 
-    <style>
-        .tenant-logo-page {
-            max-width: 920px;
-            margin: 0 auto;
-        }
-
-        .tenant-logo-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .tenant-logo-card__body {
-            display: grid;
-            gap: 22px;
-            padding: 28px;
-        }
-
-        .tenant-logo-option {
-            align-items: center;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            display: grid;
-            gap: 24px;
-            grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
-            padding: 20px;
-        }
-
-        .tenant-logo-option h2 {
-            font-size: 18px;
-            margin: 0 0 6px;
-        }
-
-        .tenant-logo-option p {
-            color: #64748b;
-            font-size: 13px;
-            margin: 0 0 14px;
-        }
-
-        .tenant-logo-preview {
-            align-items: center;
-            background: #10182c;
-            border: 1px solid #273451;
-            border-radius: 14px;
-            display: flex;
-            justify-content: center;
-            min-height: 180px;
-            padding: 22px;
-        }
-
-        .tenant-logo-preview img {
-            display: block;
-            max-height: 164px;
-            max-width: 100%;
-            object-fit: contain;
-            filter: brightness(4);
-        }
-
-        .tenant-logo-preview img.is-white {
-            filter: brightness(0) invert(1);
-        }
-
-        .tenant-logo-upload {
-            align-items: center;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            cursor: pointer;
-            display: flex;
-            min-height: 52px;
-            padding: 10px 14px;
-        }
-
-        .tenant-logo-upload input {
-            width: 100%;
-        }
-
-        .tenant-logo-help {
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.55;
-            margin-top: 9px;
-        }
-
-        .tenant-logo-filter-toggle {
-            align-items: center;
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            color: #1e293b;
-            cursor: pointer;
-            display: flex;
-            font-size: 13px;
-            font-weight: 700;
-            gap: 10px;
-            margin-top: 12px;
-            min-height: 44px;
-            padding: 10px 12px;
-        }
-
-        .tenant-logo-filter-toggle input {
-            flex: 0 0 auto;
-            height: 18px;
-            margin: 0;
-            width: 18px;
-        }
-
-        .tenant-logo-crop-button {
-            align-items: center;
-            background: #eef2ff;
-            border: 1px solid #c7d2fe;
-            border-radius: 9px;
-            color: #4338ca;
-            display: none;
-            font-size: 12px;
-            font-weight: 700;
-            gap: 7px;
-            margin-top: 10px;
-            min-height: 38px;
-            padding: 8px 12px;
-        }
-
-        .tenant-logo-crop-button.is-visible {
-            display: inline-flex;
-        }
-
-        .tenant-logo-required-note {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 10px;
-            color: #1e3a8a;
-            font-size: 13px;
-            padding: 10px 12px;
-        }
-
-        .tenant-logo-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: flex-end;
-            margin-top: 24px;
-        }
-
-        .tenant-logo-crop-modal[hidden] {
-            display: none !important;
-        }
-
-        .tenant-logo-crop-modal {
-            align-items: center;
-            background: rgba(15, 23, 42, .72);
-            display: flex;
-            inset: 0;
-            justify-content: center;
-            padding: 18px;
-            position: fixed;
-            z-index: 1100;
-        }
-
-        .tenant-logo-crop-dialog {
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 24px 70px rgba(15, 23, 42, .3);
-            display: flex;
-            flex-direction: column;
-            max-height: calc(100vh - 36px);
-            max-width: 840px;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .tenant-logo-crop-header {
-            align-items: flex-start;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 17px 20px;
-        }
-
-        .tenant-logo-crop-header h2 {
-            color: #0f172a;
-            font-size: 18px;
-            font-weight: 800;
-            margin: 0;
-        }
-
-        .tenant-logo-crop-header p {
-            color: #64748b;
-            font-size: 12px;
-            line-height: 1.5;
-            margin: 4px 0 0;
-        }
-
-        .tenant-logo-crop-close {
-            align-items: center;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            color: #475569;
-            display: inline-flex;
-            flex: 0 0 40px;
-            font-size: 22px;
-            height: 40px;
-            justify-content: center;
-            line-height: 1;
-            padding: 0;
-        }
-
-        .tenant-logo-crop-stage {
-            background: #0f172a;
-            flex: 1 1 auto;
-            min-height: 300px;
-            overflow: hidden;
-        }
-
-        .tenant-logo-crop-stage img {
-            display: block;
-            filter: none !important;
-            max-width: 100%;
-        }
-
-        .tenant-logo-crop-error {
-            background: #fef2f2;
-            border-top: 1px solid #fecaca;
-            color: #b91c1c;
-            display: none;
-            font-size: 12px;
-            padding: 9px 18px;
-        }
-
-        .tenant-logo-crop-error.is-visible {
-            display: block;
-        }
-
-        .tenant-logo-crop-actions {
-            align-items: center;
-            background: #fff;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            gap: 9px;
-            justify-content: flex-end;
-            padding: 14px 18px;
-        }
-
-        .tenant-logo-crop-actions .btn {
-            min-height: 42px;
-        }
-
-        @media (max-width: 680px) {
-            .tenant-logo-card__body {
-                padding: 20px;
-            }
-
-            .tenant-logo-option {
-                grid-template-columns: 1fr;
-                padding: 16px;
-            }
-
-            .tenant-logo-preview {
-                min-height: 180px;
-            }
-
-            .tenant-logo-actions {
-                flex-direction: column-reverse;
-            }
-
-            .tenant-logo-actions .btn {
-                min-height: 46px;
-                width: 100%;
-            }
-
-            .tenant-logo-crop-modal {
-                align-items: stretch;
-                padding: 0;
-            }
-
-            .tenant-logo-crop-dialog {
-                border-radius: 0;
-                max-height: 100vh;
-                min-height: 100vh;
-            }
-
-            .tenant-logo-crop-stage {
-                min-height: 0;
-            }
-
-            .tenant-logo-crop-actions {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                padding: 12px;
-            }
-
-            .tenant-logo-crop-actions .btn-primary {
-                grid-column: 1 / -1;
-                grid-row: 1;
-            }
-        }
-    </style>
 
     <div class="container-fluid py-3 tenant-logo-page">
         <div class="d-flex align-items-center justify-content-between mb-3">
@@ -317,7 +20,7 @@
                 @method('PUT')
 
                 <div class="tenant-logo-card__body">
-                    <div class="tenant-logo-required-note">Both files are required when saving. Each logo is stored and used independently.</div>
+                    <div class="tenant-logo-required-note">Choose a file only to replace that logo. You can save checkbox changes without uploading images.</div>
 
                     <section class="tenant-logo-option" data-logo-field>
                         <div class="tenant-logo-preview">
@@ -327,7 +30,7 @@
                             <h2>Login screen logo</h2>
                             <p>Displayed above the tenant sign-in form.</p>
                             <label class="tenant-logo-upload" for="tenant-login-logo">
-                                <input id="tenant-login-logo" name="login_logo" type="file" accept="image/png,image/jpeg,image/webp" required data-logo-input>
+                                <input id="tenant-login-logo" name="login_logo" type="file" accept="image/png,image/jpeg,image/webp" data-logo-input>
                             </label>
                             <button type="button" class="tenant-logo-crop-button" data-logo-adjust-crop>Adjust crop</button>
                             @error('login_logo')
@@ -349,7 +52,7 @@
                             <h2>Sidebar logo</h2>
                             <p>Displayed at the top of the tenant side menu.</p>
                             <label class="tenant-logo-upload" for="tenant-sidebar-logo">
-                                <input id="tenant-sidebar-logo" name="sidebar_logo" type="file" accept="image/png,image/jpeg,image/webp" required data-logo-input>
+                                <input id="tenant-sidebar-logo" name="sidebar_logo" type="file" accept="image/png,image/jpeg,image/webp" data-logo-input>
                             </label>
                             <button type="button" class="tenant-logo-crop-button" data-logo-adjust-crop>Adjust crop</button>
                             @error('sidebar_logo')
@@ -365,7 +68,7 @@
 
                     <div class="tenant-logo-actions">
                         <a href="{{ route('system.tenants.show', $tenant) }}" class="btn btn-outline-secondary">Cancel</a>
-                        <button type="submit" class="btn btn-primary">Save both logos</button>
+                        <button type="submit" class="btn btn-primary">Save logo settings</button>
                     </div>
                 </div>
             </form>

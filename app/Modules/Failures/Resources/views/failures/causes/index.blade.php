@@ -1,13 +1,17 @@
-@extends('layouts.app' ,[ 'pageSlug' =>  $failureCause . 's'  ])
+@php($listPageTitle = $failureCause . 's')
+@extends('layouts.app', ['pageSlug' => $listPageTitle])
 @section('content')
+
+    <x-page-header :title="trans('ui.dom')[$listPageTitle] ?? $listPageTitle">
+        <div class="row">
+            <div class="col-12 solent-config-create-row">  <a href="{{route('new-f-cause-view')}}" ><button type="button" class="btn btn-secondary solent-page-primary"><i class="fa fa-plus-circle"></i> NEW CAUSE</button></a>   </div>
+        </div>
+    </x-page-header>
 
     <div class="row">
         <div class="col-lg-12 col-sm-12">
             <div class=" m-b-30">
                 <div class="">
-                    <div class="row">
-                        <div class="col-12 solent-config-create-row">  <a href="{{route('new-f-cause-view')}}" ><button type="button"  class="btn btn-secondary"><i class="fa fa-plus-circle"></i> NEW CAUSE</button></a>   </div>
-                    </div>
 
                     <p class="text-muted"></p>
                     <div class="">

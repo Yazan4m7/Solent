@@ -9,13 +9,13 @@ class DashboardScopedMarkupTest extends TestCase
 {
     public function test_dashboard_uses_the_new_scoped_dashboard_markup_and_css(): void
     {
-        $view = file_get_contents(resource_path('views/dashboard.blade.php'));
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/dashboard.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
 
         $this->assertStringContainsString('class="solent-dash"', $view);
         $this->assertStringContainsString('solentDashProductionLoad', $view);
         $this->assertStringContainsString('Revenue by Service Type', $view);
-        $this->assertStringContainsString('Case Activity by Governorate', $view);
+        $this->assertStringContainsString('Deliveries by Day', $view);
         $this->assertStringContainsString('.solent-dash', $css);
 
         $this->assertStringNotContainsString('class="ed-dashboard', $view);
@@ -30,14 +30,14 @@ class DashboardScopedMarkupTest extends TestCase
         $html = $this->renderDashboard();
 
         $this->assertStringContainsString('data-dashboard-sample-mode="on"', $html);
-        $this->assertStringContainsString('428,540', $html);
+        $this->assertStringContainsString('JOD 428,540.000', $html);
         $this->assertStringContainsString('3,721', $html);
         $this->assertStringContainsString('2,145', $html);
         $this->assertStringContainsString('solent-dash-kpi-card solent-dash-sample-card card-1', $html);
         $this->assertStringContainsString('name="sample_data"', $html);
         $this->assertStringContainsString('solent-dash-switch__track', $html);
-        $this->assertStringContainsString('grid-template-columns: repeat(4, minmax(150px, 1fr));', file_get_contents(public_path('assets/css/elegant-dashboard.css')));
-        $this->assertStringNotContainsString("['label' => 'Workload Mix'", file_get_contents(resource_path('views/dashboard.blade.php')));
+        $this->assertStringContainsString('grid-template-columns: repeat(4, minmax(150px, 1fr));', \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css')));
+        $this->assertStringNotContainsString("['label' => 'Workload Mix'", \Tests\Support\ThemeSources::read(resource_path('views/dashboard.blade.php')));
     }
 
     public function test_dashboard_can_render_real_zero_values_when_sample_mode_is_disabled_by_config(): void
@@ -47,7 +47,7 @@ class DashboardScopedMarkupTest extends TestCase
         $html = $this->renderDashboard();
 
         $this->assertStringContainsString('data-dashboard-sample-mode="off"', $html);
-        $this->assertStringContainsString('JOD 0', $html);
+        $this->assertStringContainsString('JOD 0.000', $html);
         $this->assertStringNotContainsString('428,540', $html);
         $this->assertStringNotContainsString('3,721', $html);
         $this->assertStringNotContainsString('2,145', $html);
@@ -62,7 +62,7 @@ class DashboardScopedMarkupTest extends TestCase
                 ['label' => 'Milling', 'jobs' => 2, 'active' => 1, 'waiting' => 1, 'utilization' => 50, 'jobsScaled' => 29],
             ],
         ]);
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
 
         $this->assertStringContainsString("type: 'bar'", $html);
         $this->assertStringNotContainsString("type: 'horizontalBar'", $html);
@@ -84,7 +84,7 @@ class DashboardScopedMarkupTest extends TestCase
     public function test_top_dashboard_cards_render_values_without_mini_charts(): void
     {
         $html = $this->renderDashboard();
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
 
         $this->assertStringContainsString('class="solent-dash-value-number"', $html);
         $this->assertStringNotContainsString('solent-dash-mini-chart', $html);
@@ -97,8 +97,8 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_dashboard_polish_keeps_cards_compact_and_mobile_safe(): void
     {
-        $view = file_get_contents(resource_path('views/dashboard.blade.php'));
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/dashboard.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
 
         $this->assertStringContainsString('min-height: 72px;', $css);
         $this->assertStringContainsString('border-radius: 8px', $css);
@@ -110,18 +110,18 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringNotContainsString('solent-dash-floating-search', $view);
         $this->assertStringNotContainsString('solentDashInitFloatingSearch', $view);
         $this->assertStringNotContainsString('solent-dash-metrics-guide-toggle', $view);
-        $this->assertStringContainsString('height: calc(100dvh - 92px);', $css);
-        $this->assertStringContainsString('grid-template-rows: 72px minmax(0, 1fr);', $css);
-        $this->assertStringContainsString("asset('assets/css/elegant-dashboard.css')", $view);
-        $this->assertStringNotContainsString('elegant-dashboard.css?v=', $view);
+        $this->assertStringContainsString('min-height: calc(100dvh - 92px);', $css);
+        $this->assertStringContainsString('grid-template-rows: repeat(2, minmax(320px, 1fr));', $css);
+        $this->assertStringContainsString('dashboard', $view);
+        $this->assertStringNotContainsString("asset('assets/css/elegant-dashboard.css')", $view);
     }
 
     public function test_dashboard_prioritizes_map_revenue_and_modern_order_trend(): void
     {
-        $view = file_get_contents(resource_path('views/dashboard.blade.php'));
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
-        $quickNavCss = file_get_contents(public_path('assets/css/solent-quick-nav.css'));
-        $sidebar = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/dashboard.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
+        $quickNavCss = \Tests\Support\ThemeSources::read(public_path('assets/css/solent-quick-nav.css'));
+        $sidebar = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/leftsidebar.blade.php')) . \Tests\Support\ThemeSources::read(resource_path('css/solent/shell.css'));
 
         $this->assertStringContainsString('solent-dash-hidden-section" hidden', $view);
         $this->assertStringContainsString('solent-dash-load-panel solent-dash-hidden-card', $view);
@@ -130,20 +130,20 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringContainsString('display: none !important;', $css);
 
         $this->assertStringContainsString('grid-template-columns: repeat(4, minmax(0, 1fr));', $css);
-        $this->assertStringContainsString('"map revenue revenue revenue"', $css);
+        $this->assertStringContainsString('"delivery-chart revenue revenue revenue"', $css);
         $this->assertStringContainsString('"delivery service orders orders"', $css);
         $this->assertStringContainsString('.solent-dash .solent-dash-panel-large {', $css);
         $this->assertStringContainsString('grid-area: revenue;', $css);
-        $this->assertStringContainsString('grid-area: map;', $css);
+        $this->assertStringContainsString('grid-area: delivery-chart;', $css);
         $this->assertStringContainsString('grid-area: delivery;', $css);
         $this->assertStringContainsString('grid-area: service;', $css);
         $this->assertStringContainsString('grid-area: orders;', $css);
-        $this->assertStringContainsString('.solent-dash .solent-dash-customer-panel .solent-dash-map-stage {', $css);
+        $this->assertStringContainsString('.solent-dash-delivery-chart__track {', $css);
         $this->assertStringContainsString('data-dashboard-delivery-card', $view);
-        $this->assertStringContainsString('data-dashboard-delivery-days', $view);
+        $this->assertStringContainsString('data-dashboard-delivery-cases', $view);
         $this->assertStringNotContainsString('<button class="solent-dash-map-button"', $view);
 
-        $this->assertStringContainsString('data-target="#solentJordanMapModal"', $view);
+        $this->assertStringNotContainsString('solentJordanMapModal', $view);
         $this->assertStringNotContainsString('type="button">Daily', $view);
         $this->assertStringContainsString("orderGradient.addColorStop(0, 'rgba(99, 102, 241, 0.92)')", $view);
         $this->assertStringContainsString("type: 'line'", $view);
@@ -190,7 +190,7 @@ class DashboardScopedMarkupTest extends TestCase
         });
 
         $html = $this->renderDashboard(['deliveryScheduleDays' => $deliveryDays]);
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
         $arabic = require resource_path('lang/ar/ui.php');
 
         $this->assertSame(2, substr_count($html, 'class="solent-dash-delivery-case"'));
@@ -213,22 +213,18 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertSame('وقت التسليم', $arabic['dom']['Delivery time']);
     }
 
-    public function test_dashboard_loads_one_pending_delivery_window_for_the_next_three_days(): void
+    public function test_dashboard_uses_the_four_day_delivery_schedule(): void
     {
-        $controller = file_get_contents(app_path('Modules/Reports/Http/Controllers/ReportsController.php'));
+        $controller = \Tests\Support\ThemeSources::read(app_path('Modules/Reports/Http/Controllers/ReportsController.php'));
 
-        $this->assertStringContainsString("sCase::with(['client:id,name'])", $controller);
-        $this->assertStringContainsString("->whereBetween('initial_delivery_date'", $controller);
-        $this->assertStringContainsString('->addDays(2)->endOfDay()', $controller);
-        $this->assertStringContainsString("->where('delivered_to_client', 0)", $controller);
-        $this->assertStringContainsString("['Today', 'Tomorrow', 'Day after tomorrow']", $controller);
+        $this->assertStringContainsString('DashboardDeliverySchedule::class)->days()', $controller);
         $this->assertStringContainsString("'deliveryScheduleDays'", $controller);
         $this->assertSame(0, substr_count($controller, '$this->getDashboardProductionLoadRows()'));
     }
 
     public function test_delivery_voucher_uses_the_solent_logo(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Delivery/Resources/views/delivery/view-voucher.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Delivery/Resources/views/delivery/view-voucher.blade.php'));
 
         $this->assertStringContainsString("asset('images/brands/solent/solent_h.svg')", $view);
         $this->assertStringContainsString('alt="Solent Dental Laboratory Logo"', $view);
@@ -239,9 +235,9 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_home_uses_top_floating_search_without_bottom_search(): void
     {
-        $app = file_get_contents(resource_path('views/layouts/app.blade.php'));
-        $view = file_get_contents(resource_path('views/dashboard.blade.php'));
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
+        $app = \Tests\Support\ThemeSources::read(resource_path('views/layouts/app.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/dashboard.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/elegant-dashboard.css'));
 
         $this->assertStringNotContainsString("(\$pageSlug ?? null) !== 'Dashboard'", $app);
         $this->assertStringContainsString('solent-dashboard-content', $app);
@@ -257,8 +253,8 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_payments_index_renders_formatted_total_without_raw_blade_expression(): void
     {
-        $view = file_get_contents(resource_path('views/generic/payments-list.blade.php'));
-        $controller = file_get_contents(app_path('Modules/Clients/Http/Controllers/ClientsController.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/generic/payments-list.blade.php'));
+        $controller = \Tests\Support\ThemeSources::read(app_path('Modules/Clients/Http/Controllers/ClientsController.php'));
         $compiled = app('blade.compiler')->compileString($view);
 
         $this->assertStringContainsString('$paymentsTotal = $payments->sum(\'amount\');', $controller);
@@ -271,8 +267,8 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_authenticated_layout_uses_floating_search_and_sidebar_account(): void
     {
-        $app = file_get_contents(resource_path('views/layouts/app.blade.php'));
-        $sidebar = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
+        $app = \Tests\Support\ThemeSources::read(resource_path('views/layouts/app.blade.php'));
+        $sidebar = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/leftsidebar.blade.php')) . \Tests\Support\ThemeSources::read(resource_path('css/solent/shell.css'));
 
         $this->assertDoesNotMatchRegularExpression('/<div class="main-panel">\s*@include\\(\'layouts\\.navbars\\.navbar\'\\)/', $app);
         $this->assertStringContainsString('solent-floating-topbar', $app);
@@ -291,7 +287,7 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_floating_search_and_sidebar_are_mobile_safe(): void
     {
-        $sidebar = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
+        $sidebar = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/leftsidebar.blade.php')) . \Tests\Support\ThemeSources::read(resource_path('css/solent/shell.css'));
 
         $this->assertStringContainsString('.solent-mobile-sidebar-toggle {', $sidebar);
         $this->assertStringContainsString('display: none;', $sidebar);
@@ -303,7 +299,7 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_footer_mobile_nav_toggle_is_null_safe_and_animates_the_bars(): void
     {
-        $view = file_get_contents(resource_path('views/layouts/footer.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/layouts/footer.blade.php'));
 
         $this->assertStringContainsString('if (navbarToggle) {', $view);
         $this->assertStringContainsString("navbarToggle.classList.toggle('toggled', isOpen);", $view);
@@ -317,7 +313,7 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_sidebar_brand_header_supports_the_mobile_close_control(): void
     {
-        $view = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/leftsidebar.blade.php')) . \Tests\Support\ThemeSources::read(resource_path('css/solent/shell.css'));
 
         $this->assertStringContainsString('justify-content: space-between;', $view);
         $this->assertStringContainsString('margin: 0 auto;', $view);
@@ -327,7 +323,7 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_main_sidebar_uses_reconstructed_navigation_hierarchy(): void
     {
-        $view = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/leftsidebar.blade.php')) . \Tests\Support\ThemeSources::read(resource_path('css/solent/shell.css'));
 
         $this->assertStringContainsString('solent-sidebar-section-label', $view);
         $this->assertStringContainsString("\$ui['Overview'] ?? 'Overview'", $view);
@@ -336,9 +332,9 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringContainsString('solent-sidebar-quick-action', $view);
         $this->assertStringContainsString('solent-sidebar-icon-shell', $view);
         $this->assertStringContainsString('solent-sidebar-link-copy', $view);
-        $this->assertStringContainsString("$" . "ui['Stock'] ?? 'Stock'", $view);
+        $this->assertStringContainsString("__('stock.section')", $view);
         $this->assertStringContainsString('class="solent-sidebar-disabled-link" aria-disabled="true" tabindex="-1"', $view);
-        $this->assertStringContainsString('<span class="solent-sidebar-soon-badge">soon</span>', $view);
+        $this->assertStringContainsString('solent-sidebar-soon-badge', $view);
         $this->assertStringContainsString('solent-sidebar-close', $view);
         $this->assertStringContainsString('grid-template-columns: 34px minmax(0, 1fr) 14px;', $view);
         $this->assertStringContainsString('html[dir="rtl"] .solent-sidebar-account .dropdown-menu', $view);
@@ -354,8 +350,7 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringContainsString('id="sidebarSettings"', $view);
         $this->assertStringContainsString('<a href="{{ route(\'users-index\') }}">', $view);
         $this->assertStringContainsString("{{ $" . "ui['Users'] ?? 'Users' }}", $view);
-        $this->assertStringContainsString("$" . "hideUsersSidebar = strtolower((string) request()->getHost()) === 'demo.solentjo.com';", $view);
-        $this->assertStringContainsString('@unless ($hideUsersSidebar)', $view);
+        $this->assertStringNotContainsString('hideUsersSidebar', $view);
         $this->assertStringContainsString('.overlay.active {', $view);
         $this->assertStringContainsString('width: calc(100% - 280px);', $view);
         $this->assertStringContainsString('z-index: 1030;', $view);
@@ -381,8 +376,8 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_delivery_schedule_uses_reconstructed_delivery_workspace(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Delivery/Resources/views/delivery/delivery-schedule.blade.php'));
-        $css = file_get_contents(public_path('assets/css/solent-demo.css'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Delivery/Resources/views/delivery/delivery-schedule.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/solent-demo.css'));
 
         $this->assertStringContainsString('class="delivery-page"', $view);
         $this->assertStringContainsString('class="delivery-hero"', $view);
@@ -391,7 +386,7 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringContainsString('delivery-table-wrap', $view);
         $this->assertStringContainsString('delivery-row clickable', $view);
         $this->assertStringContainsString(':modalId="\'caseActionsModal\' . $case->id"', $view);
-        $this->assertStringContainsString('"dom": "<\'solent-datatable-toolbar\'Bfl>r<\'solent-table-scroll\'t><\'solent-datatable-foot\'ip>"', $view);
+        $this->assertStringContainsString('"dom": "<\'solent-datatable-toolbar\'Bf>r<\'solent-table-scroll\'t><\'solent-datatable-foot\'lip>"', $view);
         $this->assertStringContainsString('window.solentDataTableButtons', $view);
         $this->assertStringContainsString('"paging": true', $view);
         $this->assertStringContainsString("deliveryTable.button('.buttons-print')", $view);
@@ -413,7 +408,7 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_shared_footer_provides_delivery_exports_without_the_live_clock(): void
     {
-        $footer = file_get_contents(resource_path('views/layouts/footer.blade.php'));
+        $footer = \Tests\Support\ThemeSources::read(resource_path('views/layouts/footer.blade.php'));
 
         $this->assertStringContainsString("extend: 'excelHtml5'", $footer);
         $this->assertStringContainsString("extend: 'print'", $footer);
@@ -425,46 +420,32 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringNotContainsString('setInterval(updateTime', $footer);
     }
 
-    public function test_case_activity_card_enables_the_expandable_jordan_map(): void
+    public function test_delivery_chart_renders_four_days_and_visible_totals(): void
     {
-        $view = file_get_contents(resource_path('views/dashboard.blade.php'));
-        $css = file_get_contents(public_path('assets/css/elegant-dashboard.css'));
-        $map = file_get_contents(resource_path('views/partials/jordan-dashboard-map.blade.php'));
+        app()->setLocale('en');
+        $case = new \App\sCase(['initial_delivery_date' => now()->toDateTimeString()]);
+        $case->id = 701;
+        $case->setRelation('client', null);
+        $days = collect(['today', 'tomorrow', 'following', 'third'])->map(fn ($key, $index) => [
+            'key' => $key,
+            'date' => now()->addDays($index)->toDateString(),
+            'cases' => $index === 0 ? collect([$case]) : collect(),
+            'delivered' => [6, 1, 0, 0][$index],
+        ]);
 
-        $this->assertStringContainsString('Case Activity by Governorate', $view);
-        $this->assertStringContainsString('solent-dash-map-card-summary', $view);
-        $this->assertStringContainsString("@include('partials.jordan-dashboard-map", $view);
-        $this->assertStringContainsString('data-target="#solentJordanMapModal"', $view);
-        $this->assertStringContainsString('solentJordanMapModal', $view);
-        $this->assertStringContainsString('solentJordanGovernorateModal', $view);
-        $this->assertStringContainsString('solentDashInitJordanMapDrilldown', $view);
-        $this->assertStringContainsString('/gbOpen/JOR/ADM1/', $map);
-        $this->assertStringContainsString('/gbOpen/JOR/ADM2/', $map);
-        $this->assertStringContainsString('fill: neutralFill', $map);
-        $this->assertStringContainsString("const canDrilldown = isDrilldownEnabled(element) && Number(value) > 0;", $map);
-        $this->assertStringNotContainsString('areaTooltipHandlers', $map);
-        $this->assertStringNotContainsString('staticMetric', $map);
-        $this->assertStringContainsString('solent-dash-jordan-tooltip-stats', $map);
-        $this->assertStringNotContainsString('.solent-dash-jordan-adm2-region:hover', $map);
-        $this->assertStringNotContainsString("svgElement('circle'", $map);
-        $this->assertStringNotContainsString("svgElement('radialGradient'", $map);
-        $this->assertStringNotContainsString('solent-dash-jordan-area-heat', $map);
-        $this->assertStringNotContainsString('solent-dash-jordan-area-dot', $map);
-        $this->assertStringContainsString('grid-template-columns: 1fr;', $css);
-        $this->assertStringContainsString('.solent-dash .solent-dash-customer-panel .solent-dash-map-stage', $css);
-        $this->assertStringNotContainsString('.solent-dash-map-stage--disabled', $css);
-        $this->assertStringNotContainsString('.solent-dash-map-coming-soon', $css);
-        $this->assertStringNotContainsString('.solent-dash .solent-dash-map-button', $css);
-        $this->assertStringNotContainsString('body.solent-dash-map-detail-open', $css);
-        $this->assertStringNotContainsString('Customer Overview', $view);
-        $this->assertStringNotContainsString('solent-dash-country-list', $view);
-        $this->assertStringNotContainsString('solent-dash-track', $view);
-        $this->assertStringNotContainsString('.solent-dash .solent-dash-country-list', $css);
+        $html = $this->renderDashboard(['deliveryScheduleDays' => $days, 'dashboardSampleDataMode' => false]);
+
+        $this->assertStringContainsString('Deliveries by Day', $html);
+        $this->assertSame(4, substr_count($html, 'class="solent-dash-delivery-chart__day"'));
+        $this->assertStringContainsString('>In 3 days</time>', $html);
+        $this->assertStringContainsString('>Total</span>7</strong>', $html);
+        $this->assertStringContainsString('>Total</span>0</strong>', $html);
+        $this->assertStringNotContainsString('solentJordanMapModal', $html);
     }
 
     public function test_dashboard_sample_activity_is_dental_lab_specific(): void
     {
-        $view = file_get_contents(resource_path('views/dashboard.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/dashboard.blade.php'));
 
         $this->assertStringContainsString('New dental case #CASE-1256', $view);
         $this->assertStringContainsString('Clinic payment received', $view);
@@ -475,9 +456,9 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_operations_dashboard_case_rows_open_the_rendered_case_actions_modal(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/admin-dashboardv2.blade.php'));
-        $operationsModal = file_get_contents(resource_path('views/components/partiels/operationsCaseSlidePanel.blade.php'));
-        $caseModal = file_get_contents(resource_path('views/components/partiels/caseActionsModal.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/admin-dashboardv2.blade.php'));
+        $operationsModal = \Tests\Support\ThemeSources::read(resource_path('views/components/partiels/operationsCaseSlidePanel.blade.php'));
+        $caseModal = \Tests\Support\ThemeSources::read(resource_path('views/components/partiels/caseActionsModal.blade.php'));
 
         $this->assertStringContainsString('<x-partiels.operationsCaseSlidePanel', $view);
         $this->assertStringContainsString('function YSH_findCaseActionsModal(', $view);
@@ -497,23 +478,23 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_case_actions_modal_keeps_each_job_compact_and_hover_actions_readable(): void
     {
-        $view = file_get_contents(resource_path('views/components/partiels/caseActionsModal.blade.php'));
-        $casesView = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/index.blade.php'));
-        $css = file_get_contents(public_path('assets/css/solent-demo.css'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/components/partiels/caseActionsModal.blade.php'));
+        $casesView = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/index.blade.php'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/solent-demo.css'));
 
         $this->assertStringContainsString('solent-case-actions-modal__job-details', $view);
         $this->assertStringContainsString('grid-template-columns: minmax(88px, 0.32fr) minmax(0, 1fr);', $css);
         $this->assertStringContainsString('.solent-case-actions-modal__actions .btn-outline-secondary:hover', $casesView);
-        $this->assertStringContainsString('background: #4f46e5 !important;', $casesView);
-        $this->assertStringContainsString('background: #dc2626 !important;', $casesView);
-        $this->assertStringContainsString('background: #334155 !important;', $casesView);
-        $this->assertStringContainsString('color: #ffffff !important;', $casesView);
+        $this->assertStringContainsString('background: var(--accent) !important;', $casesView);
+        $this->assertStringContainsString('background: var(--danger) !important;', $casesView);
+        $this->assertStringContainsString('background: var(--text-1) !important;', $casesView);
+        $this->assertStringContainsString('color: var(--surface) !important;', $casesView);
     }
 
     public function test_sidebar_uses_inline_svg_icons_without_material_symbol_font(): void
     {
-        $view = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
-        $icon = file_get_contents(resource_path('views/layouts/navbars/partials/sidebar-icon.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/leftsidebar.blade.php')) . \Tests\Support\ThemeSources::read(resource_path('css/solent/shell.css'));
+        $icon = \Tests\Support\ThemeSources::read(resource_path('views/layouts/navbars/partials/sidebar-icon.blade.php'));
         $liveView = preg_replace('/\{\{--.*?--\}\}/s', '', $view);
 
         $this->assertStringContainsString("@include('layouts.navbars.partials.sidebar-icon'", $view);
@@ -527,7 +508,7 @@ class DashboardScopedMarkupTest extends TestCase
 
     public function test_summary_reports_share_the_datatable_initializer(): void
     {
-        $partial = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/partials/report-ui.blade.php'));
+        $partial = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/partials/report-ui.blade.php'));
         $reportViews = [
             'numOfUnits.blade.php',
             'jobTypes.blade.php',
@@ -536,9 +517,9 @@ class DashboardScopedMarkupTest extends TestCase
             'case-materials-report.blade.php',
             'implants.blade.php',
         ];
-        $jobTypes = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/jobTypes.blade.php'));
-        $repeats = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/repeats.blade.php'));
-        $implants = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/implants.blade.php'));
+        $jobTypes = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/jobTypes.blade.php'));
+        $repeats = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/repeats.blade.php'));
+        $implants = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/implants.blade.php'));
 
         $this->assertStringContainsString("@push('js')", $partial);
         $this->assertStringNotContainsString('@once', $partial);
@@ -547,7 +528,7 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringContainsString('paging: false', $partial);
         $this->assertStringNotContainsString("pagingType: 'full_numbers'", $partial);
         $this->assertStringContainsString('.report-switch__track', $partial);
-        $this->assertStringContainsString('border-radius: 14px !important;', $partial);
+        $this->assertStringContainsString('border-radius: var(--radius-panel) !important;', $partial);
         $this->assertStringContainsString('.dt-buttons .dt-button', $partial);
         $this->assertStringContainsString('body.white-content .report-filter .filter-option-inner {', $partial);
         $this->assertStringContainsString('align-items: center;', $partial);
@@ -564,10 +545,45 @@ class DashboardScopedMarkupTest extends TestCase
         $this->assertStringNotContainsString('data-toggle="toggle"', $implants);
 
         foreach ($reportViews as $reportView) {
-            $view = file_get_contents(base_path("app/Modules/Reports/Resources/views/reports/{$reportView}"));
+            $view = \Tests\Support\ThemeSources::read(base_path("app/Modules/Reports/Resources/views/reports/{$reportView}"));
 
             $this->assertStringContainsString("@include('reports.partials.report-ui')", $view);
             $this->assertStringContainsString('report-table', $view);
+        }
+    }
+
+    public function test_demo_website_toggle_can_turn_sample_figures_on_and_off(): void
+    {
+        foreach ([true, false] as $enabled) {
+            $html = $this->renderDashboard(['demoWebsite' => true, 'dashboardSampleDataMode' => $enabled]);
+            $this->assertStringContainsString('data-dashboard-sample-mode="' . ($enabled ? 'on' : 'off') . '"', $html);
+            preg_match('/<button[^>]*class="solent-dash-switch[^\"]*"[^>]*>/s', $html, $matches);
+            $this->assertNotEmpty($matches);
+            $this->assertStringNotContainsString('disabled', $matches[0]);
+            $this->assertStringContainsString('value="' . ($enabled ? '0' : '1') . '"', $matches[0]);
+            if ($enabled) {
+                $this->assertStringContainsString('428,540', $html);
+            } else {
+                $this->assertStringNotContainsString('428,540', $html);
+            }
+        }
+    }
+
+    public function test_demo_dashboard_remembers_sample_figure_choice_across_requests(): void
+    {
+        config()->set('domain_context.demo.enabled', true);
+        config()->set('domain_context.demo.hosts', ['demo.example.test']);
+        $this->actingAsDashboardUser();
+        $this->mock(\App\Support\Tenancy\TenantDataCache::class, function ($mock) {
+            $mock->shouldReceive('remember')->andReturn([]);
+        });
+        $controller = app(\App\Modules\Reports\Http\Controllers\ReportsController::class);
+        foreach ([null, '0', null, '1', null] as $index => $choice) {
+            $request = \Illuminate\Http\Request::create('https://demo.example.test/main-dashboard', 'GET',
+                $choice === null ? [] : ['sample_data' => $choice]);
+            $request->setLaravelSession(app('session.store'));
+            $view = $controller->adminHomeScreen($request);
+            $this->assertSame(in_array($index, [0, 3, 4], true), $view->getData()['dashboardSampleDataMode']);
         }
     }
 

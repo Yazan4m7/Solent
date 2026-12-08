@@ -1,4 +1,5 @@
-@extends('layouts.app' ,[ 'pageSlug' =>'Users List'])
+@php($listPageTitle = 'Users List')
+@extends('layouts.app' ,[ 'pageSlug' =>$listPageTitle])
 @section('test')
     <div>
         <h1>Welcome to the Page!</h1>
@@ -7,20 +8,25 @@
 @endsection
 @section('content')
 
+    <x-page-header :title="trans('ui.dom')[$listPageTitle] ?? $listPageTitle">
+        <div class="row">
+            <!-- Add User Button on the right -->
+            <div class="col-12 solent-config-create-row">
+                <a class="btn btn-secondary" href="{{ route('permission-presets.index') }}">{{ __('Role Presets') }}</a>
+                <a href="{{ route('new-user-view') }}">
+                    <button type="button" class="btn btn-secondary solent-page-primary">
+                        <i class="fa fa-plus-circle"></i> Add User
+                    </button>
+                </a>
+            </div>
+        </div>
+    </x-page-header>
+
     <div class="row">
         <div class="col-lg-12 col-sm-12">
             <div class=" m-b-30">
                 <div class="">
-                    <div class="row">
-                        <!-- Add User Button on the right -->
-                        <div class="col-12 solent-config-create-row">
-                            <a href="{{ route('new-user-view') }}">
-                                <button type="button" class="btn btn-secondary">
-                                    <i class="fa fa-plus-circle"></i> Add User
-                                </button>
-                            </a>
-                        </div>
-                    </div>
+                    
 
 
                     {{--                ----------------------------------------------

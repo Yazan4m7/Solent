@@ -45,7 +45,7 @@
                 <div class="col-md-12 col-xs-12"><label>Device Order:</label></div>
                 {{-- <small>Order out of devices of same type</small> --}}
                 <div class="col-md-12 col-xs-12">
-                    <input class="form-control btn dropdown-toggle btn-light" type="number" name="device_order" required />
+                    <input dir="ltr" class="form-control btn dropdown-toggle btn-light" type="number" name="device_order" required />
                 </div>
 
             </div>

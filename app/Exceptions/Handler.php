@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use App\Support\DemoMode;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -45,7 +46,7 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e)
     {
-        if ($e instanceof ValidationException) {
+        if ($e instanceof ValidationException || $e instanceof AuthenticationException) {
             return parent::render($request, $e);
         }
 

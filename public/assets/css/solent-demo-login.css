@@ -1,0 +1,175 @@
+.solent-demo-login {
+    --demo-login-border: #cfc8bd;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 72px 16px 24px;
+    color: var(--text-1);
+    color-scheme: light;
+    font-family: var(--solent-font-family);
+    background: linear-gradient(rgb(236 232 224 / 30%), rgb(236 232 224 / 30%)),
+        var(--surface-raised) url('../../images/auth/login-bg.png') center / cover no-repeat;
+}
+
+.solent-demo-login .login-language {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-end: 20px;
+    min-height: 44px;
+}
+
+.solent-demo-login .login-card {
+    display: grid;
+    width: min(100%, 980px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 12px 40px var(--shadow-2);
+    overflow: hidden;
+}
+
+.solent-demo-login .login-brand,
+.solent-demo-login .login-form-panel {
+    min-width: 0;
+    padding: 28px clamp(22px, 5vw, 58px);
+}
+
+.solent-demo-login .login-brand {
+    display: grid;
+    gap: 24px;
+    background: var(--surface-subtle);
+    border-block-end: 1px solid var(--border);
+}
+
+.solent-demo-login .brand-logo {
+    display: block;
+    inline-size: 58px;
+    block-size: 58px;
+    object-fit: contain;
+    margin-block-end: 12px;
+}
+
+.solent-demo-login .login-product-name {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.solent-demo-login .tagline,
+.solent-demo-login .subtitle,
+.solent-demo-login .secure,
+.solent-demo-login .no-account {
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.solent-demo-login .tagline { margin: 12px 0 0; }
+
+.solent-demo-login .secure {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+}
+
+.solent-demo-login .divider { display: none; }
+.solent-demo-login .welcome { font-size: 28px; margin: 0; }
+.solent-demo-login .subtitle { margin: 8px 0 24px; }
+.solent-demo-login .field { margin-block-end: 16px; }
+.solent-demo-login .field label { display: block; margin-block-end: 5px; font-size: 13px; }
+.solent-demo-login .input-wrapper { position: relative; }
+
+.solent-demo-login .input-wrapper > svg {
+    position: absolute;
+    inset-inline-start: 14px;
+    inset-block-start: 16px;
+    inline-size: 18px;
+    block-size: 18px;
+    color: var(--text-2);
+    pointer-events: none;
+}
+
+.solent-demo-login .input-wrapper input {
+    inline-size: 100%;
+    block-size: 50px;
+    padding-inline: 42px 14px;
+    border: 1px solid var(--demo-login-border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--text-1);
+    font: inherit;
+    font-size: 16px;
+}
+
+.solent-demo-login .input-wrapper .password-input { padding-inline-end: 50px; }
+
+.solent-demo-login .eye-toggle {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-end: 3px;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+}
+
+.solent-demo-login .eye-toggle svg { inline-size: 18px; block-size: 18px; }
+.solent-demo-login .eye-off-icon,
+.solent-demo-login .eye-toggle.is-visible .eye-icon,
+.solent-demo-login .remember .check { display: none; }
+.solent-demo-login .eye-toggle.is-visible .eye-off-icon { display: block; }
+.solent-demo-login .options { margin-block-end: 12px; }
+
+.solent-demo-login .remember,
+.solent-demo-login .forgot {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+}
+
+.solent-demo-login .remember input { accent-color: var(--accent); }
+.solent-demo-login .forgot:hover { color: var(--accent-hover); }
+
+.solent-demo-login .signin-btn {
+    inline-size: 100%;
+    min-height: 50px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-control);
+    background: linear-gradient(#7a6c5a, #5e5242);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.solent-demo-login .signin-btn:hover { background: var(--accent-hover); }
+.solent-demo-login .signin-btn:disabled { opacity: .65; cursor: wait; }
+.solent-demo-login .alert,
+.solent-demo-login .invalid-feedback { display: block; color: var(--danger); font-size: 13px; }
+.solent-demo-login .alert { padding: 10px; margin-block-end: 12px; background: var(--danger-bg); }
+.solent-demo-login .input-wrapper input.is-invalid { border-color: var(--danger); }
+.solent-demo-login :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.solent-demo-login .no-account { margin: 4px 0 0; font-size: 12px; }
+
+@media (min-width: 820px) {
+    .solent-demo-login { padding: 64px 28px; }
+    .solent-demo-login .login-card { grid-template-columns: 46% 54%; }
+    .solent-demo-login .login-brand,
+    .solent-demo-login .login-form-panel { padding-block: 48px; }
+    .solent-demo-login .login-brand {
+        align-content: space-between;
+        border-block-end: 0;
+        border-inline-end: 1px solid var(--border);
+    }
+}

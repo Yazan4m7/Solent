@@ -282,20 +282,22 @@ class ReportsController extends Controller
     public function adminHomeScreen(Request $request = null){
 
         $request = $request ?: request();
+        $demoWebsite = \App\Support\DemoMode::isDemoRequest($request);
         if (app()->bound('app.tenant_real_context')) {
-            // Tenant previews use actual records from the isolated database, not placeholder totals.
-            $dashboardSampleDataMode = false;
+            $dashboardSampleDataMode = $demoWebsite
+                && \App\Support\DemoMode::usesCleanDatabase(app('app.tenant_real_context'))
+                && app('app.tenant_demo_active');
         } elseif ($request->has('sample_data')) {
             $dashboardSampleDataMode = $request->boolean('sample_data');
             $request->session()->put('dashboard.sample_data', $dashboardSampleDataMode);
         } else {
             $dashboardSampleDataMode = (bool) $request->session()->get(
                 'dashboard.sample_data',
-                config('features.dashboard.sample_data', false)
+                $demoWebsite || config('features.dashboard.sample_data', false)
             );
         }
 
-        $dashboardData = app(TenantDataCache::class)->remember('dashboard.home', (int) config('tenancy.cache_ttls.dashboard', 60), function () {
+        $dashboardData = app(TenantDataCache::class)->remember('dashboard.home.v3', (int) config('tenancy.cache_ttls.dashboard', 60), function () {
 
             $last7DaysLabels = $this->getLastNDays(7,'Y-m-d');
             $last30DaysLabels = $this->getLastNDays(30,'Y-m-d');
@@ -349,31 +351,7 @@ class ReportsController extends Controller
             $CompletedJobsToday = $compUnitsCount7Days[6];
             $ActiveJobsToday = $this->getUnitsCountOfJobsObjects(job::whereNotNull('assignee')->where('stage','!=',-1)->get());
             //dd(job::whereNotNull('assignee')->get());
-            $deliveryWindowStart = now()->copy()->startOfDay();
-            $deliveryWindowEnd = now()->copy()->addDays(2)->endOfDay();
-            $deliveryCases = sCase::with(['client:id,name'])
-                ->whereBetween('initial_delivery_date', [
-                    $deliveryWindowStart->toDateTimeString(),
-                    $deliveryWindowEnd->toDateTimeString(),
-                ])
-                ->where('delivered_to_client', 0)
-                ->orderBy('initial_delivery_date')
-                ->get();
-            $deliveryDayLabels = ['Today', 'Tomorrow', 'Day after tomorrow'];
-            $deliveryScheduleDays = collect(range(0, 2))->map(function (int $offset) use ($deliveryCases, $deliveryDayLabels, $deliveryWindowStart) {
-                $date = $deliveryWindowStart->copy()->addDays($offset)->toDateString();
-
-                return [
-                    'key' => ['today', 'tomorrow', 'following'][$offset],
-                    'label' => $deliveryDayLabels[$offset],
-                    'date' => $date,
-                    'cases' => $deliveryCases->filter(function (sCase $case) use ($date): bool {
-                        $rawDeliveryDate = $case->getRawOriginal('initial_delivery_date') ?: $case->initial_delivery_date;
-
-                        return substr((string) $rawDeliveryDate, 0, 10) === $date;
-                    })->values(),
-                ];
-            });
+            $deliveryScheduleDays = app(\App\Support\DashboardDeliverySchedule::class)->days();
             $DeliveriesToday = $deliveryScheduleDays->first()['cases'];
             $paymentsReceivedToday = payment::where('created_at','like', '%' . $last7DaysLabels[6] . '%')->orderBy('created_at')->get();
             $newCustomers = $DeliveriesToday->pluck('client_id')->unique()->count();

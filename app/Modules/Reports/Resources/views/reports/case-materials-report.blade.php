@@ -23,13 +23,13 @@
             <div class="report-filter">
                 <div class="kt-subheader__search">
                     <label class="report-filter-label"><i class="far fa-calendar" aria-hidden="true"></i><span>From:</span></label>
-                    <input type="date" class="form-control" name="from" value="{{$from}}">
+                    <input dir="ltr" type="date" class="form-control" name="from" value="{{$from}}">
                 </div>
             </div>
             <div class="report-filter">
                 <div class="kt-subheader__search">
                     <label class="report-filter-label"><i class="far fa-calendar" aria-hidden="true"></i><span>To:</span></label>
-                    <input type="date" class="form-control" name="to" value="{{$to}}">
+                    <input dir="ltr" type="date" class="form-control" name="to" value="{{$to}}">
                 </div>
             </div>
             <div class="report-filter">
@@ -71,7 +71,7 @@
             </article>
             <article class="report-summary-card">
                 <span class="report-summary-icon" aria-hidden="true"><i class="fas fa-coins"></i></span>
-                <div><span class="report-summary-label">Total amount</span><strong class="report-summary-value">{{ number_format($totalAmount) }} {{ $currencyLabel }}</strong></div>
+                <div><span class="report-summary-label">Total amount</span><strong class="report-summary-value">{{ \App\View\Presenters\DisplayNumber::format($totalAmount, 3) }} {{ $currencyLabel }}</strong></div>
             </article>
         </div>
         <div class="table-odd report-table-scroll">
@@ -101,7 +101,7 @@
                                         <td>{{$case->materialUsed([2])}}</td>
                                         <td>{{$case->materialUsed([3,4,6,7])}}</td>
                                         <td>{{$case->materialUsed([9,10])}}</td>
-                                        <td>{{isset($case->invoice) ? $case->invoice->amount : 0}} </td> <!--JOD -->
+                                        <td class="solent-number-cell" dir="ltr">{{\App\View\Presenters\DisplayNumber::format(isset($case->invoice) ? $case->invoice->amount : 0, 3)}} </td> <!--JOD -->
                                         <td>{{substr($case->actual_delivery_date,0,10)}} </td>
                                     </tr>
                                     @endforeach

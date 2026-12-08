@@ -147,13 +147,13 @@
                                     <div class="col-6 col-sm-6 col-md-3 mb-3">
                                         <div class="kt-subheader__search">
                                             <label>From (Start of):</label>
-                                            <input type="date" class="form-control" name="from" value="{{$from}}">
+                                            <input dir="ltr" type="date" class="form-control" name="from" value="{{$from}}">
                                         </div>
                                     </div>
                                     <div class="col-6 col-sm-6 col-md-3 mb-3">
                                         <div class="kt-subheader__search">
                                             <label>To (End of):</label>
-                                            <input type="date" class="form-control" name="to" value="{{$to}}">
+                                            <input dir="ltr" type="date" class="form-control" name="to" value="{{$to}}">
                                         </div>
                                     </div>
 

@@ -1,305 +1,15 @@
+@push('theme-scopes') cases-cases-viewonly @endpush
 @extends('layouts.app' ,[ 'pageSlug' => $viewCase])
 
 @section('content')
     @php
         $ui = trans('ui.dom');
     @endphp
-    @if ($case->actual_delivery_date)
-        <a href="{{ route('print-invoice', $case->id) }}" class="btn btn-primary">Print Invoice</a>
-    @endif
-    <div class="card solent-view-case">
     <link rel="stylesheet" href="{{asset('assets/css/lightgallery.css')}}" />
     <link rel="stylesheet" href="{{asset('assets/css/jquery.imagesloader.css')}}" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css" rel="stylesheet">
-        <style>
-            @media print {
-                @page {
-                    size: 14in 20in landscape; /* 14-inch width, 20-inch height */
-                    margin: 0.5in; /* Adjust if you need less/more margin */
-                }
 
-                html, body {
-                    width: 14in;
-                    height: 20in;
-                    margin: 0;
-                    padding: 0;
-                }
-
-                /* Optional: hide unnecessary UI when printing */
-                .btn, .btnsRow, .navbar, .sidebar, .footer {
-                    display: none !important;
-                }
-
-                /* Make sure main printable area fits the custom size */
-                .card, .container, .printable-area {
-                    width: 100%;
-                    height: 100%;
-                    page-break-after: always;
-                }
-            }
-        </style>
-
-    <style>
-        .solent-view-case {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-            max-width: 100%;
-            padding: clamp(12px, 2vw, 24px);
-        }
-
-        .solent-view-case #kt_repeater_1 {
-            max-width: 100%;
-            padding-inline: 15px;
-        }
-
-        .solent-view-case .noteform {
-            padding: 10px;
-        }
-
-        .solent-view-case__toolbar {
-            align-items: center;
-            background: transparent;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: flex-start;
-            margin-bottom: 16px;
-            padding: 0;
-        }
-
-        .solent-view-case__toolbar .btn {
-            align-items: center;
-            background: #0f766e !important;
-            border-color: #0f766e !important;
-            display: inline-flex;
-            gap: 8px;
-            justify-content: center;
-            margin: 0;
-            min-height: 42px;
-            padding: 9px 16px;
-        }
-
-        .solent-view-case__toolbar .btn:hover,
-        .solent-view-case__toolbar .btn:focus-visible {
-            background: #115e59 !important;
-            border-color: #115e59 !important;
-            color: #ffffff !important;
-        }
-
-        .solent-view-case__details-grid {
-            background: #f8fafc !important;
-            border: 1px solid #e2e8f0;
-            box-shadow: none !important;
-            display: grid !important;
-            gap: 14px;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin-bottom: 12px !important;
-            padding: 14px !important;
-        }
-
-        .solent-view-case__details-grid > [class*="col-"] {
-            flex: none;
-            max-width: none;
-            min-width: 0;
-            padding: 0;
-            width: auto;
-        }
-
-        .solent-view-case__details-grid > [class*="col-"] > [class*="col-"] {
-            max-width: 100%;
-            padding-inline: 0;
-        }
-
-        .solent-view-case__details-grid label {
-            color: #334155;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .solent-view-case__details-grid .form-control,
-        .solent-view-case__details-grid .bootstrap-select,
-        .solent-view-case__details-grid select {
-            max-width: 100%;
-            width: 100% !important;
-        }
-
-        .solent-view-case .kt-portlet__head {
-            align-items: center;
-            display: flex;
-            margin-top: 18px;
-            min-height: 36px;
-        }
-
-        .solent-view-case .kt-portlet__head-title {
-            align-items: center;
-            color: #0f172a;
-            display: flex;
-            font-size: 16px;
-            font-weight: 800;
-            gap: 8px;
-            margin: 0;
-        }
-
-        .solent-view-case hr {
-            border-color: #e2e8f0;
-            margin: 8px 0 14px;
-        }
-
-        .checked {
-            filter: invert(26%) sepia(73%) saturate(492%) hue-rotate(133deg) brightness(94%) contrast(86%);
-        }
-        .hidden{
-            display:none;
-        }
-        .noteHeader{color: #525252; font-size: 12px;}
-        .noteText{color:black;font-weight: 500;}
-        .bootstrap-select>.dropdown-toggle.bs-placeholder{
-            color: #1a000d !important;
-
-        }
-        .solent-view-case .historyTable {
-            display: none;
-            max-width: 100%;
-            overflow-x: auto;
-            overscroll-behavior-inline: contain;
-            padding: 0;
-        }
-
-        .solent-view-case .historyTable table {
-            margin: 0;
-            min-width: 620px;
-        }
-
-        .solent-view-case__timeline-scroll {
-            direction: ltr;
-            max-width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
-            overscroll-behavior-inline: contain;
-            padding: 4px 0 12px;
-        }
-
-        .solent-view-case .solent-view-case__timeline-scroll .Timeline {
-            box-sizing: border-box;
-            direction: ltr;
-            display: flex;
-            min-width: 1050px;
-            padding-inline: 28px;
-            width: max-content;
-        }
-
-        .solent-view-case__additional {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-        }
-
-        .solent-view-case__note {
-            background: #ffffff !important;
-            border: 1px solid #dbe4ee;
-            color: #0f172a !important;
-            height: fit-content !important;
-            margin-bottom: 8px;
-            width: 100% !important;
-        }
-
-        .solent-view-case__note-form-row {
-            align-items: stretch;
-            background: transparent !important;
-            display: flex;
-            gap: 10px;
-            padding: 0 !important;
-        }
-
-        .solent-view-case__note-form-row > [class*="col-"] {
-            max-width: none;
-            padding: 0;
-        }
-
-        .solent-view-case__note-form-row > :first-of-type {
-            flex: 1 1 auto;
-        }
-
-        .solent-view-case__note-form-row > :last-child {
-            flex: 0 0 auto;
-        }
-
-        .solent-view-case__note-form-row .btn {
-            height: 100%;
-            margin: 0;
-        }
-
-        .solent-view-case .demo-gallery .row {
-            background: transparent;
-            gap: 10px;
-            padding: 0;
-        }
-
-        .solent-view-case .demo-gallery img {
-            border-radius: 10px;
-            display: block;
-            height: auto;
-            max-width: 100%;
-        }
-
-        @media screen and (max-width:760px) {
-            .solent-view-case__details-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .solent-view-case .historyTable {
-                display: block;
-            }
-
-            .solent-view-case__timeline-scroll {
-                display: none !important;
-            }
-
-            .solent-view-case .Timeline {
-                display: none !important;
-            }
-
-            .solent-view-case .noteform {
-                padding: 0;
-            }
-
-            .solent-view-case #kt_repeater_1 {
-                padding-inline: 0;
-            }
-
-            .solent-view-case__note-form-row {
-                flex-direction: column;
-            }
-
-            .solent-view-case__note-form-row > :last-child,
-            .solent-view-case__note-form-row .btn {
-                width: 100%;
-            }
-        }
-
-        @media screen and (max-width:575.98px) {
-            .solent-view-case {
-                border-radius: 14px;
-                padding: 12px;
-            }
-
-            .solent-view-case__toolbar {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .solent-view-case__toolbar .btn {
-                width: 100%;
-            }
-        }
-
-    </style>
-    <link href="{{ asset('assets') }}/css/timeline.css" rel="stylesheet"/>
 
     @php
         $jobs = $jobs ?? (($stage == -2 || $stage > 5) ? $case->jobs : $case->jobs->where('stage', $stage));
@@ -307,9 +17,20 @@
         $deliveryDateTime = $case->initial_delivery_date
             ? \Carbon\Carbon::parse(str_replace('T', ' ', $case->initial_delivery_date))
             : null;
+        $caseTone = $case->actual_delivery_date || $case->delivered_to_client ? 'success' : ($deliveryDateTime?->isPast() ? 'danger' : 'warning');
+        $caseStatus = __('workspace.' . ['success' => 'delivered', 'danger' => 'overdue', 'warning' => 'pending'][$caseTone]);
+        $caseNumber = $case->case_id ?: $case->id;
+        $caseDoctor = $case->client?->name;
+        $caseDate = $deliveryDateTime?->format('Y-m-d H:i');
+        $caseDetails = [
+            ['icon' => 'fa-regular fa-calendar', 'label' => __('workspace.scheduled'), 'value' => $caseDate, 'ltr' => true],
+            ['icon' => 'fa-solid fa-hashtag', 'label' => __('workspace.case_id'), 'value' => $caseNumber, 'ltr' => true],
+            ['icon' => 'fa-solid fa-user-doctor', 'label' => __('workspace.doctor'), 'value' => $caseDoctor],
+            ['icon' => 'fa-solid fa-list', 'label' => __('workspace.jobs'), 'value' => number_format($jobs->count()), 'ltr' => true],
+        ];
         $printLabelData = [
             'caseId' => $case->case_id,
-            'doctor' => $case->client->name,
+            'doctor' => $caseDoctor,
             'patient' => $case->patient_name,
             'deliveryDate' => $deliveryDateTime ? $deliveryDateTime->format('d-M') : '',
             'deliveryTime' => $deliveryDateTime ? $deliveryDateTime->format('g:i a') : '',
@@ -326,17 +47,25 @@
     @endphp
 
 
-    <div class="solent-view-case__toolbar">
-        <button type="button" class="btn btn-secondary printMiniLabelBtn" onclick="PrintMinimizedLabel()">
-            <i class="fa-solid fa-tag" aria-hidden="true"></i>
-            {{ $ui['Print Mini Label'] ?? 'Print Mini Label' }}
-        </button>
-        <button type="button" class="btn btn-secondary" onclick="PrintLabel()">
-            <i class="fa-solid fa-tag" aria-hidden="true"></i>
-            {{ $ui['Print Label'] ?? 'Print Label' }}
-        </button>
-    </div>
-
+    <x-detail-heading icon="fa-solid fa-briefcase" :label="__('workspace.case')" :title="$case->patient_name ?: $caseNumber"
+        :status="$caseStatus" :tone="$caseTone" :facts="array_slice($caseDetails, 0, 3)">
+        @if ($case->actual_delivery_date)
+            <a href="{{ route('print-invoice', $case->id) }}" class="btn btn-primary solent-outlined-action">{{ __('workspace.print_invoice') }}</a>
+        @endif
+        @if (auth()->user()->is_admin || Cache::get('user' . auth()->id())?->contains('permission_id', 103))
+            <a href="{{ route('cases-index') }}" class="btn btn-secondary">{{ __('workspace.cases') }}</a>
+        @endif
+    </x-detail-heading>
+    @if ($caseTone === 'danger')
+        <x-record-alert :title="__('workspace.overdue_case')" :message="__('workspace.overdue_hint')">
+            @if (auth()->user()->is_admin || Cache::get('user' . auth()->id())?->contains('permission_id', 109))
+                <a class="btn btn-secondary" href="{{ route('delivery-schedule') }}">{{ __('workspace.view_overdue') }}</a>
+            @endif
+        </x-record-alert>
+    @endif
+    <div class="solent-detail-layout">
+        <div class="solent-detail-main">
+            <div class="card solent-view-case">
     <div class="kt-form noteform solent-view-case__body">
     <!-- CASE INFO -->
 
@@ -346,6 +75,7 @@
                 <div class="col-md-12 col-xs-12">
 
 
+                    <bdi class="solent-print-value">{{ $case->client?->name ?? '—' }}</bdi>
                     <select  class="selectpicker"  name="doctor"  data-container="body" data-live-search="true"  title="Select a doctor" disabled  >
                         @foreach($clients as $client)
                             <option value="{{$client->id}}" {{$case->client->id == $client->id ? "selected" : ""}} >{{$client->name}}</option>
@@ -356,13 +86,13 @@
                 </div> </div>
             <div class="col-md-3  col-xs-6 col-l-3  col-xl-3">
                 <div class="col-md-12 col-xs-12"><label>{{ $ui['Patient name:'] ?? 'Patient name:' }}</label></div>
-                <div class="col-md-12 col-xs-12"><input class="form-control" type="text" name="patient_name" value="{{$case->patient_name}}" disabled /></div>
+                <div class="col-md-12 col-xs-12"><bdi class="solent-print-value">{{ $case->patient_name }}</bdi><input class="form-control" type="text" name="patient_name" value="{{$case->patient_name}}" disabled /></div>
             </div>
             <div class="col-md-3  col-xs-6 col-l-3  col-xl-3">
                 <div class="col-md-6 col-xs-12"><label>{{ $ui['Case ID:'] ?? 'Case ID:' }}</label></div>
                 <div class="col-md-12 col-xs-12">
 
-                    <label >{{$case->case_id}}</label>
+                    <bdi dir="ltr">{{$case->case_id}}</bdi>
 
                 </div>
 
@@ -376,12 +106,14 @@
             <div class="col-md-4  col-xs-6 col-l-2  col-xl-3">
                 <div class="col-md-12 col-xs-12"><label>{{ $ui['Delivery Date:'] ?? 'Delivery Date:' }}</label></div>
                 <div class="col-md-12 col-xs-12">
-                    <input class="form-control SDTP" name="delivery_date"  type="text"   value="{{$case->initial_delivery_date}}" required disabled/>
+                    <bdi class="solent-print-value" dir="ltr">{{ $caseDate ?: '—' }}</bdi>
+                    <input dir="ltr" class="form-control SDTP" name="delivery_date"  type="text"   value="{{$case->initial_delivery_date}}" required disabled/>
                 </div>
             </div>
             <div class="col-md-4  col-xs-6 col-l-2  col-xl-3">
                 <div class="col-md-12 col-xs-12"><label>Tags:</label></div>
                 <div class="col-md-12 col-xs-12">
+                    <bdi class="solent-print-value">{{ collect($tags)->whereIn('id', $tagsAsArray)->pluck('text')->implode(', ') ?: '—' }}</bdi>
                     <select class="select selectpicker" name="tags[]" multiple data-mdb-placeholder="Tags" multiple disabled>
                         @foreach($tags as $tag)
                             <option style="color:{{$tag->color}}" value="{{$tag->id}}" {{in_array($tag->id ,$tagsAsArray) ? 'selected' : ''}}>{{$tag->text}}</option>
@@ -392,7 +124,9 @@
             </div>
             <div class="col-md-4 col-xs-6 col-l-2 col-xl-3">
                 <div class="col-md-12 col-xs-12"><label>Impression Type:</label></div>
-                <div class="col-md-12 col-xs-12"> <select  class="form-control" name="impression_type" type="text"  data-container="body" data-live-search="true" title="Select impression" data-hide-disabled="true" disabled >
+                <div class="col-md-12 col-xs-12">
+                    <bdi class="solent-print-value">{{ collect($impressionTypes)->firstWhere('id', $case->impression_type)?->name ?? '—' }}</bdi>
+                    <select  class="form-control" name="impression_type" type="text"  data-container="body" data-live-search="true" title="Select impression" data-hide-disabled="true" disabled >
 
                         @foreach($impressionTypes as $impression)
                             <option value="{{$impression->id}}" {{ $impression->id == $case->impression_type ? ' selected' : ' ' }}>
@@ -452,7 +186,7 @@
                                         <td data-priority="3" colspan="1" data-columns="tech-companies-1-col-4">{{$job->color =='0' ? "No color":$job->color}}</td>
                                         <td data-priority="3" colspan="1" data-columns="tech-companies-1-col-5">{{$job->style }}</td>
                                         <td data-priority="3" colspan="1" data-columns="tech-companies-1-col-5">
-                                            <b style="color:#2b7b7d">{{$job->status()}}</b>
+                                            <b  class="su-96139094e9">{{$job->status()}}</b>
                                         </td>
                                         <td data-priority="6" colspan="1" data-columns="tech-companies-1-col-6">
                                             @if(isset($job->abutmentDelivery))
@@ -480,11 +214,11 @@
                                            @if(isset($job->abutmentR)  && $job->jobType->id ==6)
                                                 <span>   Abutment Type:  {{$job->abutmentR->name}} <br></span>
                                             @endif
-                                        @if($job->has_been_rejected) <span style="color:red;font-size: 10px"><b>PARTIALLY/ FULLY</b></span> <span style="color:red"><b>REJECTED</b></span> @endif
-                                                @if($job->is_repeat)  <span style="color:red"><b>REPEAT</b></span> @endif
-                                                @if($job->is_modification)<span style="color:red"><b>MODIFICATION</b></span>@endif
-                                                @if($job->is_redo)<span style="color:red"><b>REDO</b></span>@endif
-                                        @if(isset($job->redone_job_id))<span style="color:red"><b>HAS A REDO JOB BELOW</b></span>@endif
+                                        @if($job->has_been_rejected) <span  class="su-3a81ea3f00"><b>PARTIALLY/ FULLY</b></span> <span  class="su-90ad96210e"><b>REJECTED</b></span> @endif
+                                                @if($job->is_repeat)  <span  class="su-90ad96210e"><b>REPEAT</b></span> @endif
+                                                @if($job->is_modification)<span  class="su-90ad96210e"><b>MODIFICATION</b></span>@endif
+                                                @if($job->is_redo)<span  class="su-90ad96210e"><b>REDO</b></span>@endif
+                                        @if(isset($job->redone_job_id))<span  class="su-90ad96210e"><b>HAS A REDO JOB BELOW</b></span>@endif
                                         </td>
                                         @if($job->is_rejection) <td class="reOverlay">REJECTION</td> @endif
                                         @if(isset($job->modified_job_id)) <td class="reOverlay">COMPLETED & UNDER MODIFICATION BELOW</td> @endif
@@ -770,9 +504,6 @@
         </div>
 
 
-
-
-
         <!-- NOTES SECTION -->
         <br>
         <div class="kt-portlet__head">
@@ -848,16 +579,44 @@
     </div>
 
 
-
-
+        </div>
+        <x-detail-rail :status="$caseStatus" :tone="$caseTone" :rows="$caseDetails">
+            <div class="solent-view-case__toolbar solent-action-tiles">
+        <button type="button" class="btn btn-secondary printMiniLabelBtn" onclick="PrintMinimizedLabel()">
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            {{ $ui['Print Mini Label'] ?? 'Print Mini Label' }}
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="PrintLabel()">
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            {{ $ui['Print Label'] ?? 'Print Label' }}
+        </button>
+        <a class="btn btn-secondary" href="{{ route('case.box-sticker', $case->id) }}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-tag" aria-hidden="true"></i>
+            {{ app()->getLocale() === 'ar' ? 'طباعة ملصق الصندوق' : 'Print Box Sticker' }}
+        </a>
+    </div>
+            @if (auth()->user()->is_admin || Cache::get('user' . auth()->id())?->contains('permission_id', 109))
+                <div class="solent-action-rows">
+                    <a href="{{ route('delivery-schedule') }}"><i class="fa-solid fa-truck" aria-hidden="true"></i>{{ __('workspace.delivery_schedule') }}</a>
+                </div>
+            @endif
+        </x-detail-rail>
+    </div>
 
 @endsection
-@push('js')
-    <script>
-        $(document).ready(function () {
-            $('#lightgallery').lightGallery();
-        });
-        window.casePrintData = @json($printLabelData);
-    </script>
+@push('js')
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#lightgallery').lightGallery();
+
+        });
+
+        window.casePrintData = @json($printLabelData);
+
+    </script>
+
     @include('cases.partials.case-printing')
 @endpush

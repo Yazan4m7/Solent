@@ -8,7 +8,7 @@ class DemoWatermarkUiTest extends TestCase
 {
     public function test_demo_watermark_uses_the_doubled_responsive_size(): void
     {
-        $css = file_get_contents(public_path('assets/css/solent-demo.css'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/solent-demo.css'));
 
         $this->assertStringContainsString('content: "DEMO";', $css);
         $this->assertStringContainsString('font-size: clamp(32px, 2.4vw, 54px);', $css);

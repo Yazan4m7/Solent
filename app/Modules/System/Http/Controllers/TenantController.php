@@ -4,6 +4,7 @@ namespace App\Modules\System\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Tenant;
+use App\Support\Branding\TenantColorScheme;
 use App\Support\Tenancy\TenantContext;
 use App\Support\Tenancy\TenantDatabaseManager;
 use App\Support\Tenancy\TenantProvisioningService;
@@ -43,17 +44,17 @@ class TenantController extends Controller
         $data = $request->validate([
             'slug' => ['required', 'string', 'max:80'],
             'name' => ['required', 'string', 'max:160'],
-            'domain' => ['required', 'string', 'max:160'],
+            'domain' => ['nullable', 'string', 'max:160'],
             'database' => ['nullable', 'string', 'max:160'],
             'currency_code' => ['required', 'string', 'max:8'],
             'admin_name' => ['required', 'string', 'max:160'],
             'admin_username' => ['required', 'string', 'max:160'],
             'admin_email' => ['required', 'email', 'max:160'],
-            'admin_password' => ['required', 'string', 'min:8', 'max:160'],
+            'admin_password' => ['required', 'string', 'max:160'],
             'client_name' => ['nullable', 'required_with:client_username', 'string', 'max:160'],
             'client_username' => ['nullable', 'string', 'max:160'],
             'client_email' => ['nullable', 'email', 'max:160'],
-            'client_password' => ['nullable', 'required_with:client_username', 'string', 'min:8', 'max:160'],
+            'client_password' => ['nullable', 'required_with:client_username', 'string', 'max:160'],
             'resume' => ['nullable', 'boolean'],
         ]);
 
@@ -154,7 +155,7 @@ class TenantController extends Controller
     public function updateLogo(Request $request, Tenant $tenant, TenantDatabaseManager $databases)
     {
         $logoRules = [
-            'required',
+            'nullable',
             'file',
             'mimetypes:image/png,image/jpeg,image/webp',
             'max:5120',
@@ -197,6 +198,9 @@ class TenantController extends Controller
         ];
 
         foreach ($filePrefixes as $field => $prefix) {
+            if (!$request->hasFile($field)) {
+                continue;
+            }
             $file = $data[$field];
             $extension = [
                 'image/png' => 'png',
@@ -212,7 +216,9 @@ class TenantController extends Controller
         }
 
         try {
-            File::ensureDirectoryExists($absoluteDirectory, 0755, true);
+            if ($relativePaths) {
+                File::ensureDirectoryExists($absoluteDirectory, 0755, true);
+            }
             foreach ($relativePaths as $field => $relativePath) {
                 $data[$field]->move($absoluteDirectory, basename($relativePath));
             }
@@ -230,24 +236,31 @@ class TenantController extends Controller
                 $existing = DB::connection($connection)
                     ->table('brand_settings')
                     ->where('tenant', $brandingKey)
+                    ->lockForUpdate()
                     ->first();
 
                 $extra = [];
                 if ($existing && isset($existing->extra)) {
                     $extra = json_decode((string) $existing->extra, true) ?: [];
                 }
-                $extra['mark_path'] = $relativePaths['login_logo'];
-                $extra['login_logo_path'] = $relativePaths['login_logo'];
-                $extra['sidebar_mark_path'] = $relativePaths['sidebar_logo'];
+                if (isset($relativePaths['login_logo'])) {
+                    $extra['mark_path'] = $relativePaths['login_logo'];
+                    $extra['login_logo_path'] = $relativePaths['login_logo'];
+                }
+                if (isset($relativePaths['sidebar_logo'])) {
+                    $extra['sidebar_mark_path'] = $relativePaths['sidebar_logo'];
+                }
                 $extra['login_logo_force_white'] = $forceWhite['login_logo'];
                 $extra['sidebar_logo_force_white'] = $forceWhite['sidebar_logo'];
 
                 $values = [
                     'name' => $tenant->name,
-                    'logo_path' => $relativePaths['login_logo'],
                     'extra' => json_encode($extra, JSON_UNESCAPED_SLASHES),
                     'updated_at' => now(),
                 ];
+                if (isset($relativePaths['login_logo'])) {
+                    $values['logo_path'] = $relativePaths['login_logo'];
+                }
                 if (!$existing) {
                     $values['created_at'] = now();
                 }
@@ -260,9 +273,13 @@ class TenantController extends Controller
             });
 
             $registryBranding = is_array($tenant->branding) ? $tenant->branding : [];
-            $registryBranding['logo_path'] = $relativePaths['login_logo'];
-            $registryBranding['login_logo_path'] = $relativePaths['login_logo'];
-            $registryBranding['sidebar_mark_path'] = $relativePaths['sidebar_logo'];
+            if (isset($relativePaths['login_logo'])) {
+                $registryBranding['logo_path'] = $relativePaths['login_logo'];
+                $registryBranding['login_logo_path'] = $relativePaths['login_logo'];
+            }
+            if (isset($relativePaths['sidebar_logo'])) {
+                $registryBranding['sidebar_mark_path'] = $relativePaths['sidebar_logo'];
+            }
             $registryBranding['login_logo_force_white'] = $forceWhite['login_logo'];
             $registryBranding['sidebar_logo_force_white'] = $forceWhite['sidebar_logo'];
             $registryBranding['updated_at'] = now()->toIso8601String();
@@ -273,8 +290,8 @@ class TenantController extends Controller
                 'status' => 'success',
                 'message' => 'Tenant login and sidebar logos updated from platform administration.',
                 'payload' => [
-                    'login_logo_path' => $relativePaths['login_logo'],
-                    'sidebar_mark_path' => $relativePaths['sidebar_logo'],
+                    'login_logo_path' => $relativePaths['login_logo'] ?? null,
+                    'sidebar_mark_path' => $relativePaths['sidebar_logo'] ?? null,
                     'login_logo_force_white' => $forceWhite['login_logo'],
                     'sidebar_logo_force_white' => $forceWhite['sidebar_logo'],
                 ],
@@ -293,6 +310,33 @@ class TenantController extends Controller
         return redirect()
             ->route('system.tenants.logo.edit', $tenant)
             ->with('success', 'Tenant login and sidebar logos updated successfully.');
+    }
+
+    public function editColors(Tenant $tenant, TenantDatabaseManager $databases, TenantColorScheme $schemes)
+    {
+        try {
+            [$connection, $key] = $this->configureTenantConnection($tenant, $databases);
+            $scheme = $schemes->read($connection, $key);
+        } catch (\Throwable $exception) {
+            report($exception);
+            return redirect()->route('system.tenants.show', $tenant)
+                ->with('error', 'Unable to read tenant color settings.');
+        }
+        return view('system.tenants.colors', compact('tenant', 'scheme'));
+    }
+
+    public function updateColors(Request $request, Tenant $tenant, TenantDatabaseManager $databases, TenantColorScheme $schemes)
+    {
+        $data = $request->validate(TenantColorScheme::rules());
+        try {
+            [$connection, $key] = $this->configureTenantConnection($tenant, $databases);
+            $schemes->save($connection, $key, $tenant->name, $data);
+        } catch (\Throwable $exception) {
+            report($exception);
+            return back()->withInput()->with('error', 'Unable to save tenant colors. Check that its database supports branding settings.');
+        }
+        return redirect()->route('system.tenants.colors.edit', $tenant)
+            ->with('success', 'Tenant color scheme saved successfully.');
     }
 
     private function configureTenantConnection(Tenant $tenant, TenantDatabaseManager $databases): array

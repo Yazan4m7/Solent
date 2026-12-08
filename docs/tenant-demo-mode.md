@@ -5,9 +5,9 @@ that website. The selection is session-specific. The real account, permissions
 and branding stay on the real tenant connection; business queries and their
 relationships use `tenant_demo`. Sample mode is read-only.
 
-Administrators start with Demo Data on when they have not chosen a mode in their
-current session. An explicit Off choice is respected for that session. Employees
-continue to use real data by default; their permissions are unchanged.
+Administrators and employees start with real data when they have not chosen a
+mode in their current session. Administrators can explicitly enable Demo Data;
+their On or Off choice is respected for that session. Permissions are unchanged.
 
 ## Prepare samples
 

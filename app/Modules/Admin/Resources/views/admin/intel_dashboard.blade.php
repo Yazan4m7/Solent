@@ -1,3 +1,4 @@
+@push('theme-scopes') admin-admin-intel_dashboard @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Statement Of Account' ])
 
 
@@ -24,32 +25,7 @@
     <link rel="stylesheet" media="screen, print" href="{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/reactions/reactions.css">
     <link rel="stylesheet" media="screen, print" href="{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/fullcalendar/fullcalendar.bundle.css">
     <link rel="stylesheet" media="screen, print" href="{{ asset('assets') }}/css/intel-dashboard-css/miscellaneous/jqvmap/jqvmap.bundle.css">
-<style>
-    td{background-color:white;}
-    .pageTitleContainer{
-        display:none;
-    }
-    .page-content-wrapper {
-        background-color:transparent;
-    }
-    #js-page-content{padding:0}
-    .white-content .nav-tabs>.nav-item>.nav-link.active {
-         border: 0px ;
-    }
-    .alert.alert-success {
-        background-color: #f7fdfc;
-    }
-    .progress {
-         height: 5px;
-         box-shadow: 0px 0px 0px 0px rgb(0 0 0);
-    }
-    .fc-day-top{
-        background-color:transparent;
-    }
-    .dropdown-toggle:after, .dropleft .dropdown-toggle:before {
-        content: none !important;
-    }
-</style>
+
 
 </head>
 <body class="mod-bg-1 ">
@@ -153,10 +129,7 @@
                     </div>
                 </div>
 
-                <div class="row" style="
-width: auto;
-padding: 0;
-background-color: transparent">
+                <div class="su-4cfd6e401d row" style="width: auto;padding: 0;">
                     <div class="col-lg-12">
                         <div id="panel-1" class="panel panel-locked" data-panel-lock="false" data-panel-close="false" data-panel-fullscreen="false" data-panel-collapsed="false" data-panel-color="false" data-panel-locked="false" data-panel-refresh="false" data-panel-reset="false">
                             <div class="panel-hdr">
@@ -329,7 +302,7 @@ background-color: transparent">
                                                 <div class="d-flex flex-row px-3 pt-3 pb-2">
                                                     <!-- profile photo : lazy loaded -->
                                                     <span class="status status-danger">
-                                                                <span class="profile-image rounded-circle d-inline-block" style="background-image:url('img/demo/avatars/avatar-j.png')"></span>
+                                                                <span class="su-63a3639fd9 profile-image rounded-circle d-inline-block" ></span>
                                                             </span>
                                                     <!-- profile photo end -->
                                                     <div class="ml-3">
@@ -376,7 +349,7 @@ background-color: transparent">
                                                 <div class="d-flex flex-row px-3 pt-3 pb-2">
                                                     <!-- profile photo : lazy loaded -->
                                                     <span class="status status-danger">
-                                                                <span class="profile-image rounded-circle d-inline-block" style="background-image:url('img/demo/avatars/avatar-admin.png')"></span>
+                                                                <span class="su-04ae0bf919 profile-image rounded-circle d-inline-block" ></span>
                                                             </span>
                                                     <!-- profile photo end -->
                                                     <div class="ml-3">
@@ -1364,7 +1337,6 @@ background-color: transparent">
             }
 
         }
-
 
 
         /*calendar */

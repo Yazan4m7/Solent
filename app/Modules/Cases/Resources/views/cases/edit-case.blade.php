@@ -1,6 +1,10 @@
+@push('theme-scopes') cases-cases-edit-case @endpush
 @extends('layouts.app' ,[ 'pageSlug' => "Edit Case"])
 
 @section('content')
+    @php
+        $shadeCodes = \App\Models\Shade::options();
+    @endphp
     @php
         $currencyLabel = (string) ($currencyContext['display'] ?? $currencyContext['code'] ?? 'JOD');
     @endphp
@@ -11,450 +15,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- alsolent Case Form Styling -->
-    <style>
-        /* ========================================
-           alsolent DENTAL LAB - CASE FORM STYLING
-           ======================================== */
 
-        :root {
-            --alsolent-primary: #6A94AF;
-            --alsolent-secondary: #1E4157;
-            --alsolent-accent: #043c4d;
-            --alsolent-light: #E1D9D5;
-            --alsolent-dark: #000C19;
-            --alsolent-gray: #9FA5AD;
-            --alsolent-success: #2dce89;
-            --alsolent-warning: #ff8d72;
-        }
 
-        /* Main Form Card */
-        .kt-form.card {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(106, 148, 175, 0.15);
-            border: none;
-            overflow: hidden;
-        }
-
-        /* Form Header Sections */
-        .kt-portlet__head {
-            background: linear-gradient(135deg, var(--alsolent-primary) 0%, var(--alsolent-secondary) 100%);
-            padding: 20px 30px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(106, 148, 175, 0.2);
-        }
-
-        .kt-portlet__head-title {
-            color: white !important;
-            font-weight: 600;
-            font-size: 1.2rem;
-            letter-spacing: 0.5px;
-        }
-
-        .kt-portlet__head i {
-            color: white;
-            margin-right: 12px;
-            font-size: 1.3rem;
-        }
-
-        /* Form Labels */
-        label, .kt-label {
-            color: var(--alsolent-secondary);
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Form Inputs */
-        .form-control,
-        .selectpicker,
-        select.form-control {
-            border: 2px solid #e1e8ed;
-            border-radius: 10px;
-            padding: 12px 16px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: white;
-        }
-
-        .form-control:focus,
-        .selectpicker:focus,
-        select.form-control:focus {
-            border-color: var(--alsolent-primary);
-            box-shadow: 0 0 0 3px rgba(106, 148, 175, 0.15);
-            outline: none;
-        }
-
-        /* Job Repeater Items */
-        .row-item {
-            background: linear-gradient(135deg, rgba(225, 217, 213, 0.3) 0%, rgba(255, 255, 255, 0.9) 100%);
-            border: 2px solid var(--alsolent-light) !important;
-            border-radius: 16px !important;
-            padding: 20px !important;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .row-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(106, 148, 175, 0.15);
-            border-color: var(--alsolent-primary) !important;
-        }
-
-        /* Unit Selection Button */
-        .slctUnitsBtn {
-            margin: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            background: linear-gradient(135deg, var(--alsolent-primary) 0%, var(--alsolent-secondary) 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            padding: 12px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(106, 148, 175, 0.3);
-        }
-
-        .slctUnitsBtn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(106, 148, 175, 0.4);
-            background: linear-gradient(135deg, var(--alsolent-secondary) 0%, var(--alsolent-accent) 100%);
-        }
-
-        .slctUnitsBtn:disabled {
-            background: #e1e8ed;
-            color: #9FA5AD;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        /* Add Job Button */
-        #addJobBtn {
-            background: linear-gradient(135deg, var(--alsolent-success) 0%, #20a86b 100%) !important;
-            border: none !important;
-            padding: 14px 28px !important;
-            border-radius: 10px !important;
-            color: white;
-            font-weight: 600;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(45, 206, 137, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        #addJobBtn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(45, 206, 137, 0.4);
-        }
-
-        /* Select Pickers */
-        .bootstrap-select .dropdown-toggle {
-            border: 2px solid #e1e8ed;
-            border-radius: 10px;
-            padding: 12px 16px;
-            background: white;
-        }
-
-        .bootstrap-select .dropdown-toggle:focus {
-            border-color: var(--alsolent-primary) !important;
-            box-shadow: 0 0 0 3px rgba(106, 148, 175, 0.15);
-        }
-
-        /* Green/Grey Background Classes */
-        .greenBG {
-            background-color: rgba(45, 206, 137, 0.1) !important;
-            border-color: var(--alsolent-success) !important;
-        }
-
-        .greyBG {
-            background-color: rgba(225, 217, 213, 0.3) !important;
-        }
-
-        /* Horizontal Rules */
-        hr {
-            border-top: 2px solid var(--alsolent-light);
-            margin: 25px 0;
-        }
-
-        /* Row Spacing */
-        .row {
-            margin-bottom: 15px;
-        }
-
-        .case-summary-row {
-            align-items: flex-start;
-            margin-bottom: 12px;
-        }
-
-        .case-summary-row > [class*="col-"] {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .case-summary-row > [class*="col-"] > .col-md-12,
-        .case-summary-row > [class*="col-"] > .col-md-6 {
-            width: 100%;
-            max-width: 100%;
-            flex: 0 0 100%;
-            padding-left: 0;
-            padding-right: 0;
-        }
-
-        .case-summary-row .form-control,
-        .case-summary-row select.form-control,
-        .case-summary-row .bootstrap-select,
-        .case-summary-row .bootstrap-select > .dropdown-toggle {
-            width: 100% !important;
-            margin: 0;
-        }
-
-        /* Modal Adjustments */
-        @media screen and (max-width: 991px) {
-            .modal-content .modal-footer button {
-                margin: 0;
-                width: auto;
-                white-space: break-spaces;
-            }
-        }
-
-        @media (min-width: 576px) {
-            .modal-dialog {
-                max-width: 400px;
-                margin: 1.75rem auto;
-            }
-        }
-
-        /* Stage and Implant Fields */
-        .stage, .implant, .abutment {
-            margin-top: 10px;
-            margin-bottom: 5px;
-        }
-
-        .implant, .abutment {
-            padding-left: 0px !important;
-        }
-
-        /* Image Styling */
-        img {
-            max-height: 100%;
-            max-width: 100%;
-            border-radius: 8px;
-        }
-
-        .checked {
-            filter: invert(26%) sepia(73%) saturate(492%) hue-rotate(133deg) brightness(94%) contrast(86%);
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        /* Sweet Alert Override */
-        body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) {
-            overflow-y: visible !important;
-        }
-
-        /* Submit/Action Buttons */
-        .btn-primary {
-            background: linear-gradient(135deg, var(--alsolent-primary) 0%, var(--alsolent-secondary) 100%);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 24px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(106, 148, 175, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(106, 148, 175, 0.4);
-            background: linear-gradient(135deg, var(--alsolent-secondary) 0%, var(--alsolent-accent) 100%);
-        }
-
-        /* Form Section Spacing */
-        .kt-form {
-            padding: 30px !important;
-        }
-
-        /* Input Group Inline */
-        .kt-form__group--inline {
-            margin-bottom: 15px;
-        }
-
-        /* Color Select Enhancement */
-        select#color option {
-            padding: 8px;
-        }
-
-        /* Secondary Buttons (Close, Cancel) */
-        .btn-secondary {
-            background: linear-gradient(135deg, var(--alsolent-gray) 0%, #8a9199 100%);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 24px;
-            font-weight: 600;
-            color: white;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(159, 165, 173, 0.3);
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(159, 165, 173, 0.4);
-            background: linear-gradient(135deg, #8a9199 0%, #6b717a 100%);
-            color: white;
-        }
-
-        /* Danger Buttons (Delete, Reset, Remove) */
-        .btn-danger,
-        .deleteBtn,
-        .deleteBtn2 {
-            background: linear-gradient(135deg, #fd5d93 0%, #e53e3e 100%);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 24px;
-            font-weight: 600;
-            color: white;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(253, 93, 147, 0.3);
-        }
-
-        .btn-danger:hover,
-        .deleteBtn:hover,
-        .deleteBtn2:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(253, 93, 147, 0.4);
-            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
-            color: white;
-        }
-
-        .btn-danger.btn-sm,
-        .deleteBtn.btn-sm,
-        .deleteBtn2.btn-sm {
-            padding: 6px 12px;
-            font-size: 0.875rem;
-        }
-
-        /* Delete Attachment Button */
-        .delete-attachment {
-            border-radius: 6px;
-        }
-
-        /* Extra Padding Class */
-        .extraPadding {
-            padding: 14px 32px !important;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Data Repeater Delete Buttons */
-        [data-repeater-delete] {
-            transition: all 0.3s ease;
-        }
-
-        [data-repeater-delete]:hover {
-            transform: scale(1.05);
-        }
-
-        /* Modal Buttons */
-        .modal-footer .btn {
-            min-width: 120px;
-        }
-
-        /* Submit Dialog Buttons */
-        #submitDialog,
-        #submitDialog2 {
-            min-width: 150px;
-        }
-
-        /* Form Action Buttons Container */
-        .form-actions {
-            display: flex;
-            gap: 15px;
-            justify-content: flex-end;
-            margin-top: 30px;
-            padding-top: 25px;
-            border-top: 2px solid var(--alsolent-light);
-        }
-
-        /* Image Upload Area Enhancement */
-        .image-upload-area {
-            border: 2px dashed var(--alsolent-primary);
-            border-radius: 12px;
-            padding: 25px;
-            background: rgba(106, 148, 175, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .image-upload-area:hover {
-            background: rgba(106, 148, 175, 0.1);
-            border-color: var(--alsolent-secondary);
-        }
-
-        /* Notes Section */
-        .notes-section {
-            background: rgba(225, 217, 213, 0.2);
-            border-left: 4px solid var(--alsolent-primary);
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        /* Tags Enhancement */
-        .select.selectpicker.greenBG {
-            transition: all 0.3s ease;
-        }
-
-        .select.selectpicker.greenBG:focus {
-            box-shadow: 0 0 0 3px rgba(45, 206, 137, 0.2);
-        }
-
-        /* Case ID Input Group */
-        input[name^="caseId"] {
-            border: 2px solid #e1e8ed;
-            text-align: center;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        input[name^="caseId"]:focus {
-            border-color: var(--alsolent-primary);
-            box-shadow: 0 0 0 3px rgba(106, 148, 175, 0.15);
-        }
-
-        /* Responsive Adjustments */
-        @media (max-width: 768px) {
-            .kt-form {
-                padding: 15px !important;
-            }
-
-            .row-item {
-                padding: 15px !important;
-            }
-
-            .kt-portlet__head {
-                padding: 15px 20px;
-            }
-
-            .form-actions {
-                flex-direction: column;
-            }
-
-            .form-actions .btn {
-                width: 100%;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="{{ asset('assets/css/solent-case-workflows.css') }}?v={{ filemtime(public_path('assets/css/solent-case-workflows.css')) }}" />
     @php
         $permissions = Cache::get('user'.Auth()->user()->id);
     @endphp
@@ -511,6 +73,7 @@
 
             </div>
 
+            @include('cases.partials.box-sticker-fields', ['fieldClass' => 'col-md-4'])
         </div>
 
             <br/>
@@ -561,7 +124,6 @@
         <hr>
 
 
-
         <!-- EXISITING JOBS REPEATER -->
 
         <div  id="kt_repeater_1" style="padding-left: 15px; padding-right: 15px">
@@ -586,12 +148,12 @@
 
                                 <div class="col-md-2 case-edit-job-field case-edit-job-field--units"> <div class="">
                                         <div class="kt-form__label">
-                                            <label class="kt-label m-label--single"></label>
+                                            <label class="kt-label m-label--single">Units:</label>
                                         </div>
                                         <input type="hidden" name="r" id="repeaterID" class="repeaterName"  />
 
                                         <input type="hidden"  name="units{{$job->id}}" id="units" class="hiddenUnitsInput" value="{{$job->unit_num}}" />
-                                        <button {{$job->jobType->id == 6 ? 'disabled' : ''}} type="button" class="btn btn-secondary slctUnitsBtn"  data-toggle="modal" data-target="#unitsDialog" name="openDialogBtn{{$job->id}}" onclick="preOpenDialog(this,{{$job->id}})">
+                                        <button {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} type="button" class="btn btn-secondary slctUnitsBtn"  data-toggle="modal" data-target="#unitsDialog" name="openDialogBtn{{$job->id}}" onclick="preOpenDialog(this,{{$job->id}})">
                                             {{$job->unit_num}}
                                         </button>
 
@@ -604,14 +166,14 @@
                                         </div>
                                         <div class="kt-form__control">
 
-                                            <select {{$job->jobType->id == 6 ? 'disabled' : ''}} class="form-control" id="jobType" name="jobType{{$job->id}}" onchange="jobTypeChanged(this,{{$job->id}})">
+                                            <select {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} class="form-control" id="jobType" name="jobType{{$job->id}}" onchange="jobTypeChanged(this,{{$job->id}})">
 
                                                 @foreach($types as $type)
                                                     <option value="{{$type->id}}" {{$type->id == $job->type ? 'selected' : ''}}>{{$type->name}}</option>
                                                 @endforeach
                                             </select>
-                                            @if($job->jobType->id == 6)
-                                                <input type="hidden"  name="jobType{{$job->id}}" value="{{$job->jobType->id}}">
+                                            @if(data_get($job, 'jobType.id', 0) == 6)
+                                                <input type="hidden"  name="jobType{{$job->id}}" value="{{data_get($job, 'jobType.id', 0)}}">
                                             @endif
                                         </div>
 
@@ -622,7 +184,7 @@
                                             <label>Material:</label>
                                         </div>
                                         <div class="kt-form__control">
-                                            <select {{$job->jobType->id == 6 ? 'disabled' : ''}} class="form-control" id="material_id" name="material_id{{$job->id}}">
+                                            <select {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} class="form-control" id="material_id" name="material_id{{$job->id}}">
 
                                                 @foreach($materials as $m)
                                                     <option value="{{$m->id}}" {{$job->material_id == $m->id ? 'selected' : ''}}>
@@ -630,8 +192,8 @@
                                                     </option>
                                                 @endforeach
                                             </select>
-                                            @if($job->jobType->id == 6)
-                                                <input type="hidden"  name="material_id{{$job->id}}" value="{{$job->material->id}}">
+                                            @if(data_get($job, 'jobType.id', 0) == 6)
+                                                <input type="hidden"  name="material_id{{$job->id}}" value="{{$job->material_id}}">
                                             @endif
                                         </div>
 
@@ -642,30 +204,10 @@
                                             <label>Color:</label>
                                         </div>
                                         <div class="kt-form__control">
-                                            <select {{$job->jobType->id == 6 ? 'disabled' : ''}} class="form-control" id="color" name="color{{$job->id}}">
-                                                <option value="0" {{$job->color == '0' ? 'selected' : ''}}>None</option>
-                                                <option value="A1" {{$job->color == 'A1' ? 'selected' : ''}}>A1</option>
-                                                <option value="A2" {{$job->color == 'A2' ? 'selected' : ''}}>A2</option>
-                                                <option value="A3" {{$job->color == 'A3' ? 'selected' : ''}}>A3</option>
-                                                <option value="A3.5" {{$job->color == 'A3.5' ? 'selected' : ''}}>A3.5</option>
-                                                <option value="A4" {{$job->color == 'A4' ? 'selected' : ''}}>A4</option>
-                                                <option value="B1" {{$job->color == 'B1' ? 'selected' : ''}}>B1</option>
-                                                <option value="B2" {{$job->color == 'B2' ? 'selected' : ''}}>B2</option>
-                                                <option value="B3" {{$job->color == 'B3' ? 'selected' : ''}}>B3</option>
-                                                <option value="B4" {{$job->color == 'B4' ? 'selected' : ''}}>B4</option>
-                                                <option value="C1" {{$job->color == 'C1' ? 'selected' : ''}}>C1</option>
-                                                <option value="C2" {{$job->color == 'C2' ? 'selected' : ''}}>C2</option>
-                                                <option value="C3" {{$job->color == 'C3' ? 'selected' : ''}}>C3</option>
-                                                <option value="C4" {{$job->color == 'C4' ? 'selected' : ''}}>C4</option>
-                                                <option value="D2" {{$job->color == 'D2' ? 'selected' : ''}}>D2</option>
-                                                <option value="D3" {{$job->color == 'D3' ? 'selected' : ''}}>D3</option>
-                                                <option value="D4" {{$job->color == 'D4' ? 'selected' : ''}}>D4</option>
-                                                <option value="BL1" {{$job->color == 'BL1' ? 'selected' : ''}}>BL1</option>
-                                                <option value="BL2" {{$job->color == 'BL2' ? 'selected' : ''}}>BL2</option>
-                                                <option value="BL3" {{$job->color == 'BL3' ? 'selected' : ''}}>BL3</option>
-                                                <option value="BL4" {{$job->color == 'BL4' ? 'selected' : ''}}>BL4</option>
+                                            <select {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} class="form-control" id="color" name="color{{$job->id}}">
+                                                @include('cases.partials.shade-options', ['selectedShade' => $job->color])
                                             </select>
-                                            @if($job->jobType->id == 6)
+                                            @if(data_get($job, 'jobType.id', 0) == 6)
                                                 <input type="hidden"  name="color{{$job->id}}" value="{{$job->color}}">
                                             @endif
                                         </div>
@@ -678,15 +220,22 @@
                                             <label>Style:</label>
                                         </div>
                                         <div class="kt-radio-inline case-edit-style-options">
+                                            <input {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} type="radio" name="style{{$job->id}}" value="None" hidden tabindex="-1" aria-hidden="true" />
+                                            @if(filled($job->style) && !in_array($job->style, ['Single', 'Bridge', 'None'], true))
+                                                <label class="kt-radio case-edit-style-option">
+                                                    <input {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} type="radio" name="style{{$job->id}}" value="{{$job->style}}" checked /> {{$job->style}}
+                                                    <span></span>
+                                                </label>
+                                            @endif
                                             <label class="kt-radio case-edit-style-option">
-                                                <input {{$job->jobType->id == 6 ? 'disabled' : ''}} type="radio" class="bridge" name="style{{$job->id}}" value="Bridge" {{$job->style == "Bridge" ? 'checked' : '' }} /> Bridge
+                                                <input {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} type="radio" class="bridge" name="style{{$job->id}}" value="Bridge" {{$job->style == "Bridge" ? 'checked' : '' }} /> Bridge
                                                 <span></span>
                                             </label>
                                             <label class="kt-radio case-edit-style-option">
-                                                <input {{$job->jobType->id == 6 ? 'disabled' : ''}} type="radio" class="single" {{$job->style == "Single" ? 'checked' : '' }} name="style{{$job->id}}"  value="Single" /> Single
+                                                <input {{data_get($job, 'jobType.id', 0) == 6 ? 'disabled' : ''}} type="radio" class="single" {{$job->style == "Single" ? 'checked' : '' }} name="style{{$job->id}}"  value="Single" /> Single
                                                 <span></span>
                                             </label>
-                                            @if($job->jobType->id == 6)
+                                            @if(data_get($job, 'jobType.id', 0) == 6)
                                                 <input type="hidden"   name="style{{$job->id}}" value="{{$job->style}}">
                                             @endif
                                         </div>
@@ -794,27 +343,7 @@
                                         </div>
                                         <div class="kt-form__control">
                                             <select class="form-control" id="color" name="color">
-                                                <option value="0" selected>None</option>
-                                                <option value="A1">A1</option>
-                                                <option value="A2">A2</option>
-                                                <option value="A3">A3</option>
-                                                <option value="A3.5">A3.5</option>
-                                                <option value="A4">A4</option>
-                                                <option value="B1">B1</option>
-                                                <option value="B2">B2</option>
-                                                <option value="B3">B3</option>
-                                                <option value="B4">B4</option>
-                                                <option value="C1">C1</option>
-                                                <option value="C2">C2</option>
-                                                <option value="C3">C3</option>
-                                                <option value="C4">C4</option>
-                                                <option value="D2">D2</option>
-                                                <option value="D3">D3</option>
-                                                <option value="D4">D4</option>
-                                                <option value="BL1">BL1</option>
-                                                <option value="BL2">BL2</option>
-                                                <option value="BL3">BL3</option>
-                                                <option value="BL4">BL4</option>
+                                                @include('cases.partials.shade-options')
                                             </select>
                                         </div>
 
@@ -826,6 +355,7 @@
                                             <label>Style:</label>
                                         </div>
                                         <div class="kt-radio-inline case-edit-style-options">
+                                            <input type="radio" name="style" value="None" hidden tabindex="-1" aria-hidden="true" />
                                             <label class="kt-radio case-edit-style-option">
                                                 <input type="radio" class="single" checked="checked"
                                                        name="style" value="Single"> Single
@@ -848,8 +378,8 @@
 
                                         <div class="kt-form__control">
                                             <button data-repeater-delete class="btn deleteBtn btn-sm case-edit-delete-job"
-                                                    type="button" value="Delete" style=""><i
-                                                        class="fa fa-trash " style=""></i></span>
+                                                    type="button" value="Delete" aria-label="Delete new job"><i
+                                                        class="fa fa-trash" aria-hidden="true"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -861,7 +391,7 @@
                                     <div class="abutments-repeater abutmentsRepeater">
                                         <div data-repeater-list="abutments" class="dataRepeaterList">
                                             <div data-repeater-item class="abutmentsRow">
-                                                <div class="row" style="align-items: flex-end;margin: 10px 0px;border: 1px solid #e14eca;border-radius: 0.5rem; padding: 10px 10px;">
+                                                <div class="su-a72569ccca row" style="align-items: flex-end;margin: 10px 0px;padding: 10px 10px;">
                                                     <div class="col-md-3">
                                                         <label class="kt-label m-label--single">Abt./Implant Units:</label>
                                                         <select class="select abutmentsUnitsPicker greyBG purpleBorder" name="abutmentUnits[]" multiple
@@ -911,7 +441,7 @@
 
                                         </div>
                                         <a href="javascript:" data-repeater-create="" class="btn btn-success btn-sm" id="addJobBtn2"  onClick = "addAbutmentJob(this)">
-                                            <i class="fa fa-plus-square" style="color:white"></i> Add Abutment
+                                            <i class="su-0a43e56ae2 fa fa-plus-square" ></i> Add Abutment
                                         </a>
 
                                     </div>
@@ -924,7 +454,7 @@
 
             </div>
             <a href="javascript:" data-repeater-create="" class="btn btn-success btn-sm" id="addJobBtn">
-                <i class="fa fa-plus-square" style="color:white"></i> Add
+                <i class="su-0a43e56ae2 fa fa-plus-square" ></i> Add
             </a>
             <div class="verticalSpacing"></div>
             <!-- DISCOUNTS SECTION -->
@@ -932,7 +462,7 @@
                 <div class="kt-portlet__head">
                     <div class="kt-portlet__head-label">
                         <h5 class="kt-portlet__head-title">
-                            <i class="fa-regular fa-circle-down" style="height:3%"></i> Discount
+                            <i class="fa-regular fa-circle-down" style="height:1em;width:1em"></i> Discount
                         </h5>
                     </div>
                 </div>
@@ -954,7 +484,7 @@
                 <br>
                 <div class="form-group form-group row discountPortion" style="{{$discountExists ? '' : 'display:none'}}" >
                     <div class="col-md-3 col-xs-6">
-                        <input class="form-control" type="number" name="discount_amount"
+                        <input dir="ltr" class="form-control" type="number" name="discount_amount"
                                placeholder="Amount ({{ $currencyLabel }})" value="{{$discountExists ? $case->discount->discount : ""}}"/>
                         <small>{{ $currencyLabel }}</small>
                     </div>
@@ -1056,8 +586,8 @@
             <br>
             @if (config('site_vars.environment') == 'testing')
 
-                <div class="col-md-3"
-                     style="border: 1px solid red;padding:10px;border-radius: 10px;margin:5px">
+                <div class="su-7ca187ed67 col-md-3"
+                     style="padding:10px;margin:5px;">
                     <div class="kt-form__actions"><label for="sendTo">Testing helpers:</label><br>
                         <div class="btn-group show" role="group">
                             <select class="form-control" id="stageToSendTo" name="stageToSendTo">
@@ -1066,7 +596,7 @@
                                 <option value="6">Finishing</option>
                                 <option value="7">QC</option>
                                 <option value="8">Delivery</option>
-                                <option value="10" style="color:green">Completed</option>
+                                <option value="10"  class="su-9cdf81d40c">Completed</option>
                             </select>
 
                         </div>
@@ -1175,7 +705,7 @@
                             $leftPadding=70;
                         @endphp
                         <div class="main-body" style="padding-top: 50px;width:200px;height:500px">
-                            <h2 style="padding-left:300%" id="teethSelectedH2"></h2>
+
 
                             <img class="teeth" alt="38" src="/assets/teethPics/v2/38.png" height={{$imageSizeL+1}}px
                                  style="  position: absolute; top:326px;left: 309px;">
@@ -1333,7 +863,7 @@
                             $leftPadding=70;
                         @endphp
                         <div class="main-body" style="padding-top: 50px;width:200px;height:500px">
-                            <h2 style="padding-left:300%" id="teethSelectedH2"></h2>
+
 
                             <img class="teeth2" alt="38" src="/assets/teethPics/v2/38.png" height={{$imageSizeL+1}}px
                                  style="  position: absolute; top:326px;left: 309px;">
@@ -1418,9 +948,6 @@
                 <div class="modal-body">
 
 
-
-
-
                 </div>
                 <div class="modal-footer" name ="model-footer">
 
@@ -1430,8 +957,6 @@
             </div>
         </div>
     </div>
-
-
 
 
 @endsection
@@ -1461,14 +986,14 @@
                             reader.onload = function(e) {
                                 const imagePreview = `
                                     <div class="col-md-3 col-sm-4 mb-3">
-                                        <div class="file-preview-item" style="border: 1px solid #ddd; padding: 10px; border-radius: 5px; position: relative; background: #f8f9fa;">
-                                            <img src="${e.target.result}" style="width: 100%; height: 80px; object-fit: cover; border-radius: 3px;">
-                                            <div class="file-info" style="margin-top: 5px; font-size: 11px;">
+                                        <div class="su-5b094f0de0 file-preview-item" style="padding: 10px;position: relative;">
+                                            <img src="${e.target.result}" style="width: 100%;height: 80px;object-fit: cover;" class="su-2fa11aa8a2">
+                                            <div class="su-a114530036 file-info" style="margin-top: 5px;">
                                                 <div title="${file.name}">${fileName}</div>
                                                 <div class="text-muted">${fileSize}</div>
                                             </div>
-                                            <button type="button" class="btn btn-danger btn-sm remove-new-file" data-index="${index}"
-                                                    style="position: absolute; top: 5px; right: 5px; padding: 2px 6px; font-size: 10px;">
+                                            <button type="button" class="su-4355508a69 btn btn-danger btn-sm remove-new-file" data-index="${index}"
+                                                    style="position: absolute;top: 5px;right: 5px;padding: 2px 6px;">
                                                 <i class="fa fa-times"></i>
                                             </button>
                                         </div>
@@ -1480,14 +1005,14 @@
                         } else {
                             const filePreview = `
                                 <div class="col-md-3 col-sm-4 mb-3">
-                                    <div class="file-preview-item" style="border: 1px solid #ddd; padding: 10px; border-radius: 5px; position: relative; background: #f8f9fa; text-align: center;">
-                                        <i class="fa fa-file" style="font-size: 40px; color: #6c757d;"></i>
-                                        <div class="file-info" style="margin-top: 5px; font-size: 11px;">
+                                    <div class="su-b970931ca6 file-preview-item" style="padding: 10px;position: relative;">
+                                        <i class="su-c343ab37c0 fa fa-file" ></i>
+                                        <div class="su-a114530036 file-info" style="margin-top: 5px;">
                                             <div title="${file.name}">${fileName}</div>
                                             <div class="text-muted">${fileSize}</div>
                                         </div>
-                                        <button type="button" class="btn btn-danger btn-sm remove-new-file" data-index="${index}"
-                                                style="position: absolute; top: 5px; right: 5px; padding: 2px 6px; font-size: 10px;">
+                                        <button type="button" class="su-4355508a69 btn btn-danger btn-sm remove-new-file" data-index="${index}"
+                                                style="position: absolute;top: 5px;right: 5px;padding: 2px 6px;">
                                             <i class="fa fa-times"></i>
                                         </button>
                                     </div>
@@ -1549,7 +1074,6 @@
     </script>
 
 
-
     <script>
         $(document).ready(function () {
             $('#lightgallery').lightGallery();
@@ -1590,15 +1114,27 @@
         var repeaterName = ""; // should be something like 'repeat[xx]'
         var jobId =0;
 
+        function refreshEditMaterialOptions(materialBox, relations, materials) {
+            var selected = materialBox.val();
+            materialBox.empty();
+            relations.forEach(function (relation) {
+                var material = materials.find(function (item) {
+                    return String(item.id) === String(relation.material_id);
+                });
+                if (material) materialBox.append($('<option>').val(material.id).text(material.name));
+            });
+            if (!materialBox.children().length) materialBox.append($('<option>').val('').text('No compatible materials'));
+            if (materialBox.children().toArray().some(function (option) { return option.value === String(selected); })) {
+                materialBox.val(selected);
+            }
+            materialBox.prop('required', true);
+        }
+
         function jobTypeChanged(jobTypeDD,jobId){
-            if(repeaterName == "")
-            {
+            jobTypeDD = $(jobTypeDD)[0];
+            if (!jobTypeDD) return;
+            jobId = jobId || $(jobTypeDD).closest('.case-edit-job-block').find('input[name$="[job_id]"]').val();
             setRepeaterNameByJobTypeDD(jobTypeDD,jobId);
-            console.log("Setting repeater name");
-            }
-            if(jobId == 0){
-                jobId =  $("[name='" + repeaterName + "[abutment"+jobId+"]']");
-            }
 
             var jobTypes = {!! json_encode($types->toArray()) !!};
             var materials = {!! json_encode($materials->toArray()) !!};
@@ -1608,12 +1144,7 @@
             var materialBox = $("[name='"+repeaterName  +"[material_id"+jobId+"]']");
             var jobTypeSelectedId = $(jobTypeDD).val();
             var jobTypeMaterials = materialJobTypeRelations.filter(element => element.jobtype_id == jobTypeSelectedId);
-            materialBox.empty();
-            $.each(jobTypeMaterials, function(key, value) {
-                materialBox.append($("<option></option>")
-                    .attr("value", value.material_id)
-                    .text( materials.find(x => x.id === value.material_id).name));
-            });
+            refreshEditMaterialOptions(materialBox, jobTypeMaterials, materials);
             console.log("Exisiting job type changed " + abutmentBox.attr('name') + "Selector : " + "[name='" + repeaterName + "[abutment"+jobId+"]']");
             if($(jobTypeDD).find(":selected").val() == 6 ){
                 abutmentBox.parent().parent().parent().show();
@@ -1628,79 +1159,43 @@
         }
 
 
-        function submitDialogFun(Btn) {
-                var teethSelectedAsArr = $("[name='" + lstSelectedJobUNName + "']").val().split(',');
-                var jobTypeBoxName = repeaterName+ "[jobType"+jobId+"]";
-                var selectBtnName = repeaterName + "[openDialogBtn"+jobId+"]";
-                var jobTypeBox = $("[name='" + jobTypeBoxName + "']");
-
-                var jobTypes = {!! json_encode($types->toArray()) !!};
-                var colorsDDName = repeaterName+ "[color"+jobId+"]";
-                var styleOptionsName = repeaterName  +"[style"+jobId+"]";
-                /* Updating dropdowns according to teeth selection
-                 * First if is for jaws, second is for teeth
-                 * @Yazan - Korvex
-                 */
-
-                if (jQuery.inArray("lower", teethSelectedAsArr) !== -1 || jQuery.inArray("upper", teethSelectedAsArr) !== -1) {
-                    // clear all options
-                    jobTypeBox.empty();
-                    // filter all job types to only jaws.
-                    var jawOnlyTypes = jobTypes.filter(element => element.teeth_or_jaw == 1);
-                    // fill up the options with the array above.
-                    $.each(jawOnlyTypes, function (key, value) {
-                        jobTypeBox.append($("<option></option>")
-                            .attr("value", value.id)
-                            .text(value.name));
-                    });
-                    // Notify Job type changed function to update materials with which box changed
-                    jobTypeChanged(jobTypeBox);
-                    $("[name='"+colorsDDName+"']").parent().parent().parent().hide();
-
-                    // set style to none (prevent back-end errors) and hide it
-                    $("[name='"+styleOptionsName+"']").val('None');
-                    $("[name='"+styleOptionsName+"']").parent().parent().parent().hide();
-
-
-                }
-
-                // No jaws selected
-                else {
-                    jobTypeBox.empty();
-                    const jawOnlyTypes = jobTypes.filter(element => element.teeth_or_jaw == 0
-                )
-                    ;
-                    $.each(jawOnlyTypes, function (key, value) {
-                        jobTypeBox.append($("<option></option>")
-                            .attr("value", value.id)
-                            .text(value.name));
-                    });
-
-                    // Notify Job type changed function to update materials with which box changed
-                    $("[name='"+styleOptionsName+"']").parent().parent().parent().show();
-                    $("[name='"+colorsDDName+"']").parent().parent().parent().show();
-                    if(teethSelectedAsArr.length >1)
-                        $("[name='"+styleOptionsName+"'][value='Bridge']").prop("checked",true);
-                    else
-                        $("[name='"+styleOptionsName+"'][value='Single']").prop("checked",true);
-
-                    jobTypeChanged(jobTypeBox);
-
-                }
-
-                // Change button label with selected teeth
-                if (teethSelectedAsArr.length > 0)
-                    $("[name='" + selectBtnName + "']").html(teethSelectedAsArr.join(","));
-                else
-                    $("[name='" + selectBtnName + "']").html("Select Units");
-
-
-                $("[name='" + colorsDDName + "']").val($("[name='" + colorsDDName + "'] option:first").val());
-                // close dialog
-                $(".modal").modal('hide');
-
+        function saveEditUnitSelection(isNew) {
+            var units = (isNew ? teethSelected2 : teethSelected).slice();
+            var inputName = isNew ? lstSelectedJobUNName2 : lstSelectedJobUNName;
+            var unitsInput = $("[name='" + inputName + "']");
+            var row = unitsInput.closest('.case-edit-job-block');
+            var suffix = isNew ? '' : row.find('input[name$="[job_id]"]').val();
+            var typeBox = row.find('select[name$="[jobType' + suffix + ']"]');
+            var oldType = typeBox.val();
+            var jaw = units.includes('upper') || units.includes('lower');
+            var types = {!! json_encode($types->toArray()) !!};
+            var allowed = types.filter(function (type) { return Number(type.teeth_or_jaw) === (jaw ? 1 : 0); });
+            if (!units.length || !allowed.length) {
+                Swal.fire('Select units', 'Choose teeth or a jaw with an available job type.', 'warning');
+                return;
             }
+            typeBox.empty();
+            allowed.forEach(function (type) { typeBox.append($('<option>').val(type.id).text(type.name)); });
+            if (allowed.some(function (type) { return String(type.id) === String(oldType); })) typeBox.val(oldType);
+            unitsInput.val(units.join(','));
+            if (isNew) jobTypeChanged2(typeBox); else jobTypeChanged(typeBox, suffix);
+            var color = row.find('select[name$="[color' + suffix + ']"]');
+            color.closest('.case-edit-job-field').toggle(!jaw);
+            var styles = row.find('input[type="radio"][name$="[style' + suffix + ']"]');
+            var selectedStyle = styles.filter(':checked').val();
+            if (jaw) {
+                styles.filter('[value="None"]').prop('checked', true);
+            } else if (!selectedStyle || ['Single', 'Bridge', 'None'].includes(selectedStyle)) {
+                styles.filter('[value="' + (units.length > 1 ? 'Bridge' : 'Single') + '"]').prop('checked', true);
+            }
+            styles.closest('.case-edit-job-field').toggle(!jaw);
+            row.find('.slctUnitsBtn').text(units.join(', '));
+            $(isNew ? '#unitsDialog2' : '#unitsDialog').modal('hide');
+        }
 
+        function submitDialogFun(Btn) {
+            saveEditUnitSelection(false);
+        }
 
         $(".teeth").click(function() {
 
@@ -1741,7 +1236,6 @@
 
             //console.log("Updating units input : "  + teethSelected);
 
-            $("[name='"+lstSelectedJobUNName+"']").val(teethSelected);
         });
 
 
@@ -1755,8 +1249,6 @@
                 if (index > -1) {
                     teethSelected.splice(index, 1);
                 }
-                var unitNumsBox = $("[id=units]:last").attr("name");
-                $("[name='"+unitNumsBox+"']").val(teethSelected);
 
             } else {
 
@@ -1779,24 +1271,13 @@
                 teethSelected.push(jaw);
             }
 
-            $("[name='"+lstSelectedJobUNName+"']").val(teethSelected);
         });
 
         function preOpenDialog(element,unitNum) {
             jobId = unitNum;
-            var lengthOfJobId =  jobId.toString().length;
-            var lengthOfBtnName = parseInt(element.name.length) + parseInt(lengthOfJobId);
-
-            if (parseInt(element.name.length)  == 24 + parseInt(lengthOfJobId) ) {
-                lstSelectedJobUNName = element.name.substr(0, 9) + "[units" +unitNum+ "]";
-                repeaterName = element.name.substr(0, 9);
-            }
-            else {
-                console.log("repeater reached 2 digits");
-                repeaterName = element.name.substr(0, 10);
-                lstSelectedJobUNName = element.name.substr(0, 10) + "[units" +unitNum+ "]";
-                console.log(lengthOfJobId);
-            }
+            var unitsInput = $(element).closest('.case-edit-job-block').find('.hiddenUnitsInput').first();
+            lstSelectedJobUNName = unitsInput.attr('name');
+            repeaterName = lstSelectedJobUNName.substring(0, lstSelectedJobUNName.lastIndexOf('['));
             var selector = "[name='"+ lstSelectedJobUNName+"']";
             var currentJobUnits = $(selector);
             // console.log("Current job units box name :" + element.name.substr(0,9) +  "[units]");
@@ -1834,17 +1315,8 @@
 
 
         function setRepeaterNameByJobTypeDD(element,jobId){
-            var lengthOfJobId =  jobId.toString().length;
-            if (parseInt(element.name.length)  == 18 + parseInt(lengthOfJobId) ) {
-                lstSelectedJobUNName = element.name.substr(0, 9) + "[units" +jobId+ "]";
-                repeaterName = element.name.substr(0, 9);
-            }
-            else {
-                console.log("Existing repeater reached 2 digits");
-                repeaterName = element.name.substr(0, 10);
-                lstSelectedJobUNName = element.name.substr(0, 10) + "[units" +jobId+ "]";
-                console.log(lengthOfJobId);
-            }
+            repeaterName = element.name.substring(0, element.name.lastIndexOf('['));
+            lstSelectedJobUNName = repeaterName + '[units' + jobId + ']';
         }
 
         function showAbutImpBoxes(){
@@ -2005,6 +1477,8 @@
         }
         function jobTypeChanged2(jobTypeDD){
             var thisRowRepeaterName = $(jobTypeDD).attr("name").replace('[jobType]','');
+            repeaterName2 = thisRowRepeaterName;
+            lstSelectedJobUNName2 = repeaterName2 + '[units]';
             var jobTypes = {!! json_encode($types->toArray()) !!};
             var materials = {!! json_encode($materials->toArray()) !!};
             var materialJobTypeRelations = {!! json_encode($jobTypeMaterials->toArray()) !!};
@@ -2014,12 +1488,7 @@
             var jobTypeSelectedId = $(jobTypeDD).val();
             var jobTypeMaterials = materialJobTypeRelations.filter(element => element.jobtype_id == jobTypeSelectedId);
 
-            materialBox.empty();
-            $.each(jobTypeMaterials, function(key, value) {
-                materialBox.append($("<option></option>")
-                    .attr("value", value.material_id)
-                    .text( materials.find(x => x.id === value.material_id).name));
-            });
+            refreshEditMaterialOptions(materialBox, jobTypeMaterials, materials);
             var abutmentsArea =  $(jobTypeDD).parent().parent().parent().parent().parent().find(".abutmentsArea");
             var abutmentUnitsBox =  $(abutmentsArea).find(".abutmentsUnitsPicker");
             var currentlySelectedUnits = $(jobTypeDD).parent().parent().parent().parent().parent().find(".hiddenUnitsInput").val().split(',');
@@ -2050,75 +1519,8 @@
         }
 
         $("#submitDialog2").click(function() {
-
-            var teethSelectedAsArr = $("[name='"+lstSelectedJobUNName2+"']").val().split(',');
-            var jobTypeBoxName = repeaterName2 + "[jobType]";
-            var selectBtnName =  repeaterName2 + "[openDialogBtn]";
-
-            var jobTypeBox=  $("[name='"+jobTypeBoxName+"']");
-            var jobTypes = {!! json_encode($types->toArray()) !!};
-            var colorsDDName = repeaterName2  +"[color]";
-            var styleOptionsName = repeaterName2  +"[style]";
-            /* Updating dropdowns according to teeth selection
-             * First if is for jaws, second is for teeth
-             * @Yazan - Korvex
-             */
-            console.log("[name='" + repeaterName2 + "[abutment]']");
-            if (jQuery.inArray("lower",teethSelectedAsArr)  !== -1|| jQuery.inArray("upper",teethSelectedAsArr) !== -1) {
-                // clear all options
-                jobTypeBox.empty();
-                // filter all job types to only jaws.
-                var jawOnlyTypes = jobTypes.filter(element => element.teeth_or_jaw == 1);
-                // fill up the options with the array above.
-                $.each(jawOnlyTypes, function(key, value) {
-                    jobTypeBox.append($("<option></option>")
-                        .attr("value", value.id)
-                        .text(value.name));
-                });
-                // Notify Job type changed function to update materials with which box changed
-                jobTypeChanged2(jobTypeBox);
-                $("[name='"+colorsDDName+"']").parent().parent().parent().hide();
-
-                // set style to none (prevent back-end errors) and hide it
-                $("[name='"+styleOptionsName+"']").val('None');
-                $("[name='"+styleOptionsName+"']").parent().parent().parent().hide();
-
-            }
-
-            // No jaws selected
-            else{
-                jobTypeBox.empty();
-                const jawOnlyTypes = jobTypes.filter(element => element.teeth_or_jaw == 0);
-                $.each(jawOnlyTypes, function(key, value) {
-                    jobTypeBox.append($("<option></option>")
-                        .attr("value", value.id)
-                        .text(value.name));
-                });
-                if(teethSelectedAsArr.length >1)
-                    $("[name='"+styleOptionsName+"'][value='Bridge']").prop("checked",true);
-                else
-                    $("[name='"+styleOptionsName+"'][value='Single']").prop("checked",true);
-                // Notify Job type changed function to update materials with which box changed
-                jobTypeChanged2(jobTypeBox);
-                $("[name='"+colorsDDName+"']").val($("[name='"+colorsDDName+"'] option:first").val());
-                $("[name='"+colorsDDName+"']").parent().parent().parent().show();
-                $("[name='"+styleOptionsName+"']").parent().parent().parent().show();
-            }
-
-            // Change button label with selected teeth
-            if(teethSelectedAsArr.length >0)
-                $("[name='"+selectBtnName+"']").html(teethSelectedAsArr.join(","));
-            else
-                $("[name='"+selectBtnName+"']").html("Select Units");
-
-
-
-
-            // close dialog
-            $(".modal").modal('hide');
-
+            saveEditUnitSelection(true);
         });
-
 
         $(".teeth2").click(function() {
 
@@ -2159,7 +1561,6 @@
 
             //console.log("Updating units input : "  + teethSelected);
 
-            $("[name='"+lstSelectedJobUNName2+"']").val(teethSelected2);
         });
 
 
@@ -2173,8 +1574,6 @@
                 if (index > -1) {
                     teethSelected2.splice(index, 1);
                 }
-                var unitNumsBox = $("[id=units]:last").attr("name");
-                $("[name='"+unitNumsBox+"']").val(teethSelected2);
 
             } else {
 
@@ -2199,21 +1598,12 @@
 
             }
 
-            $("[name='"+lstSelectedJobUNName2+"']").val(teethSelected2);
         });
 
         function preOpenDialog2(element) {
-            // if repeater reached 2 digit or not
-            if (element.name.length == 24) {
-                lstSelectedJobUNName2 = element.name.substr(0, 9) + "[units]";
-                repeaterName2 = element.name.substr(0, 9);
-
-            }
-            else {
-                repeaterName2 = element.name.substr(0, 10);
-                lstSelectedJobUNName2 = element.name.substr(0, 10) + "[units]";
-            }
-            console.log("reapter name set : " + repeaterName2);
+            var unitsInput = $(element).closest('.case-edit-job-block').find('.hiddenUnitsInput').first();
+            lstSelectedJobUNName2 = unitsInput.attr('name');
+            repeaterName2 = lstSelectedJobUNName2.substring(0, lstSelectedJobUNName2.lastIndexOf('['));
             var currentJobUnits = $("[name='"+ lstSelectedJobUNName2+"']");
             // console.log("Current job units box name :" + element.name.substr(0,9) +  "[units]");
             if(typeof currentJobUnits !==  "undefined" && currentJobUnits.val()) {

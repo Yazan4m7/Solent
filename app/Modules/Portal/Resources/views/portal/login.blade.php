@@ -1,67 +1,185 @@
 @extends('layouts.portal')
 
+@php
+    $portalLocale = in_array(app()->getLocale(), ['ar', 'en'], true) ? app()->getLocale() : 'ar';
+    $portalIsRtl = $portalLocale === 'ar';
+    $partnersRoutePrefix = 'portal.';
+@endphp
+
+@push('styles')
+    <style>
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 0;
+            background: var(--portal-bg);
+        }
+
+        .login-stage {
+            width: min(640px, 100%);
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-panel {
+            padding: 38px 36px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .login-logo {
+            display: block;
+            width: min(224px, 70%);
+            height: 96px;
+            object-fit: contain;
+            margin:24px auto 21px;
+        }
+
+        .login-header h1 {
+            font-family:  'Inter', sans-serif;
+            margin: 0;
+            color: var(--portal-muted);
+            letter-spacing: 2px;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+        }
+
+        .login-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .login-panel,
+        .login-form {
+            direction: inherit;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: start;
+        }
+
+        .portal-input {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: var(--radius-control);
+            border: 1px solid var(--portal-line);
+            background: var(--portal-surface);
+            color: var(--portal-ink);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .portal-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-ring);
+        }
+
+        .portal-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--portal-muted);
+            justify-content: flex-start;
+        }
+
+        .portal-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border: 0;
+            border-radius: var(--radius-control);
+            background: var(--portal-primary);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-error {
+            padding: 12px 14px;
+            border-radius: var(--radius-control);
+            background: var(--danger-bg);
+            border: 1px solid var(--portal-line);
+            color: var(--portal-danger);
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 900px) {
+            .login-panel {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+@endpush
+
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Client Login') }}</div>
+    <div class="login-screen">
+        <div class="portal-wrap">
+            <div class="login-stage">
+                <section class="portal-card login-panel">
+                    <div class="login-header">
+                        <img src="{{ asset($brandingLogoPath ?? config('branding.defaults.logo_path')) }}" alt="{{ $brandingName ?? config('branding.defaults.name', 'Solent') }}" class="login-logo">
+                        <h1>{{ __('partners_portal.auth.sign_in_title') }}</h1>
+                    </div>
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('portal.login') }}">
+                    <form method="POST" action="{{ route($partnersRoutePrefix.'login.store') }}" class="login-form">
                         @csrf
+                        <input type="hidden" name="lang" value="{{ $portalLocale }}">
 
-                        <div class="form-group row">
-                            <label for="username" class="col-md-4 col-form-label text-md-right">{{ __('Username') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="username" type="text" class="form-control @error('username') is-invalid @enderror" name="username" value="{{ old('username') }}" required autocomplete="username" autofocus>
-
-                                @error('username')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                        @if ($errors->any())
+                            <div class="login-error">
+                                {{ $errors->first('phone') ?: $errors->first('password') }}
                             </div>
+                        @endif
+
+                        <div>
+                            <label for="phone" class="field-label">{{ __('partners_portal.auth.phone_number') }}</label>
+                            <input dir="ltr"
+                                id="phone"
+                                type="tel"
+                                inputmode="tel"
+                                name="phone"
+                                value="{{ old('phone') }}"
+                                class="portal-input"
+                                autocomplete="tel"
+                                placeholder="{{ __('partners_portal.auth.phone_placeholder') }}"
+                                required
+                            >
                         </div>
 
-                        <div class="form-group row">
-                            <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
+                        <div>
+                            <label for="password" class="field-label">{{ __('partners_portal.auth.password') }}</label>
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                class="portal-input"
+                                autocomplete="current-password"
+                                placeholder="{{ __('partners_portal.auth.password_placeholder') }}"
+                                required
+                            >
                         </div>
 
-                        <div class="form-group row">
-                            <div class="col-md-6 offset-md-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                        <label class="portal-check" for="remember">
+                            <input id="remember" type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                            {{ __('partners_portal.auth.keep_signed_in') }}
+                        </label>
 
-                                    <label class="form-check-label" for="remember">
-                                        {{ __('Remember Me') }}
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Login') }}
-                                </button>
-                            </div>
-                        </div>
+                        <button type="submit" class="portal-button">{{ __('partners_portal.auth.sign_in') }}</button>
                     </form>
-                </div>
+                </section>
             </div>
         </div>
     </div>
-</div>
 @endsection

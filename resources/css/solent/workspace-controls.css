@@ -1,0 +1,128 @@
+.solent-sidebar-brand-state { display: flex; align-items: center; gap: 6px; min-inline-size: 0; color: var(--text-2); font-size: 11px; }
+.solent-sidebar-brand-state bdi { color: var(--text-1); font-weight: 600; overflow-wrap: anywhere; }
+body.solent-theme .wrapper > .sidebar .korvion-sidebar-brand.solent-workspace-brand { background: var(--surface) !important; border: 1px solid var(--border); border-radius: var(--radius-inner); margin: 10px 8px 4px; padding: 9px 10px; }
+.solent-sidebar-controls { display: grid; gap: 5px; margin-block-end: 8px; }
+.solent-sidebar-controls button { display: flex; align-items: center; gap: 8px; padding: 5px 9px; text-align: start; min-block-size: 36px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--text-2); font: inherit; font-size: 12px; cursor: pointer; }
+.solent-sidebar-controls button:hover { background: var(--surface-inner); color: var(--text-1); }
+.solent-sidebar-controls kbd { margin-inline-start: auto; }
+.solent-shortcut { background: var(--surface-inner); border: 1px solid var(--border); border-radius: 5px; color: var(--text-2); padding: 2px 5px; font: inherit; font-size: 10px; line-height: 1.2; white-space: nowrap; unicode-bidi: isolate; }
+.solent-search-shortcut { flex: 0 0 auto; }
+body.solent-theme .solent-topbar-account .solent-account-menu {
+    inline-size: min(320px, calc(100vw - 24px));
+    inset-block: calc(100% + 5px) auto !important;
+    inset-inline: auto 0 !important;
+    transform: none !important;
+    margin: 0;
+    padding: 5px;
+    overflow-wrap: anywhere;
+}
+body.solent-theme :is(.solent-topbar-account, .solent-topbar-notifications, .solent-sidebar-account) .dropdown-menu {
+    transition: opacity var(--ui-transition);
+}
+body.solent-theme :is(.solent-topbar-account, .solent-topbar-notifications, .solent-sidebar-account) .dropdown-menu.show {
+    visibility: visible;
+    opacity: 1;
+}
+body.solent-theme .solent-account-menu .dropdown-item {
+    transition: background-color var(--ui-transition), color var(--ui-transition);
+}
+.solent-account-menu__identity { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 10px; border-block-end: 1px solid var(--border); }
+.solent-account-menu__identity small, .solent-account-menu__row small { display: block; color: var(--text-2); line-height: 1.4; font-size: 11px; }
+body.solent-theme .solent-account-menu .solent-account-menu__row { display: grid; grid-template-columns: 18px minmax(0, 1fr) 12px; gap: 8px; align-items: center; text-align: start; padding: 8px 10px; border-radius: var(--radius-control); white-space: normal; }
+.solent-account-menu__row > i, .solent-account-menu__chevron { color: var(--text-2); }
+.solent-account-menu__language { border-block: 1px solid var(--border); padding: 9px 10px; margin-block: 3px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.solent-language-segments { display: inline-flex; gap: 2px; border: 1px solid var(--border); border-radius: var(--radius-control); padding: 2px; background: var(--surface-inner); }
+.solent-language-segments .solent-language-switcher { min-block-size: 31px; padding: 3px 8px; border: 0; border-radius: 6px; background: transparent; }
+.solent-language-segments [aria-current="true"] { background: var(--primary-fill); color: var(--on-primary) !important; }
+body.solent-theme .solent-account-menu .solent-account-menu__logout { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-control); color: var(--danger) !important; }
+.solent-workspace-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 24px 0; padding: 12px 0 16px; border-block-start: 1px solid var(--border); color: var(--text-2); font-size: 12px; }
+body[data-theme-screens~="layouts-app"]:has(.solent-workspace-footer) > footer .copyright { display: none; }
+@media (max-width: 575.98px) {
+    .solent-search-shortcut { display: none; }
+    .solent-sidebar-controls button { min-block-size: 44px; }
+    .solent-workspace-footer { margin-inline: 14px; }
+}
+
+.solent-flash-stack {
+    position: fixed;
+    z-index: 1030;
+    inset-block-start: 70px;
+    inset-inline-end: var(--space-4);
+    inline-size: min(390px, calc(100% - 2 * var(--space-4)));
+    pointer-events: none;
+}
+body.solent-theme .alert.solent-flash {
+    display: grid;
+    grid-template-columns: 17px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: 4px;
+    padding-inline: 12px 4px;
+    border: 1px solid var(--tone-ink);
+    border-radius: var(--radius-inner);
+    background: var(--tone-bg);
+    color: var(--tone-ink);
+    box-shadow: var(--panel-shadow);
+    pointer-events: auto;
+    overflow-wrap: anywhere;
+}
+.solent-flash__close {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color var(--ui-transition);
+}
+.solent-flash__close:hover { background: var(--surface); }
+.solent-topbar-help[aria-current="page"] {
+    background: var(--surface-inner);
+}
+
+.solent-help-videos {
+    display: grid;
+    gap: 12px;
+    margin-block-start: 16px;
+}
+
+.solent-help-video {
+    min-inline-size: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+}
+
+.solent-help-video > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 52px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--text-1);
+    font-weight: 700;
+}
+
+.solent-help-video > summary::-webkit-details-marker { display: none; }
+.solent-help-video > summary:focus-visible { outline-offset: -4px; }
+.solent-help-video__chevron { margin-inline-start: auto; color: var(--text-2); }
+.solent-help-video[open] .solent-help-video__chevron { transform: rotate(180deg); }
+
+.solent-help-video__media {
+    padding: 0 clamp(8px, 2vw, 16px) clamp(8px, 2vw, 16px);
+}
+
+.solent-help-video__media video {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 960px;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    border-radius: var(--radius-inner);
+}

@@ -2,7 +2,6 @@
 
 @push('css')
     <link rel="stylesheet" href="{{ asset('assets/css/jquery.imagesloader.css') }}"/>
-    <link rel="stylesheet" href="{{ asset('assets/css/elegant-dashboard.css') }}"/>
     <style>
         .create-shell {
             background: linear-gradient(180deg, #f7f9fb 0%, #eef3f6 100%);
@@ -612,7 +611,7 @@
                     </label>
                     <div class="form-group form-group row discountPortion" style="display:none">
                         <div class="col-md-3 col-xs-6">
-                            <input class="form-control" type="number" name="discount_amount"
+                            <input dir="ltr" class="form-control" type="number" name="discount_amount"
                                    placeholder="Amount ({{ $currencyLabel }})"/>
                             <small>{{ $currencyLabel }}</small>
                         </div>

@@ -53,7 +53,7 @@
 
                     <div class="material-field">
                         <label class="material-field-label" for="price">Price ({{ $currencyLabel }})</label>
-                        <input class="material-input" id="price" type="number" name="price" value="{{ old('price') }}" required min="0" step="0.01" placeholder="{{ trans('ui.dom')['Price'] ?? 'Price' }} ({{ $currencyLabel }})" aria-describedby="material-price-help">
+                        <input dir="ltr" class="material-input" id="price" type="number" name="price" value="{{ old('price') }}" required min="0" step="0.01" placeholder="{{ trans('ui.dom')['Price'] ?? 'Price' }} ({{ $currencyLabel }})" aria-describedby="material-price-help">
                         <div class="material-help-text" id="material-price-help">Price per unit in {{ $currencyLabel }}</div>
                         @error('price')
                             <span class="material-error">{{ $message }}</span>

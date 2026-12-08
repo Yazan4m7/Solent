@@ -148,6 +148,9 @@
 				}
 
 				this.picker.addClass('show');
+				// The closed popup is display:none, so measure after opening.
+				this.tether.clearCache();
+				this.tether.position();
 				// close picker when clicking outside
 				setTimeout(function(){
 					$doc.on('mousedown._rp', function(){ that.cancel.apply(that); });
@@ -201,6 +204,8 @@
 
 					if( val == 'custom' ){
 						this.picker.addClass('custom');
+						this.tether.clearCache();
+						this.tether.position();
 						this.applyBtnState();
 					}
 					else{

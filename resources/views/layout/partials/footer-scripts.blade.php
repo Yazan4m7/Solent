@@ -292,15 +292,15 @@
         {{--<div id="kt-invoice__head" style="height:50px; overflow: hidden; position: relative;padding:0px;">--}}
 
 
-            {{--<div style="float:right;text-align:right; padding-right:4px;padding-top:2px;width:35%">--}}
-            {{--<p style="font-size: 9px;font-weight:bold;color:black;text-align:right;margin:0px">{{str_replace('T',' ',now())}}</p>--}}
-            {{--<p style="font-size: 8px;font-weight:bold;color:black;text-align:right;margin:0px">{{$case->case_id}}</p>--}}
+            {{--<div style="float:right;padding-right:4px;padding-top:2px;width:35%;" class="su-54c2afb7ba">--}}
+            {{--<p style="margin:0px;" class="su-3a9dff6364">{{str_replace('T',' ',now())}}</p>--}}
+            {{--<p style="margin:0px;" class="su-cd99b247af">{{$case->case_id}}</p>--}}
             {{--<div style="padding-top:5px;">--}}
                 {{--@if($isRemake)--}}
-                {{--<text style="border:1px; border-style:solid;padding:1px;">RM</text>--}}
+                {{--<text style="border-style:solid;padding:1px;" class="su-26005082ca">RM</text>--}}
                 {{--@endif--}}
                 {{--@if($isRedo)--}}
-                {{--<text style="border:1px; border-style:solid;padding:1px;">RD</text>--}}
+                {{--<text style="border-style:solid;padding:1px;" class="su-26005082ca">RD</text>--}}
                 {{--@endif--}}
 
             {{--</div>--}}
@@ -308,16 +308,16 @@
             {{--</div>--}}
 
 
-            {{--<div id="headerInfo" style="width:60%;color:black;float:left;">--}}
+            {{--<div id="headerInfo" style="width:60%;float:left;" class="su-0f48670a51">--}}
 
             {{--<table >--}}
-            {{--<tr style="color:black;font-weight:bold;">--}}
-            {{--<th style="width:20%;text-align:left;font-size:12px;"><b>Dr:</b></th>--}}
-        {{--<th style="width:80%;font-size:12px;text-align:left;"><b>{{$case->client->name}}</b> </th>--}}
+            {{--<tr  class="su-8f7b5aa287">--}}
+            {{--<th style="width:20%;" class="su-11ec54233d"><b>Dr:</b></th>--}}
+        {{--<th style="width:80%;" class="su-244d75a372"><b>{{$case->client->name}}</b> </th>--}}
             {{--</tr>--}}
-            {{--<tr style="color:black;font-weight:bold;">--}}
-            {{--<th style="width:30%;font-size:12px;text-align:left;">Patient:</th>--}}
-        {{--<th style="width:70%;text-align:left;font-size:12px;">{{$case->patient_name}}</th>--}}
+            {{--<tr  class="su-8f7b5aa287">--}}
+            {{--<th style="width:30%;" class="su-244d75a372">Patient:</th>--}}
+        {{--<th style="width:70%;" class="su-11ec54233d">{{$case->patient_name}}</th>--}}
             {{--</tr>--}}
             {{--</table>--}}
 
@@ -331,10 +331,10 @@
             {{--<table class="table"  style="width: 100%;height: 100%;border-spacing: 1px 1px; margin: 0 auto;align-self: center;padding-top:5px;margin:0;padding-right:2px;">--}}
             {{--<thead>--}}
             {{--<tr>--}}
-            {{--<th class="tablesHeaders" style="text-align:left" width="200"> Job Type</th>--}}
-        {{--<th class="tablesHeaders" style="text-align:left" width="80;padding-left:0px">Material</th>--}}
-            {{--<th class="tablesHeaders jobcolor" style="text-align:left;padding-left:0px" width="40">Color</th>--}}
-            {{--<th class="tablesHeaders" style="text-align:left;" width="20">Qty</th>--}}
+            {{--<th class="su-6be0d8ba2c tablesHeaders"  width="200"> Job Type</th>--}}
+        {{--<th class="su-6be0d8ba2c tablesHeaders"  width="80;padding-left:0px">Material</th>--}}
+            {{--<th class="su-6be0d8ba2c tablesHeaders jobcolor" style="padding-left:0px;" width="40">Color</th>--}}
+            {{--<th class="su-6be0d8ba2c tablesHeaders"  width="20">Qty</th>--}}
 
             {{--</tr>--}}
 
@@ -343,7 +343,7 @@
             {{--<tbody>--}}
 
                 {{--@foreach($jobs as $job)--}}
-            {{--<tr style="text-align:center">--}}
+            {{--<tr  class="su-91a87015f4">--}}
 
             {{--</tr>--}}
                 {{--@endforeach--}}

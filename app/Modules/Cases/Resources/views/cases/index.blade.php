@@ -1,233 +1,33 @@
+@push('theme-scopes') cases-cases-index @endpush
 @extends('layouts.app' ,[ 'pageSlug' => "Cases List"])
 @section('content')
 
-    <style>
-        .content{
-
-        }
-        /* Tooltip styling */
-        .tooltiptext {
-            display: none;
-        }
-
-        /* Case preview action hover states */
-        .solent-case-actions-modal__actions .btn-primary:hover,
-        .solent-case-actions-modal__actions .btn-primary:focus-visible,
-        .solent-case-actions-modal__actions .btn-outline-primary:hover,
-        .solent-case-actions-modal__actions .btn-outline-primary:focus-visible,
-        .solent-case-actions-modal__actions .btn-outline-secondary:hover,
-        .solent-case-actions-modal__actions .btn-outline-secondary:focus-visible {
-            background: #4f46e5 !important;
-            border-color: #4f46e5 !important;
-            color: #ffffff !important;
-        }
-
-        .solent-case-actions-modal__actions .btn-outline-danger:hover,
-        .solent-case-actions-modal__actions .btn-outline-danger:focus-visible {
-            background: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-        }
-
-        .solent-case-actions-modal__actions .btn-light:hover,
-        .solent-case-actions-modal__actions .btn-light:focus-visible {
-            background: #334155 !important;
-            border-color: #334155 !important;
-            color: #ffffff !important;
-        }
-
-        /* Filter section improvements */
-        .kt-subheader__search label {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #495057;
-        }
-
-        .kt-subheader__search .form-control {
-            border-radius: 4px;
-            border: 1px solid #ced4da;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,.075);
-        }
-
-        .kt-subheader__search .form-control:focus {
-            border-color: #80bdff;
-            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
-        }
-
-        /* Filter container with subtle shadow and border */
-        .container.full-width {
-            background-color: #f8f9fa;
-            border-radius: 5px;
-            /*padding: 4px;*/
-            box-shadow: 0 1px 3px rgba(0,0,0,.1);
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
-        }
-
-        /* Better spacing */
-        .filter-section {
-            margin-bottom: 1.5rem;
-        }
-
-        .cases-filter-tools {
-            display: flex;
-            align-items: stretch;
-            justify-content: flex-end;
-            gap: 8px;
-        }
-
-        .cases-filter-tools .btn-group {
-            min-width: 0;
-        }
-
-        .cases-filter-tools .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 44px;
-            margin: 0;
-        }
-
-        .cases-filter-tools .btn > i {
-            position: static;
-            margin: 0;
-        }
-
-        .cases-filter-tools .cases-columns-menu {
-            width: 220px;
-            max-width: calc(100vw - 32px);
-            max-height: min(440px, calc(100dvh - 32px));
-            overflow-y: auto;
-            padding: 8px;
-        }
-
-        .cases-columns-menu .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 40px;
-            margin: 0;
-            padding: 8px 12px;
-            white-space: normal;
-            text-align: start;
-        }
-
-        .cases-columns-menu .form-check-input {
-            position: static;
-            flex: 0 0 16px;
-            width: 16px;
-            height: 16px;
-            margin: 0;
-        }
-
-        .cases-results #casesTable {
-            min-width: 700px;
-            table-layout: auto;
-        }
-
-        /* Table actions styling */
-        .table-actions {
-            margin-bottom: 15px;
-        }
-
-        /* Responsive adjustments */
-        @media screen and (max-width: 768px) {
-            .content {
-                padding-left: 10px !important;
-                padding-right: 10px !important;
-            }
-
-            .row {
-                padding: 3px;
-            }
-
-            .pagination {
-                flex-wrap: wrap;
-            }
-
-            /* Better button display on mobile */
-            .cases-filter-actions .btn-primary {
-                width: 100%;
-                min-height: 44px;
-                margin: 0;
-            }
-
-            /* Fix filter layout on mobile */
-            .justify-content-end {
-                justify-content: space-between !important;
-            }
-
-            /* Make action buttons more visible on mobile */
-            .btn-sm {
-                padding: 0.375rem 0.75rem;
-                font-size: 1rem;
-            }
-
-            .bootstrap-select ul.dropdown-menu li:first-child {
-                display: none;
-            }
-
-            body.white-content .cases-results .dataTables_length {
-                display: none;
-            }
-
-            body.white-content .cases-results .solent-datatable-toolbar {
-                justify-content: flex-end;
-            }
-
-            body.white-content .cases-results .dataTables_filter {
-                width: auto;
-                max-width: 100%;
-                margin: 0;
-                float: none;
-                text-align: end;
-            }
-
-            body.white-content .cases-results .dataTables_filter label {
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-                gap: 8px;
-                width: auto;
-            }
-
-            body.white-content .cases-results .dataTables_filter input {
-                width: 160px;
-                height: 40px;
-                min-height: 40px;
-                padding: 6px 10px;
-                font-size: 16px;
-            }
-
-            /* Responsive button group on mobile */
-            .cases-filter-tools > .btn-group,
-            .cases-filter-tools > a {
-                flex: 1 1 0;
-            }
-
-            .cases-filter-tools .btn-group,
-            .cases-filter-tools .dropdown-toggle {
-                width: 100%;
-            }
-
-            .cases-filter-tools .cases-columns-menu {
-                left: 0 !important;
-                right: auto !important;
-                transform: translate3d(0, 44px, 0) !important;
-            }
-
-            .cases-results > .row,
-            .cases-results > .row > .col-12 {
-                margin: 0;
-                padding: 0;
-            }
-        }
-    </style>
     @php
         $permissions = Cache::get('user'.Auth()->user()->id);
-
+        $casesUi = trans('ui.dom');
     @endphp
+    <x-page-header :title="$casesUi['Cases List'] ?? 'Cases List'"
+        :subtitle="app()->getLocale() === 'ar' ? 'ابحث عن الحالات وتابع مراحل الإنتاج.' : 'Find cases and review their production status.'">
+        @if (!isset($trashedCases) && !isset($isSearchResults) && (Auth::user()->is_admin || ($permissions && $permissions->contains('permission_id', 100))))
+            <a href="{{ route('new-case-view') }}" class="btn btn-primary cases-desktop-create">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> {{ $casesUi['Create new case'] ?? 'Create new case' }}
+            </a>
+        @endif
+    </x-page-header>
+
+    @if (isset($doctorMatches) && $doctorMatches->isNotEmpty())
+        <section class="solent-rail-card solent-search-doctors">
+            <div class="solent-rail-card__heading"><h2>{{ __('workspace.doctor_matches') }}</h2></div>
+            <div class="solent-action-rows">
+                @foreach ($doctorMatches as $doctor)
+                    <a href="{{ route('client-view-edit', $doctor->id) }}"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><bdi>{{ $doctor->name }}</bdi></a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+    @unless (isset($trashedCases))
+        <p class="solent-filter-context cases-desktop-summary">{{ __('workspace.' . (isset($isSearchResults) ? 'search_filtered' : 'case_filtered')) }}</p>
+    @endunless
     @if(!isset($isSearchResults))
         @if(!isset($trashedCases))
             @if(isset($clients))
@@ -237,18 +37,18 @@
                             <input type="hidden" class="form-control" name="id" value="{{$id}}">
                             @endif
                             <div class="container full-width list-filter-shell">
-                                <div class="row " style="padding-bottom:0;justify-content: flex-end;">
+                                <div class="row solent-filter-fields">
                                     <!-- Date filtering section -->
                                     <div class="col-6 col-sm-6 col-md-3 mb-3">
                                         <div class="kt-subheader__search">
                                             <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>From (Start of):</span></label>
-                                            <input type="date" class="form-control" name="from" value="{{$from}}">
+                                            <input dir="ltr" type="date" class="form-control" name="from" value="{{$from}}">
                                         </div>
                                     </div>
                                     <div class="col-6 col-sm-6 col-md-3 mb-3">
                                         <div class="kt-subheader__search">
                                             <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>To (End of):</span></label>
-                                            <input type="date" class="form-control" name="to" value="{{$to}}">
+                                            <input dir="ltr" type="date" class="form-control" name="to" value="{{$to}}">
                                         </div>
                                     </div>
 
@@ -257,9 +57,9 @@
                                         <div class="kt-subheader__search">
                                             <label class="solent-filter-label"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>Filter Date By:</span></label>
                                             <select class="form-control" name="date_column">
-                                                <option value="initial_delivery_date" {{ isset($date_column) && $date_column == 'initial_delivery_date' ? 'selected' : '' }}>Initial Delivery Date</option>
-                                                <option value="actual_delivery_date" {{ isset($date_column) && $date_column == 'actual_delivery_date' ? 'selected' : '' }}>Actual Delivery Date</option>
-                                                <option value="created_at" {{ isset($date_column) && $date_column == 'created_at' ? 'selected' : '' }}>Date Created</option>
+                                                <option value="initial_delivery_date" {{ isset($date_column) && $date_column == 'initial_delivery_date' ? 'selected' : '' }}>{{ trans('ui.dom')['Initial Delivery Date'] ?? 'Initial Delivery Date' }}</option>
+                                                <option value="actual_delivery_date" {{ isset($date_column) && $date_column == 'actual_delivery_date' ? 'selected' : '' }}>{{ trans('ui.dom')['Actual Delivery Date'] ?? 'Actual Delivery Date' }}</option>
+                                                <option value="created_at" {{ isset($date_column) && $date_column == 'created_at' ? 'selected' : '' }}>{{ trans('ui.dom')['Date Created'] ?? 'Date Created' }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -267,7 +67,7 @@
                                     <!-- Doctor selection -->
                                     <div class="col-6 col-sm-6 col-md-3 mb-3">
                                         @if(isset($clients))
-                                            <div class="dropdown" style="text-align: left;">
+                                            <div class="su-99ff2f677f dropdown" >
                                                 <label class="solent-filter-label"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span>Doctor:</span></label>
                                                 <br>
                                                 <select style="width:100%" class="selectpicker clearOnAll greyBG"
@@ -286,97 +86,54 @@
                                             </div>
                                         @endif
                                     </div>
-                                </div>
-
-                                <!-- Second row for additional filters and actions -->
-                                <div class="row cases-filter-actions" style="padding-bottom:0;">
-                                    <!-- Submit button - Left aligned -->
-                                    <div class="col-md-6 col-12 mb-3">
+                                    <div class="col-md-6 col-12 mb-3 solent-filter-submit">
                                         <button type="submit" class="btn btn-primary">
                                             <i class="fas fa-search mr-1"></i> Apply Filters
                                         </button>
                                     </div>
-
-                                    <!-- Actions aligned to the right -->
-                                    <div class="col-md-6 col-12 mb-3 text-right cases-filter-tools">
-                                        <div class="btn-group" role="group" aria-label="Table actions">
-                                            <!-- Show/Hide columns button -->
-                                            <div class="btn-group" role="group">
-                                                <button class="btn btn-outline-secondary dropdown-toggle" type="button"
-                                                        id="dropdownMenuButton" data-toggle="dropdown"
-                                                        data-boundary="viewport"
-                                                        aria-haspopup="true"
-                                                        aria-expanded="false">
-                                                    <i class="fas fa-columns"></i> <span>Columns</span>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-right cases-columns-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="toggle-vis dropdown-item" data-column="0" href="#"
-                                                       onclick="toggleCheckBox(this); toggleColumnVisibilty(1);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"/>
-                                                        ID</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="1" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(2);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"/>Case ID</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="2" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(3);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"
-                                                            checked/>Doctor</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="3" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(4);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"
-                                                            checked/>Patient name</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="4" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(5);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"
-                                                            checked/>Initial Deli.
-                                                        Date</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="5" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(6);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"
-                                                            checked/>Delivered</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="6" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(7);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"
-                                                            checked/>Status</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="7" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(8);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"
-                                                            checked/>Tags</a>
-                                                    <a class="toggle-vis dropdown-item" data-column="8" href="#"
-                                                       onclick="toggleCheckBox(this);toggleColumnVisibilty(9);"><input
-                                                            type="checkbox"
-                                                            class="form-check-input"/> Date
-                                                        Created </a>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Trash icon button - now separate from the columns button -->
-                                        <a href="{{route('deleted-cases')}}" class="btn btn-outline-danger">
-                                            <i class="fa-regular fa-trash-can"></i> <span>Deleted</span>
-                                        </a>
-                                    </div>
                                 </div>
                             </div>
-                            <!-- Added better spacing between filters and table -->
-                            <div class="filter-section"></div>
                         </form>
                     @endif
                     @endif
                     <div class="container full-width list-results-shell cases-results solent-table-frame">
                         <div class="row" style="justify-content: flex-end;">
                             <div class="col-12">
-                                <br>
+                                @if (!isset($isSearchResults) && !isset($trashedCases))
+                                    <div class="cases-filter-actions">
+                                        <div class="cases-filter-tools">
+                                            <div class="btn-group" role="group" aria-label="Table actions">
+                                                <!-- Show/Hide columns button -->
+                                                <div class="btn-group" role="group">
+                                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                                            id="dropdownMenuButton" data-toggle="dropdown"
+                                                            data-boundary="viewport" data-display="static"
+                                                            aria-label="{{ $casesUi['Columns'] ?? 'Columns' }}"
+                                                            title="{{ $casesUi['Columns'] ?? 'Columns' }}"
+                                                            aria-haspopup="true"
+                                                            aria-expanded="false">
+                                                        <i class="fas fa-columns" aria-hidden="true"></i>
+                                                    </button>
+                                                    <div class="dropdown-menu dropdown-menu-right cases-columns-menu" aria-labelledby="dropdownMenuButton">
+                                                        @foreach (['ID', 'Case ID', 'Doctor', 'Patient name', 'Initial Deli. Date', 'Delivered', 'Status', 'Tags', 'Date Created'] as $column => $label)
+                                                            <label class="toggle-vis dropdown-item" data-column="{{ $column }}">
+                                                                <input type="checkbox" class="form-check-input">
+                                                                {{ $casesUi[$label] ?? $label }}
+                                                            </label>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <a href="{{route('deleted-cases')}}" class="btn btn-outline-secondary solent-filter-nav"
+                                                aria-label="{{ $casesUi['Deleted'] ?? 'Deleted cases' }}" title="{{ $casesUi['Deleted'] ?? 'Deleted cases' }}">
+                                                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endif
                                 <table id="casesTable"
-                                       class="table-striped compact sunriseTable"
+                                       class="table-striped compact sunriseTable solent-monitor-table"
                                        role="grid"
                                        style="width:100%">
                                     <thead>
@@ -404,7 +161,7 @@
 
                                         <tr role="row" class="odd clickable" data-toggle="modal"
                                             data-target="#caseActionsModal{{ $case->id }}">
-                                            <td class="sorting_1 ">{{$case->id }}</td>
+                                            <td class="sorting_1 " dir="ltr">{{$case->id }}</td>
                                             <td>{{$case->case_id ?? "x"}}</td>
                                             <td>{{$case->client->name ?? "x"}}</td>
                                             <td>{{$case->patient_name ?? "x"}}</td>
@@ -417,23 +174,23 @@
                                                     <span class="badge badge-success solent-case-status-badge">
                                                                            {{$case->status()}} </span>
                                                 @elseif(str_contains($case->status(), "In-Progress") || str_contains($case->status(), "Active"))
-                                                    <span style="width:auto; margin: auto; text-align: center"
-                                                          class="badge badge-primary solent-case-status-badge">
+                                                    <span style="width:auto;margin: auto;"
+                                                          class="su-65f9d5a3d9 badge badge-primary solent-case-status-badge">
                                                                            <span class="tooltipX"> {{str_replace("Active in","",$case->status())}}
                                                                                <span
                                                                                    class="tooltiptext">{!!  $case->getStatusToolTipHTML() !!}</span>
                                                                 </span></span>
                                                 @elseif(str_contains($case->status(), "Waiting"))
-                                                    <span style="width:auto; margin: auto; text-align: center"
-                                                          class="badge badge-danger solent-case-status-badge">
+                                                    <span style="width:auto;margin: auto;"
+                                                          class="su-65f9d5a3d9 badge badge-danger solent-case-status-badge">
                                                                 @php
                                                                     $status =  preg_replace('/' . "in" . '/', "", str_replace("Waiting","",$case->status()), 1);
                                                                 @endphp
 
                                                         {{$status}} </span>
                                                 @else
-                                                    <span style="width:auto; margin: auto; text-align: center"
-                                                          class="badge badge-warning solent-case-status-badge">
+                                                    <span style="width:auto;margin: auto;"
+                                                          class="su-65f9d5a3d9 badge badge-warning solent-case-status-badge">
                                                                            <span class="tooltipX"> {{$case->status()}}
                                                                                <span
                                                                                    class="tooltiptext">{!!  $case->getStatusToolTipHTML() !!}</span>
@@ -447,12 +204,12 @@
                                                 @foreach($case->tags as $tag)
                                                     @if(isset($tag->originalTagRecord))
                                                         <i title="{{$tag->originalTagRecord->text}}"
-                                                           style="color:{{$tag->originalTagRecord->color}}"
-                                                           class="{{$tag->originalTagRecord->icon}}  fa-lg"></i>
+                                                           style="--table-tag-color: {{$tag->originalTagRecord->color}}"
+                                                           class="solent-table-tag {{$tag->originalTagRecord->icon}}  fa-lg"></i>
                                                     @endif
                                                 @endforeach
                                             </td>
-                                            <td>{{$case->createdAtDate()}}
+                                            <td dir="ltr">{{$case->createdAtDate()}}
                                                 &nbsp;&nbsp; {{$case->createdAtTime() }}</td>
 
 
@@ -504,8 +261,8 @@
                                                             <hr>
                                                             <label><b>Notes:</b></label><br>
                                                             @foreach($case->notes as $note)
-                                                                <div class="form-control"
-                                                                     style="height:fit-content;width:80%;background-color: #dcecfd59;margin-bottom: 5px; color:black;font-size:12px"
+                                                                <div class="su-3ed28a7e17 form-control"
+                                                                     style="height:fit-content;width:80%;margin-bottom: 5px;"
                                                                      disabled>
 
                                                                     <span
@@ -714,7 +471,7 @@
                                 </table>
 
                             </div>
-                            <div style="text-align:right">
+                            <div  class="su-54c2afb7ba">
 
                             </div>
                         </div>
@@ -743,7 +500,27 @@
                                 "lengthChange": true,
                                 "autoWidth": false,
                                 "responsive": false,
-                                "dom": "<'solent-datatable-toolbar'lf>r<'solent-table-scroll't><'solent-datatable-foot'ip>",
+                                "dom": "<'solent-datatable-toolbar'<'solent-cases-toolbar-actions'>f>r<'solent-table-scroll't><'solent-datatable-foot'lip>",
+                                "initComplete": function () {
+                                    const table = this.api();
+                                    const container = table.table().container();
+                                    const actions = container.closest('.cases-results').querySelector('.cases-filter-actions');
+                                    if (!actions) return;
+
+                                    container.querySelector('.solent-cases-toolbar-actions').append(actions);
+
+                                    actions.querySelectorAll('.toggle-vis').forEach(option => {
+                                        const checkbox = option.querySelector('input[type="checkbox"]');
+                                        checkbox.checked = table.column(Number(option.dataset.column)).visible();
+                                    });
+
+                                    actions.addEventListener('change', event => {
+                                        const option = event.target.closest('.toggle-vis');
+                                        if (!option) return;
+
+                                        table.column(Number(option.dataset.column)).visible(event.target.checked);
+                                    });
+                                },
                                 "columnDefs": [
                                     { targets: [1, 8], visible: false },
                                     { targets: [4, 7], visible: !window.matchMedia('(max-width: 768px)').matches },
@@ -755,19 +532,6 @@
 
 
                         });
-
-                        function toggleColumnVisibilty(colNumber) {
-
-                            var column = $('#casesTable').DataTable().column(colNumber - 1);
-                            column.visible(!column.visible());
-                        }
-
-                        function toggleCheckBox(ele) {
-                            var $tc = $(ele).find('input:checkbox:first'),
-                                tv = $tc.attr('checked');
-
-                            $tc.attr('checked', !tv);
-                        }
 
                         function caseDelConfirmation(ev) {
                             ev.preventDefault();
@@ -797,5 +561,9 @@
                 @endpush
 
 
-                @endsection
-
+                    @if ($cases instanceof \Illuminate\Pagination\Paginator)
+        <nav class="solent-search-pagination" aria-label="{{ __('workspace.search_pages') }}">
+            {{ $cases->links('pagination::simple-bootstrap-4') }}
+        </nav>
+    @endif
+@endsection

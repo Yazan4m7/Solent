@@ -72,6 +72,50 @@ class TenantDemoDatabaseTest extends TestCase
         $this->assertNotSame($this->service->databaseName($this->context), $this->service->databaseName($other));
     }
 
+    public function test_preview_readiness_checks_ownership_and_keeps_real_records_untouched(): void
+    {
+        $this->assertTrue($this->service->isReady($this->context));
+        DB::connection('tenant_demo')->table(TenantDemoDatabase::MARKER)->update(['tenant_uuid' => 'someone-else']);
+        $this->assertFalse($this->service->isReady($this->context));
+        $this->assertSame('Real patient', DB::connection('demo_test_real')->table('cases')->value('patient_name'));
+    }
+
+    public function test_unprovisioned_preview_is_not_offered_and_stale_switch_stays_off(): void
+    {
+        DB::connection('tenant_demo')->table(TenantDemoDatabase::MARKER)->delete();
+        $request = $this->request('GET', 'home');
+        (new UseTenantDemoDatabase())->handle($request, function () {
+            $this->assertFalse(view()->shared('tenantDemoAvailable'));
+            $this->assertSame('Real patient', DB::table('cases')->value('patient_name'));
+
+            return response('real');
+        });
+        $request = $this->request('POST', 'tenant-demo.update');
+        $request->merge(['enabled' => '1']);
+        $response = (new TenantDemoController())->update($request, $this->service);
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertFalse((bool) $request->session()->get($this->service->sessionKey($this->context, $this->admin) . '.active'));
+        $this->assertFalse($request->session()->has('error'));
+    }
+
+    public function test_only_configured_demo_hosts_are_identified_as_demo_websites(): void
+    {
+        config()->set('domain_context.demo.hosts', ['demo.example.test']);
+        $request = $this->request('GET', 'home');
+        (new UseTenantDemoDatabase())->handle($request, function () {
+            $this->assertFalse(view()->shared('demoWebsite'));
+
+            return response('real');
+        });
+        $request->headers->set('host', 'demo.example.test');
+        (new UseTenantDemoDatabase())->handle($request, function () {
+            $this->assertTrue(view()->shared('demoWebsite'));
+            $this->assertFalse(view()->shared('tenantDemoSupported'));
+
+            return response('demo');
+        });
+    }
+
     public function test_copied_connection_does_not_inherit_the_real_eloquent_connection_name(): void
     {
         $file = tempnam(sys_get_temp_dir(), 'solent-demo-test-');
@@ -107,6 +151,51 @@ class TenantDemoDatabaseTest extends TestCase
         }
     }
 
+    public function test_public_demo_with_a_clean_database_switches_between_separate_datasets(): void
+    {
+        config([
+            'domain_context.demo.database' => 'public_samples',
+            'domain_context.demo.clean_database' => 'public_clean',
+        ]);
+        $this->context->domain = 'demo.solentjo.com';
+        $this->context->database = 'public_clean';
+        DB::connection('tenant_demo')->table(TenantDemoDatabase::MARKER)->update(['real_database' => 'public_clean']);
+        DB::connection('demo_test_real')->table('cases')->delete();
+        $middleware = new UseTenantDemoDatabase();
+        $controller = new TenantDemoController();
+        $page = $this->request('GET', 'home');
+        $page->headers->set('host', 'demo.solentjo.com');
+
+        $middleware->handle($page, function () {
+            $this->assertTrue(view()->shared('tenantDemoActive'));
+            $this->assertSame('Sample patient', DB::table('cases')->value('patient_name'));
+            $this->assertSame('demo_test_real', $this->admin->getConnectionName());
+
+            return response('sample');
+        });
+
+        $page->session()->put('dashboard.sample_data', false);
+        $middleware->handle($page, function () {
+            $this->assertFalse(view()->shared('tenantDemoActive'));
+            $this->assertSame(0, DB::table('cases')->count());
+
+            return response('clean');
+        });
+
+        $toggle = $this->request('POST', 'tenant-demo.update');
+        $toggle->headers->set('host', 'demo.solentjo.com');
+        $toggle->merge(['enabled' => '1']);
+        $middleware->handle($toggle, fn () => $controller->update($toggle, $this->service));
+
+        $middleware->handle($page, function () {
+            $this->assertTrue(view()->shared('tenantDemoActive'));
+            $this->assertSame(1, DB::table('cases')->count());
+
+            return response('sample');
+        });
+        $this->assertSame(0, DB::table('cases')->count());
+    }
+
     public function test_active_mode_switches_page_queries_but_preserves_identity_branding_and_real_records(): void
     {
         $request = $this->request('GET', 'cases-index');
@@ -127,18 +216,32 @@ class TenantDemoDatabaseTest extends TestCase
         $this->assertSame($this->context, app('app.tenant_context'));
     }
 
-    public function test_admin_defaults_to_sample_data_without_changing_real_records(): void
+    public function test_partner_portal_stays_on_real_data_when_employee_preview_is_active(): void
+    {
+        $request = $this->request('GET', 'portal.dashboard');
+        $key = $this->service->sessionKey($this->context, $this->admin);
+        $request->session()->put($key . '.active', true);
+        (new UseTenantDemoDatabase())->handle($request, function () {
+            $this->assertSame('Real patient', DB::table('cases')->value('patient_name'));
+            $this->assertFalse(view()->shared('tenantDemoActive'));
+            return response('real client account');
+        });
+        $this->assertTrue($request->session()->get($key . '.active'));
+    }
+
+    public function test_admin_defaults_to_real_data_even_when_sample_database_is_unavailable(): void
     {
         $request = $this->request('GET', 'cases-index');
         $key = $this->service->sessionKey($this->context, $this->admin);
         $this->assertFalse($request->session()->has($key . '.active'));
+        DB::connection('tenant_demo')->table(TenantDemoDatabase::MARKER)->delete();
         $response = (new UseTenantDemoDatabase())->handle($request, function () {
-            $this->assertSame('Sample patient', DB::table('cases')->value('patient_name'));
-            $this->assertTrue(app('app.tenant_demo_active'));
-            return response('default demo');
+            $this->assertSame('Real patient', DB::table('cases')->value('patient_name'));
+            $this->assertFalse(app('app.tenant_demo_active'));
+            return response('default real');
         });
         $this->assertSame(200, $response->getStatusCode());
-        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+        $this->assertSame('default real', $response->getContent());
         $this->assertSame('Real patient', DB::table('cases')->value('patient_name'));
     }
 
@@ -161,23 +264,25 @@ class TenantDemoDatabaseTest extends TestCase
         (new UseTenantDemoDatabase())->handle($request, $assertReal);
     }
 
-    public function test_old_off_preference_receives_the_new_default_once(): void
+    public function test_old_off_preference_remains_on_real_data(): void
     {
         $request = $this->request('GET', 'cases-index');
         $key = $this->service->sessionKey($this->context, $this->admin);
         $request->session()->put($key, ['active' => false, 'switched' => true, 'token' => 'old']);
         (new UseTenantDemoDatabase())->handle($request, function () {
-            $this->assertTrue(app('app.tenant_demo_active'));
-            $this->assertSame('Sample patient', DB::table('cases')->value('patient_name'));
-            return response('sample');
+            $this->assertFalse(app('app.tenant_demo_active'));
+            $this->assertSame('Real patient', DB::table('cases')->value('patient_name'));
+            return response('real');
         });
     }
 
-    public function test_default_demo_blocks_writes_but_switch_and_logout_remain_available(): void
+    public function test_explicit_demo_blocks_writes_but_switch_and_logout_remain_available(): void
     {
-        $response = (new UseTenantDemoDatabase())->handle($this->request('POST', 'cases-create'), function ($request) {
+        $request = $this->request('POST', 'cases-create');
+        $request->session()->put($this->service->sessionKey($this->context, $this->admin) . '.active', true);
+        $response = (new UseTenantDemoDatabase())->handle($request, function ($request) {
             return (new EnforceDemoReadOnly())->handle($request, function () {
-                $this->fail('Default sample mode must not allow business changes.');
+                $this->fail('Explicit sample mode must not allow business changes.');
             });
         });
         $this->assertSame(423, $response->getStatusCode());

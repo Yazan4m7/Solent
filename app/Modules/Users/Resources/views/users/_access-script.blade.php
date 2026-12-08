@@ -9,6 +9,31 @@
                 const $permissionBox = $form.find('#Permission');
                 const $permissionInputs = $permissionBox.find('.permission-checkbox');
                 const $deliveryDriverSection = $form.find('.delivery-driver-section');
+                const $presetGroup = $form.find('[data-role-presets]');
+                const $presets = $presetGroup.find('[data-permissions]');
+                const $custom = $presetGroup.find('[data-custom-permissions]');
+
+                $presets.on('change.userAccess', function () {
+                    const selected = $presets.filter(':checked');
+                    const permissionIds = new Set();
+                    selected.each(function () {
+                        this.dataset.permissions.split(',').forEach(id => permissionIds.add(id));
+                    });
+
+                    $custom.prop('checked', selected.length === 0);
+                    $permissionInputs.each(function () {
+                        this.checked = permissionIds.has(this.value);
+                    });
+                    syncDeliveryDriverSection();
+                });
+
+                function selectCustomPermissions() {
+                    $presets.prop('checked', false);
+                    $custom.prop('checked', true);
+                }
+
+                $custom.on('change.userAccess', selectCustomPermissions);
+                $permissionInputs.on('change.userAccess', selectCustomPermissions);
 
                 function syncDeliveryDriverSection() {
                     const isAdmin = $adminToggle.is(':checked');
@@ -22,6 +47,7 @@
                 function syncPermissionState() {
                     const isAdmin = $adminToggle.is(':checked');
 
+                    $presetGroup.prop('disabled', isAdmin);
                     $permissionInputs.prop('disabled', isAdmin);
                     $permissionBox
                         .toggleClass('is-disabled', isAdmin)

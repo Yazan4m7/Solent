@@ -34,17 +34,27 @@ class DemoMode
 
         if ($demoDatabase === ''
             || $resolvedDatabase === ''
-            || strcasecmp($demoDatabase, $resolvedDatabase) !== 0) {
+            || (strcasecmp($demoDatabase, $resolvedDatabase) !== 0 && ! self::usesCleanDatabase($tenantContext))) {
             return false;
         }
 
         foreach (self::protectedDatabaseNames() as $protectedDatabase) {
-            if (strcasecmp($demoDatabase, $protectedDatabase) === 0) {
+            if (strcasecmp($resolvedDatabase, $protectedDatabase) === 0) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    public static function usesCleanDatabase(TenantContext $context): bool
+    {
+        $cleanDatabase = trim((string) config('domain_context.demo.clean_database', ''));
+
+        return $context->domain === 'demo.solentjo.com'
+            && $cleanDatabase !== ''
+            && strcasecmp($cleanDatabase, (string) config('domain_context.demo.database')) !== 0
+            && $context->database === $cleanDatabase;
     }
 
     public static function ensureDemoUser(): User

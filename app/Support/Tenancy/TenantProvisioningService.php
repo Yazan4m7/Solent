@@ -118,14 +118,19 @@ class TenantProvisioningService
             throw new InvalidArgumentException('Tenant domain is required.');
         }
 
-        $databaseName = (string) ($input['database'] ?? '');
+        $databasePrefix = (string) config('tenancy.provisioning.database_prefix', '');
+        $databaseName = trim((string) ($input['database'] ?? ''));
         if ($databaseName === '') {
-            $databaseName = (string) config('tenancy.provisioning.database_prefix', '')
-                . str_replace('-', '_', $slug)
+            $databaseName = $databasePrefix . str_replace('-', '_', $slug)
                 . (string) config('tenancy.provisioning.database_suffix', '_kordent');
+        } elseif ($databasePrefix !== '' && !str_starts_with($databaseName, $databasePrefix)) {
+            $databaseName = $databasePrefix . $databaseName;
         }
         if (!preg_match('/^[A-Za-z0-9_]+$/', $databaseName)) {
             throw new InvalidArgumentException('Tenant database name may only contain letters, numbers, and underscores.');
+        }
+        if (strlen($databaseName) > 64) {
+            throw new InvalidArgumentException('Tenant database names must fit within 64 characters, including the configured prefix.');
         }
 
         $adminEmail = strtolower(trim((string) ($input['admin_email'] ?? '')));
@@ -134,8 +139,8 @@ class TenantProvisioningService
         }
 
         $adminPassword = (string) ($input['admin_password'] ?? '');
-        if (strlen($adminPassword) < 8) {
-            throw new InvalidArgumentException('Admin password must be at least 8 characters.');
+        if ($adminPassword === '') {
+            throw new InvalidArgumentException('Admin password is required.');
         }
 
         $adminUsername = trim((string) ($input['admin_username'] ?? ''));
@@ -145,8 +150,8 @@ class TenantProvisioningService
 
         $clientUsername = trim((string) ($input['client_username'] ?? ''));
         $clientPassword = (string) ($input['client_password'] ?? '');
-        if ($clientUsername !== '' && strlen($clientPassword) < 8) {
-            throw new InvalidArgumentException('Client password must be at least 8 characters.');
+        if ($clientUsername !== '' && $clientPassword === '') {
+            throw new InvalidArgumentException('Client password is required.');
         }
 
         $clientEmail = strtolower(trim((string) ($input['client_email'] ?? '')));
@@ -234,9 +239,21 @@ class TenantProvisioningService
             throw new InvalidArgumentException('Tenant database provisioning currently supports mysql and sqlite connections.');
         }
 
+        $landlord = DB::connection(config('tenancy.landlord_connection', 'landlord'));
+        $reservedDatabases = [
+            $landlord->getDatabaseName(),
+            config('tenancy.platform_admin_database'),
+            config('domain_context.demo.database'),
+            config('domain_context.demo.clean_database'),
+        ];
+        $normalizedDatabase = strtolower($tenant->database_name);
+        if (in_array($normalizedDatabase, array_map(fn ($name) => strtolower((string) $name), $reservedDatabases), true)
+            || str_starts_with($normalizedDatabase, 'solent_preview_')) {
+            throw new InvalidArgumentException('This database name is reserved by Solent.');
+        }
+
         $databaseName = str_replace('`', '``', $tenant->database_name);
-        DB::connection(config('tenancy.landlord_connection', 'landlord'))
-            ->statement("CREATE DATABASE IF NOT EXISTS `{$databaseName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+        $landlord->statement("CREATE DATABASE IF NOT EXISTS `{$databaseName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
     }
 
     private function runTenantMigrations(): void

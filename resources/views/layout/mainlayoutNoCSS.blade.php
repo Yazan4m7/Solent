@@ -8,10 +8,11 @@
     @include('layout.partials.header')
 
 
+    @include('components.solent-theme-assets')
 </head>
 
 
-<body>
+<body class="solent-theme" data-theme-screens="@stack('theme-scopes')">
 @include('layout.partials.KorvexSidebar')
 
 <!-- body content start-->

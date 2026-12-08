@@ -1,11 +1,8 @@
+@push('theme-scopes') cases-cases-rejected-cases @endpush
 @extends('layouts.app' ,[ 'pageSlug' => "Cases List"])
 @section('content')
 
-    <style>
-        .tooltiptext {
-            display: none;
-        }
-    </style>
+
     @if(!isset($isSearchResults))
     @if(!isset($trashedCases))
         @if(isset($clients))
@@ -19,19 +16,19 @@
                                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                                     <div class="kt-subheader__search" style="">
                                         <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>From (Start of):</span></label>
-                                        <input type="date" class="form-control" name="from" value="{{$from}}">
+                                        <input dir="ltr" type="date" class="form-control" name="from" value="{{$from}}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                                     <div class="kt-subheader__search" style="">
                                         <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>To (End of):</span></label>
-                                        <input type="date" class="form-control" name="to" value="{{$to}}">
+                                        <input dir="ltr" type="date" class="form-control" name="to" value="{{$to}}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-3 mb-3">
 
                                     @if(isset($clients))
-                                        <div class="dropdown" style="text-align: left;">
+                                        <div class="su-99ff2f677f dropdown" >
                                             <label class="solent-filter-label"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span>Doctor:</span></label>
                                             <br>
 
@@ -197,11 +194,11 @@
 
                                             @foreach($cases  as $case)
                                                 <tr role="row" class="odd clickable" data-toggle="modal" data-target="#caseActionsModal{{$case->id}}">
-                                                    <td class="sorting_1 ">{{$case->id}}</td>
-                                                    <td>{{$case->case_id}}</td>
+                                                    <td class="sorting_1 " dir="ltr">{{$case->id}}</td>
+                                                    <td dir="ltr">{{$case->case_id}}</td>
                                                     <td>{{$case->client->name}}</td>
                                                     <td>{{$case->patient_name}}</td>
-                                                    <td>{{$case->initDeliveryDate() }}
+                                                    <td dir="ltr">{{$case->initDeliveryDate() }}
                                                         &nbsp;&nbsp; {{$case->initDeliveryTime()}}</td>
                                                     <td>{{$case->actualDeliveryDate()=="" ? "Not yet" : $case->actualDeliveryDate()}}
                                                         &nbsp;&nbsp; {{$case->actualDeliveryTime() ?? ""}}</td>
@@ -210,18 +207,18 @@
                                                             <span class="badge badge-success solent-case-status-badge">
                                                                            {{$case->status()}} </span>
                                                         @elseif(str_contains($case->status(), "In-Progress") || str_contains($case->status(), "Active"))
-                                                            <span style="width:auto; margin: auto; text-align: center"
-                                                                  class="badge badge-primary solent-case-status-badge">
+                                                            <span style="width:auto;margin: auto;"
+                                                                  class="su-65f9d5a3d9 badge badge-primary solent-case-status-badge">
                                                                            <span class="tooltipX"> {{$case->status()}}
                                                                                <span class="tooltiptext">{!!  $case->getStatusToolTipHTML() !!}</span>
                                                                 </span></span>
                                                         @elseif(str_contains($case->status(), "Waiting"))
-                                                            <span style="width:auto; margin: auto; text-align: center"
-                                                                  class="badge badge-danger solent-case-status-badge">
+                                                            <span style="width:auto;margin: auto;"
+                                                                  class="su-65f9d5a3d9 badge badge-danger solent-case-status-badge">
                                                                      {{$case->status()}} </span>
                                                         @else
-                                                            <span style="width:auto; margin: auto; text-align: center"
-                                                                  class="badge badge-warning solent-case-status-badge">
+                                                            <span style="width:auto;margin: auto;"
+                                                                  class="su-65f9d5a3d9 badge badge-warning solent-case-status-badge">
                                                                            <span class="tooltipX"> {{$case->status()}}
                                                                                <span class="tooltiptext">{!!  $case->getStatusToolTipHTML() !!}</span>
                                                                 </span></span>
@@ -233,11 +230,11 @@
 
                                                         @foreach($case->tags as $tag)
                                                             <i title="{{$tag->originalTagRecord->text}}"
-                                                               style="color:{{$tag->originalTagRecord->color}}"
-                                                               class="{{$tag->originalTagRecord->icon}}  fa-lg"></i>
+                                                               style="--table-tag-color: {{$tag->originalTagRecord->color}}"
+                                                               class="solent-table-tag {{$tag->originalTagRecord->icon}}  fa-lg"></i>
                                                         @endforeach
                                                     </td>
-                                                    <td>{{$case->createdAtDate()}}
+                                                    <td dir="ltr">{{$case->createdAtDate()}}
                                                         &nbsp;&nbsp; {{$case->createdAtTime() }}</td>
 
 
@@ -272,7 +269,6 @@
                                                                         <label ><b>Jobs:</b></label><br>
 
 
-
                                                                         @foreach( $case->jobs as $job)
 
                                                                             @php
@@ -288,7 +284,7 @@
                                                                     <hr>
                                                                     <label ><b>Notes:</b></label><br>
                                                                     @foreach($case->notes as $note)
-                                                                        <div class="form-control" style="height:fit-content;width:80%;background-color: #dcecfd59;margin-bottom: 5px; color:black;font-size:12px" disabled>
+                                                                        <div class="su-3ed28a7e17 form-control" style="height:fit-content;width:80%;margin-bottom: 5px;" disabled>
 
                                                                             <span class="noteHeader">{{'['. substr( $note->created_at,0,16) . '] [' . $note->writtenBy->name_initials . '] : ' }}</span><br> <span class="noteText">{{$note->note}}</span>
                                                                         </div>
@@ -443,7 +439,6 @@
                                                             </div>
 
 
-
                                                         </div>
                                                     </div>
 
@@ -531,4 +526,3 @@
 
 
 @endsection
-

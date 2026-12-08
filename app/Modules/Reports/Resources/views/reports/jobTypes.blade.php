@@ -1,87 +1,10 @@
+@push('theme-scopes') reports-reports-jobtypes @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Job Types Report'])
 
 @section('content')
-    <link href="{{asset('assets/css/picker.css')}}" rel="stylesheet">
     <!-- styles to carry on while printing -->
     <div id="style">
-        <style>
-            @media print {
-            .KorvexPanel {
-                padding-bottom:10px;
-                padding-top:10px;
-                margin-bottom:15px;
-                margin-top:15px;
-                background-color: white;
-            }
-            .row {
-                background-color: transparent;
-            }
-            .no-left-top-border {
-                border-top-color: transparent;
-                border-top-style: solid;
-                border-top-width: 1px;
 
-                border-left-color: transparent;
-                border-left-style: solid;
-                border-left-width: 1px;
-            }
-            td, tr {
-                width: fit-content;
-                height: fit-content;
-            }
-
-            table {
-                border-collapse: collapse;
-                border-spacing: 0;
-                width: 100%;
-                border: 1px solid #ddd;
-            }
-
-            th, td {
-                /*text-align: left;*/
-                padding: 0px;
-            }
-
-            .dataRow:nth-child(even) {
-                background-color: #d0d0d0
-            }
-            table, th, td {
-                border-collapse: collapse;
-                padding:4px;
-            }
-            td{
-                border:1px solid #ddd;
-                border-top: none;
-                border-bottom: none;
-            }
-            .bottom-Border {
-                border-bottom:  1px solid #ddd;
-            }
-            .tableHeaderRow{
-                font-weight: 700;
-                background-color:#F1F7ED;
-            }
-            .subHeaderRow{
-                font-weight: 500;
-                text-align:center;
-
-            }
-            .totalsCol{
-                color:black;background-color:#f1f7ed;border-bottom: solid 1px #ddd; padding-left:15px;padding-right:15px;text-align: center;
-            }
-            .totalsRow{
-                color:#404040;
-                text-align:left;
-                border-top:  1px solid #ddd;
-                font-weight: 600;
-                font-size: 0.95rem;
-            }
-            .doctorName{
-                font-weight: bold;
-            }
-            }
-
-        </style>
     </div>
 
     @include('reports.partials.report-ui')
@@ -171,8 +94,6 @@
     </form>
 
 
-
-
     <div class="KorvexPanel report-results" data-report-consolidated="true">
         @php
             $filteredClients = in_array('all', $selectedClients, true)
@@ -238,7 +159,7 @@
 
 @push('js')
 <script src="{{asset('assets/js/tether.min.js')}}"></script>
-<script src="{{asset('assets/js/datePicker.js')}}"></script>
+<script src="{{asset(mix('assets/js/datePicker.js'))}}"></script>
 
 <script>
     $(document).ready(function () {
@@ -285,7 +206,7 @@
         var styling=document.getElementById("style");
         newWin= window.open("");
         newWin.document.write(styling.innerHTML);
-        newWin.document.write('<h3 style="float:left">Clients Consumptions Report <span style="color:#2b2b2b"> - by Job Type, per '+'{{$perUnitTrigger ? "Case" : "Unit"}}'+'</span></h3> ' +
+        newWin.document.write('<h3 style="float:left">Clients Consumptions Report <span  class="su-92a433d07b"> - by Job Type, per '+'{{$perUnitTrigger ? "Case" : "Unit"}}'+'</span></h3> ' +
             ' <h4 style="float:right"> Date Printed :{!! date("d") !!} - {!! date("M") !!} - {!! date("Y") !!} </h4>');
         $.each(tables, function(key, value) {
             newWin.document.write(value.outerHTML);

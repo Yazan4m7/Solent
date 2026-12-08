@@ -1,0 +1,21 @@
+/* Solent's Blade theme. Visual primitives adapted from Field CRM; Bootstrap 4
+   and the existing plugin-owned DOM remain responsible for behavior/layout. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+@import './tokens.css';
+@import './plugins.css';
+@import './range-picker.css';
+@import './shell.css';
+@import './workflows.css';
+@import './finance.css';
+@import './reports.css';
+@import './management.css';
+@import './components.css';
+@import './auth.css';
+@import './platform-auth.css';
+@import './status.css';
+@import './print.css';
+@import './theme-overrides.css';
+@import './legibility.css';
+@import './detail-layouts.css';
+@import './workspace-controls.css';

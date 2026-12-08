@@ -1,54 +1,17 @@
+@push('theme-scopes') failures-failures-reject-case @endpush
 @extends('layouts.app' ,[ 'pageSlug' => $reject . ' Case'])
 
 @section('content')
+    @php
+        $shadeCodes = \App\Models\Shade::options();
+    @endphp
     <link rel="stylesheet" href="{{asset('assets/css/lightgallery.css')}}" />
     <link rel="stylesheet" href="{{asset('assets/css/jquery.imagesloader.css')}}" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://cdn.jsdelivr.net/lightgallery/1.3.9/css/lightgallery.min.css" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <style>
 
-        .slctUnitsBtn{
-            margin:0;
-            width:100%;
-            height:100%; /* change this from auto */
-            display:block;
-        }
-        #addJobBtn{
-            background-color: #24c143 !important;
-            border-color: #f3f4f5 !important;
-            padding: 0.45rem 0.9rem;
-            border-radius: 0.3rem;
-        }
-        body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) { overflow-y: visible !important; }
-        .stage, .implant,.abutment{
-            margin-top:10px;
-            margin-bottom:5px;
-        }
-        .implant,.abutment {
-            padding-left:0px !important;
 
-        }
-    </style>
-
-    <style>
-        .checked {
-            filter: invert(26%) sepia(73%) saturate(492%) hue-rotate(133deg) brightness(94%) contrast(86%);
-        }
-        .hideTeeth {
-            filter: invert(5%) sepia(100%) saturate(50%) hue-rotate(228deg) brightness(96%) contrast(40%);
-        }
-        .hidden{
-            display:none;
-        }
-        @media (min-width: 576px) {
-            .modal-dialog {
-                max-width: 400px;
-                margin: 0.75rem auto;
-            }
-        }
-
-    </style>
     @php
         $permissions = Cache::get('user'.Auth()->user()->id);
     @endphp
@@ -87,10 +50,10 @@
 
                     <label >{{substr($case->case_id,0,7)}}</label>
                     <input name="caseId1" type="hidden" value="{{substr($case->case_id,0,7)}}" readonly/>
-                    <input name="caseId2" placeholder="Time" style="width:30px; border:1px solid #ced4da;height:30px" type="text" value="{{substr($case->case_id,7,2)}}" readonly/>
-                    <input name="caseId3" placeholder="Time" style="width:30px; border:1px solid #ced4da;height:30px" type="text" value="{{substr($case->case_id,9,2)}}" readonly/>
+                    <input name="caseId2" placeholder="Time" style="width:30px;height:30px;" type="text" value="{{substr($case->case_id,7,2)}}" readonly/>
+                    <input name="caseId3" placeholder="Time" style="width:30px;height:30px;" type="text" value="{{substr($case->case_id,9,2)}}" readonly/>
                     <label>_</label>
-                    <input name="caseId4" placeholder="0000" style="width:50px;border-top-right-radius:5px;border-bottom-right-radius:5px; border:1px solid #ced4da;height:30px" type="text" value="{{substr($case->case_id,12,4)}}" readonly/>
+                    <input name="caseId4" placeholder="0000" style="width:50px;border-top-right-radius:5px;border-bottom-right-radius:5px;height:30px;" type="text" value="{{substr($case->case_id,12,4)}}" readonly/>
                 </div>
 
             </div>
@@ -162,7 +125,7 @@
                                 @php
                                     $unit = explode(', ',$job->unit_num);
                                 @endphp
-                                <div data-repeater-item class="form-group row align-items-center row-item" style="border: 1px solid #ccc;border-radius: 16px;padding:5px">
+                                <div data-repeater-item class="su-b818736b47 form-group row align-items-center row-item" style="padding:5px;">
                                     <input type="hidden" name="job_id"  value="{{$job->id}}" />
 
                                     <div class="col-md-2"> <div class="">
@@ -217,27 +180,7 @@
                                             </div>
                                             <div class="kt-form__control">
                                                 <select class="form-control" id="color" name="color{{$job->id}}" readonly>
-                                                    <option value="0" {{$job->color == '0' ? 'selected' : ''}}>None</option>
-                                                    <option value="A1" {{$job->color == 'A1' ? 'selected' : ''}}>A1</option>
-                                                    <option value="A2" {{$job->color == 'A2' ? 'selected' : ''}}>A2</option>
-                                                    <option value="A3" {{$job->color == 'A3' ? 'selected' : ''}}>A3</option>
-                                                    <option value="A3.5" {{$job->color == 'A3.5' ? 'selected' : ''}}>A3.5</option>
-                                                    <option value="A4" {{$job->color == 'A4' ? 'selected' : ''}}>A4</option>
-                                                    <option value="B1" {{$job->color == 'B1' ? 'selected' : ''}}>B1</option>
-                                                    <option value="B2" {{$job->color == 'B2' ? 'selected' : ''}}>B2</option>
-                                                    <option value="B3" {{$job->color == 'B3' ? 'selected' : ''}}>B3</option>
-                                                    <option value="B4" {{$job->color == 'B4' ? 'selected' : ''}}>B4</option>
-                                                    <option value="C1" {{$job->color == 'C1' ? 'selected' : ''}}>C1</option>
-                                                    <option value="C2" {{$job->color == 'C2' ? 'selected' : ''}}>C2</option>
-                                                    <option value="C3" {{$job->color == 'C3' ? 'selected' : ''}}>C3</option>
-                                                    <option value="C4" {{$job->color == 'C4' ? 'selected' : ''}}>C4</option>
-                                                    <option value="D2" {{$job->color == 'D2' ? 'selected' : ''}}>D2</option>
-                                                    <option value="D3" {{$job->color == 'D3' ? 'selected' : ''}}>D3</option>
-                                                    <option value="D4" {{$job->color == 'D4' ? 'selected' : ''}}>D4</option>
-                                                    <option value="BL1" {{$job->color == 'BL1' ? 'selected' : ''}}>BL1</option>
-                                                    <option value="BL2" {{$job->color == 'BL2' ? 'selected' : ''}}>BL2</option>
-                                                    <option value="BL3" {{$job->color == 'BL3' ? 'selected' : ''}}>BL3</option>
-                                                    <option value="BL4" {{$job->color == 'BL4' ? 'selected' : ''}}>BL4</option>
+                                                    @include('cases.partials.shade-options', ['selectedShade' => $job->color])
                                                 </select>
                                             </div>
 
@@ -272,7 +215,7 @@
                                                         <label></label>
                                                     </div>
                                                     <div class="kt-form__control">
-                                                        <b style="color:#2b7b7d">{{$job->status()}}</b>
+                                                        <b  class="su-96139094e9">{{$job->status()}}</b>
                                                     </div>
                                                 </div>
                                             </div>
@@ -334,13 +277,11 @@
         </div>
 
 
-
-
             <br>
             <br>
         <div class="form-group form-group">
             <div class="kt-form__control">
-                <label style="color:red">Failure Cause:</label>
+                <label  class="su-90ad96210e">Failure Cause:</label>
                 <select class="form-control" id="failure_cause_id" name="failure_cause_id" required>
 
                     @foreach($failureCauses as $cause)
@@ -354,9 +295,6 @@
         </div>
         <hr>
         <br><br>
-
-
-
 
 
             <!-- Form Footer -->
@@ -540,9 +478,6 @@
                 <div class="modal-body">
 
 
-
-
-
                 </div>
                 <div class="modal-footer" name ="model-footer">
 
@@ -552,8 +487,6 @@
             </div>
         </div>
     </div>
-
-
 
 
 @endsection
@@ -592,8 +525,6 @@
         var lstSelectedJobUNName = "";
         var repeaterName = ""; // should be something like 'repeat[xx]'
         var jobId =0;
-
-
 
 
         function submitDialogFun(Btn) {
@@ -810,7 +741,6 @@
                 });
 
 
-
             if (teethSelected.length !== 0 ){
                 var teethPreSelected = currentJobUnits.val().split(',');
                 // console.log("Lighting up : " + teethPreSelected);
@@ -862,4 +792,3 @@
     <script src="{{asset('assets/js/jquery.repeater.min.js')}}" defer></script>
     <script src="{{asset('assets/js/lightgallery.js')}}"></script>
 @endpush
-

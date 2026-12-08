@@ -9,17 +9,17 @@ class CreateCasePageTest extends TestCase
 {
     public function test_units_dialog_uses_centered_soft_white_shell_styles(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
 
         $this->assertStringContainsString('min-height: calc(100% - 1rem);', $view);
         $this->assertStringContainsString('display: flex;', $view);
         $this->assertStringContainsString('align-items: center;', $view);
-        $this->assertStringContainsString('linear-gradient(145deg, #ffffff 0%, #fbfcff 100%)', $view);
+        $this->assertStringContainsString('background: var(--surface);', $view);
     }
 
     public function test_create_case_page_uses_mobile_first_workflow_without_changing_form_contracts(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
 
         $this->assertStringContainsString('class="cc-workspace"', $view);
         $this->assertStringContainsString('class="cc-primary-column"', $view);
@@ -71,7 +71,7 @@ class CreateCasePageTest extends TestCase
 
     public function test_tooth_selection_updates_job_type_and_materials_with_row_scoped_selectors(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
 
         $this->assertStringContainsString('function getJobBlock(element)', $view);
         $this->assertStringContainsString('currentJobBlock = getJobBlock(element);', $view);
@@ -90,7 +90,7 @@ class CreateCasePageTest extends TestCase
 
     public function test_attachment_previews_use_a_mobile_safe_grid_and_contained_remove_button(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/create.blade.php'));
 
         $this->assertStringContainsString('id="file-preview-list" class="cc-file-preview__list"', $view);
         $this->assertStringContainsString('grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));', $view);

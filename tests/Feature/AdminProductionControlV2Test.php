@@ -9,7 +9,7 @@ class AdminProductionControlV2Test extends TestCase
     public function test_both_designs_render_the_same_two_way_view_toggle(): void
     {
         foreach (['new' => 'production-control-v2', 'classic' => 'admin-dashboardv2'] as $selected => $view) {
-            $source = file_get_contents(base_path("app/Modules/Cases/Resources/views/cases/{$view}.blade.php"));
+            $source = \Tests\Support\ThemeSources::read(base_path("app/Modules/Cases/Resources/views/cases/{$view}.blade.php"));
             $this->assertStringContainsString("@include('cases.partials.operations-view-toggle', ['operationsView' => '{$selected}'])", $source);
             $html = view('cases.partials.operations-view-toggle', ['operationsView' => $selected])->render();
             $this->assertStringContainsString('view=new', $html);
@@ -21,17 +21,17 @@ class AdminProductionControlV2Test extends TestCase
 
     public function test_operations_dashboard_uses_the_new_production_control_view(): void
     {
-        $controller = file_get_contents(
+        $controller = \Tests\Support\ThemeSources::read(
             app_path('Modules/Cases/Http/Controllers/CaseController.php')
         );
-        $view = file_get_contents(
+        $view = \Tests\Support\ThemeSources::read(
             base_path('app/Modules/Cases/Resources/views/cases/production-control-v2.blade.php')
         );
-        $routes = file_get_contents(base_path('routes/web.php'));
+        $routes = \Tests\Support\ThemeSources::read(base_path('routes/web.php'));
 
         $this->assertStringContainsString("'cases.production-control-v2'", $controller);
         $this->assertStringContainsString("'cases.admin-dashboardv2'", $controller);
-        $this->assertStringContainsString("request()->query('view') === 'classic'", $controller);
+        $this->assertStringContainsString("request()->query('view') === 'new'", $controller);
         $this->assertStringContainsString('data-pc-root', $view);
         $this->assertStringContainsString('data-pc-stage-button', $view);
         $this->assertStringContainsString('data-pc-case-list', $view);
@@ -39,7 +39,7 @@ class AdminProductionControlV2Test extends TestCase
         $this->assertStringContainsString('pc-page-header__icon', $view);
         $this->assertStringContainsString('pc-stage-card__icon', $view);
         $this->assertStringContainsString("'icon' =>", $view);
-        $this->assertStringContainsString('admin-production-control-v2.css', $view);
+        $this->assertStringContainsString('production-control-v2-page', $view);
         $this->assertStringContainsString('adminProductionControlV2.js', $view);
         $this->assertStringContainsString("@include('cases.partials.operations-view-toggle', ['operationsView' => 'new'])", $view);
         $this->assertStringContainsString("name('production-control.notes.store')", $routes);
@@ -51,12 +51,12 @@ class AdminProductionControlV2Test extends TestCase
 
     public function test_production_control_assets_are_mobile_first_and_use_the_shared_overlay(): void
     {
-        $css = file_get_contents(public_path('assets/css/admin-production-control-v2.css'));
-        $js = file_get_contents(public_path('assets/js/ysh-custom-js/adminProductionControlV2.js'));
-        $details = file_get_contents(
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/admin-production-control-v2.css'));
+        $js = \Tests\Support\ThemeSources::read(public_path('assets/js/ysh-custom-js/adminProductionControlV2.js'));
+        $details = \Tests\Support\ThemeSources::read(
             base_path('app/Modules/Cases/Resources/views/cases/partials/production-control-details.blade.php')
         );
-        $view = file_get_contents(
+        $view = \Tests\Support\ThemeSources::read(
             base_path('app/Modules/Cases/Resources/views/cases/production-control-v2.blade.php')
         );
 
@@ -110,10 +110,10 @@ class AdminProductionControlV2Test extends TestCase
 
     public function test_work_state_uses_the_legacy_operational_flags_and_employee_visibility(): void
     {
-        $controller = file_get_contents(
+        $controller = \Tests\Support\ThemeSources::read(
             app_path('Modules/Cases/Http/Controllers/CaseController.php')
         );
-        $card = file_get_contents(
+        $card = \Tests\Support\ThemeSources::read(
             base_path('app/Modules/Cases/Resources/views/cases/partials/production-control-case-card.blade.php')
         );
 
@@ -129,11 +129,11 @@ class AdminProductionControlV2Test extends TestCase
 
     public function test_ready_and_in_progress_are_a_toggle_in_the_merged_control_row(): void
     {
-        $view = file_get_contents(
+        $view = \Tests\Support\ThemeSources::read(
             base_path('app/Modules/Cases/Resources/views/cases/production-control-v2.blade.php')
         );
-        $css = file_get_contents(public_path('assets/css/admin-production-control-v2.css'));
-        $js = file_get_contents(public_path('assets/js/ysh-custom-js/adminProductionControlV2.js'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/admin-production-control-v2.css'));
+        $js = \Tests\Support\ThemeSources::read(public_path('assets/js/ysh-custom-js/adminProductionControlV2.js'));
 
         $this->assertStringContainsString('class="pc-control-deck"', $view);
         $this->assertStringContainsString('data-pc-status-toggle="waiting"', $view);

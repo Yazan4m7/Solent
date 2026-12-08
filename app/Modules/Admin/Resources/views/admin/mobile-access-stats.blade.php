@@ -1,22 +1,8 @@
+@push('theme-scopes') admin-admin-mobile-access-stats @endpush
 @extends('layouts.app' ,[ 'pageSlug' => $clientTitle .'s List' ])
 
 @section('content')
-<style>
-.dropdown-toggle::after {
-    display: inline-block !important;
-}
-    .dropdown-menu{
-        color:inherit;
-    }
-.modal-footer{
-    padding: 0 !important;
-}
-@media screen and (max-width: 768px) {
-    table {
-        table-layout: fixed;
-    }
-}
-</style>
+
     @php
         $permissions = Cache::get('user'.Auth()->user()->id);
     @endphp
@@ -52,13 +38,13 @@
                             <thead>
                             <tr >
 
-                                <th  style="font-weight: bold">Name</th>
-                                {{--<th  style="font-weight: bold">Personal Phone</th>--}}
-                                {{--<th  style="font-weight: bold">Clinic Phone</th>--}}
-                                <th  style="font-weight: bold">Doc. 30 Days Access</th>
-                                <th  style="font-weight: bold">Doc. Last sign-in</th>
-                                <th  style="font-weight: bold">Clinic. 30 Days Access</th>
-                                <th  style="font-weight: bold">Clinic. Last sign-in</th>
+                                <th   class="su-21a1be8a0d">Name</th>
+                                {{--<th   class="su-21a1be8a0d">Personal Phone</th>--}}
+                                {{--<th   class="su-21a1be8a0d">Clinic Phone</th>--}}
+                                <th   class="su-21a1be8a0d">Doc. 30 Days Access</th>
+                                <th   class="su-21a1be8a0d">Doc. Last sign-in</th>
+                                <th   class="su-21a1be8a0d">Clinic. 30 Days Access</th>
+                                <th   class="su-21a1be8a0d">Clinic. Last sign-in</th>
 
                             </tr>
                             </thead>
@@ -83,7 +69,6 @@
                                                 class="tabledit-span">{{substr($client->clinicLastSignIn(),0,16)}}</span></td>
 
                                 </tr>
-
 
 
                                 <div class="modal" tabindex="-1" role="dialog" id="actionsDialog{{$client->id}}">
@@ -164,7 +149,6 @@
 
 
                                             </div>
-
 
 
                                         </div>

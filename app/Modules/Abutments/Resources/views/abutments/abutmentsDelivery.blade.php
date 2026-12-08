@@ -36,13 +36,13 @@
                 <div class=" col-sm-6 col-md-3 mb-3">
                     <div class="kt-subheader__search" style="">
                         <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>From (Start of):</span></label>
-                        <input type="date" class="form-control" name="from" value="{{$from}}">
+                        <input dir="ltr" type="date" class="form-control" name="from" value="{{$from}}">
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <div class="kt-subheader__search" style="">
                         <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>To (End of):</span></label>
-                        <input type="date" class="form-control" name="to" value="{{$to}}">
+                        <input dir="ltr" type="date" class="form-control" name="to" value="{{$to}}">
                     </div>
                 </div>
 
@@ -318,7 +318,7 @@
                                                 </div>
                                                 <div class="form-group col-3 " style="margin-bottom: 0px">
 
-                                                    <input type="number" name="qty" class="form=control" style="width: 100%;"
+                                                    <input dir="ltr" type="number" name="qty" class="form=control" style="width: 100%;"
                                                            max="{{$item->remaining_qty}}">
                                                 </div>
                                                 <div class="form-group col-4 " style="margin-left: 5px">

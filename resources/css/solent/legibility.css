@@ -1,0 +1,161 @@
+/* Typography and contrast only; retain the existing dashboard and sidebar structure. */
+@media screen {
+    body.solent-theme .sidebar .solent-sidebar-section-label,
+    body.solent-theme .sidebar .solent-sidebar-section-label > span {
+        color: var(--sidebar-label, var(--text-label)) !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        line-height: 1.5 !important;
+        letter-spacing: .09em !important;
+        opacity: 1;
+        text-transform: uppercase !important;
+    }
+    body.solent-theme .sidebar .nav > .solent-sidebar-section-label {
+        padding: 8px 12px 4px !important;
+    }
+    body.solent-theme .sidebar .nav > .solent-sidebar-section-label > span {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    body.solent-theme .wrapper > .sidebar .korvion-sidebar-brand {
+        flex-shrink: 0;
+        min-height: 76px;
+        padding: 12px 16px;
+    }
+    body.solent-theme .korvion-sidebar-logo-full {
+        width: min(130.9px, 100%);
+        max-height: 62.9px;
+    }
+    body.solent-theme .korvion-sidebar-logo-full--solent {
+        width: 112px;
+        max-height: 42px;
+    }
+    body.solent-theme.white-content .wrapper > .sidebar .sidebar-wrapper {
+        padding: 12px 8px !important;
+    }
+    body.solent-theme .sidebar .solent-sidebar-quick-action {
+        margin: 0 2px 8px;
+    }
+    body.solent-theme .sidebar .solent-sidebar-quick-action > a {
+        min-height: 44px;
+        padding: 6px 12px;
+    }
+    body.solent-theme.white-content .wrapper > .sidebar .nav li > a {
+        min-height: 36px;
+        padding: 3px 9px !important;
+    }
+    @media (max-width: 991px) {
+        body.solent-theme.white-content .wrapper > .sidebar .nav li > a { min-height: 44px; }
+    }
+    body.solent-theme .sidebar .nav {
+        gap: 1px;
+    }
+
+    body.solent-theme .sidebar .solent-sidebar-link-copy {
+        overflow: visible;
+        padding-block: 2px;
+    }
+    body.solent-theme .sidebar .solent-sidebar-link-copy > span {
+        line-height: 1.5;
+        font-size: 13px;
+        font-weight: 600 !important;
+        text-transform: none !important;
+    }
+    body.solent-theme .sidebar .solent-sidebar-link-copy > small {
+        display: none !important;
+        color: var(--text-label) !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        white-space: normal;
+        opacity: 1;
+        letter-spacing: normal;
+        text-transform: lowercase !important;
+    }
+    body.solent-theme .sidebar .solent-sidebar-link-copy > small::first-letter {
+        text-transform: uppercase !important;
+    }
+
+    /* Restore the original menu treatment without changing the scroll container. */
+    body.solent-theme .sidebar .nav li > a,
+    body.solent-theme .sidebar .nav li > a span,
+    body.solent-theme .sidebar .nav li > a p {
+        text-transform: none !important;
+        letter-spacing: normal;
+    }
+    body.solent-theme .sidebar .nav li:not(.active) > a .solent-sidebar-icon-shell {
+        background: transparent !important;
+        border-color: transparent !important;
+    }
+    body.solent-theme .sidebar .solent-sidebar-quick-action__icon {
+        background: transparent;
+    }
+    body.solent-theme .sidebar .solent-sidebar-quick-action__copy small {
+        display: none !important;
+    }
+
+    body.solent-theme .sidebar .nav li > a.solent-sidebar-disabled-link,
+    body.solent-theme .sidebar .nav li > a.solent-sidebar-disabled-link:is(:hover, :focus, :active) {
+        background: transparent !important;
+        color: var(--text-disabled) !important;
+        opacity: 1 !important;
+        cursor: default;
+        box-shadow: none !important;
+        transform: none;
+    }
+    body.solent-theme .sidebar .nav li > a.solent-sidebar-disabled-link :is(.solent-sidebar-link-copy, .solent-sidebar-link-copy > span, .solent-sidebar-icon-shell, svg, i) {
+        color: var(--text-disabled) !important;
+        opacity: 1;
+        cursor: default;
+    }
+    body.solent-theme .sidebar .nav li > a.solent-sidebar-disabled-link .solent-sidebar-soon-badge {
+        color: var(--text-label) !important;
+        background: transparent !important;
+        border: 1px solid var(--text-label);
+        font-size: 11px;
+        font-weight: 600;
+        opacity: 1;
+    }
+
+    body.solent-theme .solent-dash :is(.solent-dash-label, .solent-dash-map-card-kicker, .solent-dash-load-kicker, .solent-dash-map-detail-kicker) {
+        color: var(--text-label) !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        line-height: 1.5;
+        letter-spacing: normal;
+        text-transform: lowercase !important;
+        opacity: 1;
+    }
+    body.solent-theme .solent-dash :is(.solent-dash-label, .solent-dash-map-card-kicker, .solent-dash-load-kicker, .solent-dash-map-detail-kicker)::first-letter {
+        text-transform: uppercase !important;
+    }
+    body.solent-theme .solent-dash :is(.solent-dash-map-card-summary, .solent-dash-activity-meta, .solent-dash-activity-empty, .solent-dash-load-legend, .solent-dash-amount, .solent-dash-percent) {
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 500;
+    }
+    body.solent-theme .solent-dash-map-modal-eyebrow {
+        color: var(--text-label);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: normal;
+        text-transform: lowercase !important;
+    }
+    body.solent-theme .solent-dash-map-modal-eyebrow::first-letter {
+        text-transform: uppercase !important;
+    }
+    /* The map has variable heat colors; a white halo keeps every marker readable. */
+    body.solent-theme .solent-dash-jordan-city text {
+        fill: var(--text-primary);
+        stroke: var(--surface);
+        stroke-width: 3px;
+        stroke-linejoin: round;
+        paint-order: stroke fill;
+        font-size: 12px;
+    }
+}

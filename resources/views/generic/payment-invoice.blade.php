@@ -15,372 +15,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --brand-primary: {{ config('branding.defaults.primary_color') }};
-            --brand-secondary: {{ config('branding.defaults.secondary_color') }};
-            --brand-accent: {{ config('branding.defaults.accent_color') }};
-            --brand-surface: #ffffff;
-            --brand-muted: #6b7280;
-        }
 
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-            direction: rtl;
-        }
-
-        .print-button {
-            display: block;
-            width: 100px;
-            margin: 20px auto;
-            padding: 10px;
-            background-color: var(--brand-primary);
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .invoice-box {
-            width: 800px;
-            margin: auto;
-            padding: 30px;
-            border: 1px solid #eee;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
-            background: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .top-bar {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 12px;
-            background-color: var(--brand-primary);
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #555;
-            margin-top: 20px; /* Space for the top-bar */
-        }
-
-        header .contact-info {
-            text-align: right;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        header .contact-info .name-logo {
-            font-family: 'Times New Roman', Times, serif;
-            font-style: italic;
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #333;
-        }
-
-        header .contact-info .name-logo span {
-            display: block;
-        }
-
-        header .contact-info .phones {
-            margin-top: 10px;
-        }
-
-        header .contact-info .phones span {
-            display: block;
-            font-weight: bold;
-        }
-
-        header .title {
-            text-align: center;
-            color: #111;
-        }
-
-        header .title h1 {
-            margin: 0;
-            font-size: 2.2em;
-            color: var(--brand-accent);
-        }
-
-        header .title h2 {
-            margin: 0;
-            font-size: 1.4em;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: var(--brand-accent);
-        }
-
-        header .title .address {
-            margin-top: 10px;
-            font-size: 1.1em;
-            font-weight: bold;
-        }
-
-        header .logo-area {
-            text-align: center;
-        }
-
-        .logo {
-            width: 100px;
-            height: 100px;
-        }
-
-        .serial-number {
-            color: #d90000;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-top: 10px;
-        }
-
-        .meta-info {
-            display: flex;
-            justify-content: space-between;
-            padding: 15px 0;
-            font-size: 1.1em;
-            font-weight: bold;
-        }
-
-        .meta-info .doctor-field {
-            flex-grow: 1;
-            margin-right: 20px;
-        }
-
-        .dotted-line {
-            border-bottom: 1px dotted #333;
-            display: inline-block;
-            min-width: 200px;
-        }
-
-        .date-field span {
-            margin: 0 5px;
-        }
-
-        .table-container {
-            position: relative;
-            width: 100%;
-            margin-top: 10px;
-        }
-
-        /* Watermark */
-        .table-container::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 300px;
-            height: 300px;
-            opacity: 0.08;
-            z-index: 0;
-            background-image: url("{{ $brandLogo }}");
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: contain;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            position: relative; /* To sit on top of the watermark */
-            z-index: 1;
-        }
-
-        th, td {
-            border: 1px solid #333;
-            padding: 8px;
-            text-align: right;
-            font-size: 1.1em;
-        }
-
-        thead th {
-            background: var(--brand-secondary) !important;
-            text-align: center;
-            font-weight: bold;
-            border-bottom: 2px solid var(--brand-accent);
-            opacity: 0.9;
-        }
-
-        tbody tr {
-            height: 45px;
-        }
-
-        tbody td {
-            vertical-align: top;
-            background: var(--brand-surface) !important;
-            opacity: 1;
-            border-color: rgba(51, 51, 51, 0.15) !important;
-        }
-
-        th:nth-child(1) { width: 20%; }
-        th:nth-child(2) { width: 65%; }
-        th:nth-child(3) { width: 15%; }
-
-        tfoot td {
-            border-top: 2px solid var(--brand-accent);
-            vertical-align: top;
-        }
-
-        .payment-details {
-            padding: 10px;
-            font-weight: bold;
-            line-height: 2;
-        }
-
-        .payment-details .checkbox {
-            display: inline-block;
-            width: 15px;
-            height: 15px;
-            border: 1px solid #333;
-            margin-left: 8px;
-            vertical-align: middle;
-        }
-
-        .totals {
-            padding: 0;
-            background: #f9f9f9;
-        }
-
-        .totals-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .totals-grid span {
-            padding: 12px 8px;
-            display: block;
-            border-bottom: 1px solid #ddd;
-            font-weight: bold;
-        }
-
-        .totals-grid span:nth-child(odd) { /* Labels */
-            border-left: 1px solid #ccc;
-        }
-
-        .totals-grid span:nth-child(7),
-        .totals-grid span:nth-child(8) {
-             border-bottom: none; /* Remove border from last row */
-        }
-
-        footer {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 2px solid #555;
-            display: flex;
-            justify-content: space-around;
-            font-weight: bold;
-            font-size: 0.9em;
-            color: #333;
-        }
-
-        /* New styles for editable fields */
-        .editable-field {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            min-width: 50px; /* Adjust as needed */
-        }
-
-        .editable-field-inline {
-            display: inline-block;
-            text-align: center;
-            position: relative;
-            min-width: 50px; /* Adjust as needed */
-        }
-
-        .editable-field .edit-icon, .editable-field-inline .edit-icon {
-            cursor: pointer;
-            color: #007bff; /* Blue color for edit icon */
-            font-size: 0.8em;
-        }
-
-        .editable-field:hover .edit-icon, .editable-field-inline:hover .edit-icon {
-            /* No change on hover, icon is always visible */
-        }
-
-        .editable-input {
-            border: 1px solid #ccc;
-            padding: 2px 5px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1em;
-            text-align: inherit; /* Inherit text alignment from parent */
-            width: 100%;
-        }
-
-        .edit-icon {
-            display: inline-block;
-            cursor: pointer;
-            color: #007bff;
-            font-size: 0.7em;
-            vertical-align: super;
-            margin-left: 3px;
-        }
-
-        .edit-icon:hover {
-            color: #0056b3;
-        }
-
-        .editable-value {
-            display: inline-block;
-            min-width: 60px;
-        }
-
-        @media print {
-            .edit-icon {
-                display: none !important;
-            }
-            body, html {
-                margin: 0;
-                padding: 0;
-                background: #fff;
-                -webkit-print-color-adjust: exact;
-            }
-            .print-button {
-                display: none;
-            }
-            .invoice-box {
-                box-shadow: none;
-                border: 0;
-                margin: 0;
-                padding: 5px;
-                width: 100%;
-                height: 100%;
-                max-width: 100%;
-                position: absolute;
-                top: 0;
-                left: 0;
-                font-size: 9px;
-            }
-            .invoice-box, .invoice-box table, .invoice-box th, .invoice-box td {
-                font-size: 9px;
-            }
-            .invoice-box th, .invoice-box td {
-                padding: 4px;
-            }
-            .top-bar, header, footer, .meta-info, .table-container {
-                page-break-inside: avoid;
-            }
-            body > *:not(.invoice-box) {
-                display: none;
-            }
-            @page {
-                size: A6 portrait;
-                margin: 0;
-            }
-        }
-    </style>
+@include('components.solent-theme-assets')
 </head>
-<body>
+<body class="solent-theme solent-invoice-document" data-theme-screens="generic-payment-invoice" style="--document-watermark: url(&quot;{{ $brandLogo }}&quot;)">
 
     <button class="print-button" onclick="window.print()">print</button>
 
@@ -402,7 +40,7 @@
             </div>
 
             <div class="contact-info">
-                <div class="phones" style="text-align: left">
+                <div class="su-99ff2f677f phones" >
                     <span>{{ $brandTitle }} Digital Dental Lab</span>
                     <span>Precision - Reliability - Speed</span>
                 </div>
@@ -441,33 +79,26 @@
 
                     <!-- Previous Balance Row -->
                     <tr>
-                        <td style="text-align: center; padding: 8px;">
-                            <span id="previousBalance" class="editable-value">{{ number_format($previousBalance, 2) }}</span><span class="edit-icon">✏️</span>
+                        <td style="padding: 8px;" class="su-65f9d5a3d9">
+                            <span id="previousBalance" class="editable-value" dir="ltr">{{ \App\View\Presenters\DisplayNumber::format($previousBalance, 2) }}</span><span class="edit-icon">✏️</span>
                         </td>
-                        <td colspan="2" style="text-align: right; padding: 8px; border-left: 1px solid #333;">
+                        <td colspan="2" style="padding: 8px;border-left: 1px solid #333;" class="su-30489cbd39">
                             الرصيد المدور
                         </td>
                     </tr>
 
                     <!-- Payment Row (Cash) -->
                     <tr >
-                        <td style="text-align: center; padding: 8px;">
-                            <input type="number"
+                        <td style="padding: 8px;" class="su-65f9d5a3d9">
+                            <input dir="ltr" type="number"
                                    id="paymentAmount"
                                    step="0.01"
                                    placeholder="0.00"
-                                   style="width: 80px;
-                                          text-align: center;
-                                          border: none;
-                                          border-bottom: 1px dotted #333;
-                                          background: transparent;
-                                          font-family: 'Cairo', sans-serif;
-                                          font-size: 1.1em;
-                                          padding: 4px;">
+                                   style="width: 80px;border-bottom: 1px dotted #333;padding: 4px;" class="su-9d00c18210">
                         </td>
-                        <td colspan="2" style="text-align: right; padding: 8px; border-left: 1px solid #333;">
+                        <td colspan="2" style="padding: 8px;border-left: 1px solid #333;" class="su-30489cbd39">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="flex: 1; text-align: right;">
+                                <span style="flex: 1;" class="su-30489cbd39">
                                     دفعة <span id="paymentInWords" style="display: inline-block;">............................................................ {{ $currencyPhraseAr }}</span>
                                 </span>
                                 <span style="margin-left:18px" >نقداً</span>
@@ -482,20 +113,20 @@
 
                     <!-- Balance After Payment Row -->
                     <tr>
-                        <td style="text-align: center; padding: 8px;">
-                            <span id="balanceAfterPayment" class="editable-value">{{ number_format($balanceAfterCase, 2) }}</span><span class="edit-icon">✏️</span>
+                        <td style="padding: 8px;" class="su-65f9d5a3d9">
+                            <span id="balanceAfterPayment" class="editable-value" dir="ltr">{{ \App\View\Presenters\DisplayNumber::format($balanceAfterCase, 2) }}</span><span class="edit-icon">✏️</span>
                         </td>
-                        <td colspan="2" style="text-align: right; padding: 8px; border-left: 1px solid #333;">
+                        <td colspan="2" style="padding: 8px;border-left: 1px solid #333;" class="su-30489cbd39">
                             الرصيد بعد الدفعة
                         </td>
                     </tr>
 
                     <!-- Total Row -->
                     <tr>
-                        <td style="text-align: center; padding: 8px; font-weight: bold;">
-                            <span id="netTotal" class="editable-value">{{ number_format($client->balance, 2) }}</span><span class="edit-icon">✏️</span>
+                        <td style="padding: 8px;" class="su-ca2a0f789b">
+                            <span id="netTotal" class="editable-value" dir="ltr">{{ \App\View\Presenters\DisplayNumber::format($client->balance, 2) }}</span><span class="edit-icon">✏️</span>
                         </td>
-                        <td colspan="2" style="text-align: right; padding: 8px; border-left: 1px solid #333; font-weight: bold;">
+                        <td colspan="2" style="padding: 8px;border-left: 1px solid #333;" class="su-3749eeb137">
                             الإجمالي
                         </td>
                     </tr>
@@ -590,7 +221,7 @@
 
                     const saveChanges = function() {
                         const newValue = parseFloat(input.value) || 0;
-                        spanElement.textContent = newValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                        spanElement.textContent = newValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, '');
                         spanElement.style.display = 'inline-block';
                         input.remove();
                     };
@@ -623,15 +254,13 @@
 
                         // Update balance after payment
                         const newBalance = initialBalance - paymentAmount;
-                        document.getElementById('balanceAfterPayment').textContent = newBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                        document.getElementById('balanceAfterPayment').textContent = newBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, '');
 
                         // Update net total
-                        document.getElementById('netTotal').textContent = newBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                        document.getElementById('netTotal').textContent = newBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, '');
                     });
                 }
             });
         </script>
     </body>
 </html>
-
-

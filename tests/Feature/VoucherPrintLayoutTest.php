@@ -8,7 +8,7 @@ class VoucherPrintLayoutTest extends TestCase
 {
     public function test_voucher_prints_without_the_application_shell_at_full_width(): void
     {
-        $source = file_get_contents(
+        $source = \Tests\Support\ThemeSources::read(
             base_path('app/Modules/Delivery/Resources/views/delivery/view-voucher.blade.php')
         );
         $printBlock = substr($source, strpos($source, '@media  print'));

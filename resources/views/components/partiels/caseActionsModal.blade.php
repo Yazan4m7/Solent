@@ -5,6 +5,7 @@
     'allowDeliveryDateChange' => false,
     'deliveryDateModalId' => null,
     'trashed' => false,
+    'caseState' => null,
 ])
 
 @php
@@ -29,17 +30,26 @@
         ($isAdmin || ($permissions && $permissions->contains('permission_id', 119)));
     $canChangeDeliveryDate = $allowDeliveryDateChange &&
         ($isAdmin || ($permissions && $permissions->contains('permission_id', 110)));
+    $status = $case->status();
+    $statusTone = match (true) {
+        $status === 'Completed' => 'success',
+        $status === 'Assigned To Driver', str_starts_with($status, 'Waiting') => 'warning',
+        $status === 'In-Progress', str_starts_with($status, 'Active') => 'success',
+        $caseState === 'waiting' => 'warning',
+        $caseState === 'active' => 'success',
+        default => 'neutral',
+    };
     $deliveryDate = $case->initial_delivery_date ? \Carbon\Carbon::parse($case->initial_delivery_date)->format('d M Y, g:i a') : 'Not set';
 @endphp
 
 <div class="modal fade solent-case-actions-modal" id="{{ $modalId }}" tabindex="-1" role="dialog"
-     aria-labelledby="{{ $modalId }}-title" aria-hidden="true">
+     aria-labelledby="{{ $modalId }}-title {{ $modalId }}-case-id" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <div>
-                    <span class="solent-case-actions-modal__eyebrow">Case details</span>
-                    <h5 class="modal-title" id="{{ $modalId }}-title">{{ $case->case_id ?: 'Case #' . $case->id }}</h5>
+                    <bdi class="solent-case-actions-modal__eyebrow" id="{{ $modalId }}-case-id" dir="ltr">#{{ $case->id }}</bdi>
+                    <h5 class="modal-title" id="{{ $modalId }}-title">{{ $case->case_id ?: (trans('ui.dom')['Case'] ?? 'Case') }}</h5>
                 </div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -58,11 +68,11 @@
                     </div>
                     <div>
                         <span>Delivery date</span>
-                        <strong>{{ $deliveryDate }}</strong>
+                        <strong><bdi dir="ltr">{{ $deliveryDate }}</bdi></strong>
                     </div>
                     <div>
                         <span>Status</span>
-                        <strong>{{ $case->status() }}</strong>
+                        <strong class="solent-status-pill solent-tone-{{ $statusTone }}">{{ $status }}</strong>
                     </div>
                 </section>
 
@@ -111,9 +121,9 @@
                                 <article class="solent-case-actions-modal__note">
                                     <div>
                                         <strong>{{ $note->writtenBy?->name_initials ?? 'System' }}</strong>
-                                        <time datetime="{{ $note->created_at }}">{{ substr($note->created_at, 0, 16) }}</time>
+                                        <time dir="ltr" datetime="{{ $note->created_at }}">{{ substr($note->created_at, 0, 16) }}</time>
                                     </div>
-                                    <p>{{ $note->note }}</p>
+                                    <p dir="auto">{{ $note->note }}</p>
                                 </article>
                             @endforeach
                         </div>

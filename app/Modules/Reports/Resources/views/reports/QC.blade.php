@@ -1,90 +1,14 @@
+@push('theme-scopes') reports-reports-qc @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Quality Control Report'])
 
 @section('content')
-    <link href="{{asset('assets/css/picker.css')}}" rel="stylesheet">
+    @php
+        $qcMessages = trans('ui.dom');
+        $qcText = static fn ($text) => $qcMessages[$text] ?? $text;
+    @endphp
     <!-- styles to carry on while printing -->
     <div id="style">
-        <style>
-            @media print {
-            footer{display:none}
-            .KorvexPanel {
-                padding-bottom:10px;
-                padding-top:10px;
-                margin-bottom:15px;
-                margin-top:15px;
-                background-color: white;
-            }
-            .row {
-                background-color: transparent;
-            }
-            .no-left-top-border {
-                border-top-color: transparent;
-                border-top-style: solid;
-                border-top-width: 1px;
 
-                border-left-color: transparent;
-                border-left-style: solid;
-                border-left-width: 1px;
-            }
-            td, tr {
-                width: fit-content;
-                height: fit-content;
-            }
-
-            table {
-                border-collapse: collapse;
-                border-spacing: 0;
-                width: 100%;
-                border: 1px solid #ddd;
-            }
-
-            th, td {
-                /*text-align: left;*/
-                padding: 0px;
-            }
-
-            .dataRow:nth-child(even) {
-                background-color: #d0d0d0
-            }
-            table, th, td {
-                border-collapse: collapse;
-                padding:4px;
-            }
-            td{
-                border:1px solid #ddd;
-                border-top: none;
-                border-bottom: none;
-            }
-            .bottom-Border {
-                border-bottom:  1px solid #ddd;
-            }
-            .tableHeaderRow{
-                background-color: #F1F7ED;
-                font-weight: 700;
-            }
-            .subHeaderRow{
-                font-weight: 500;
-                text-align:center;
-                /*background-color: #8e8e8e;*/
-                color:white;
-                padding-top:5px;
-                padding-botton:5px;
-            }
-            .totalsCol{
-                color:black;background-color:#f1f7ed;border-bottom: solid 1px #ddd; padding-left:15px;padding-right:15px;text-align: center;
-            }
-            .totalsRow{
-                color: #404040;
-                text-align: left;
-                border-top: 1px solid #ddd;
-                font-weight: 600;
-                font-size: 0.95rem;
-            }
-            .doctorName{
-                font-weight: bold;
-            }
-            }
-        </style>
     </div>
 
     @include('reports.partials.report-ui')
@@ -92,14 +16,14 @@
     <div class="solent-report-page">
     @include('reports.partials.report-header', [
         'title' => 'QC Summary',
-        'description' => 'Track quality incidents, affected cases, units, failure types, and causes.',
+        'description' => $qcText('Track quality incidents, affected cases, units, failure types, and causes.'),
         'icon' => 'fas fa-shield-alt',
     ])
 
     <form class="kt-form filtersPanel KorvexPanel report-filters" method="GET" action="{{route('QC-report')}}">
         @include('reports.partials.report-section-heading', [
-            'title' => 'Filters',
-            'description' => 'Choose the period, causes, doctors, and failure types.',
+            'title' => $qcText('Filters'),
+            'description' => $qcText('Choose the period, causes, doctors, and failure types.'),
             'icon' => 'fas fa-sliders-h',
         ])
         <div class="report-filter-grid">
@@ -186,25 +110,25 @@
 
     <div class="KorvexPanel report-results" data-report-consolidated="true">
         @include('reports.partials.report-section-heading', [
-            'title' => 'Quality incidents',
-            'description' => 'Detailed failure records matching the selected filters.',
+            'title' => $qcText('Quality incidents'),
+            'description' => $qcText('Detailed failure records matching the selected filters.'),
             'icon' => 'fas fa-clipboard-check',
             'count' => $failureLogs->count(),
-            'countLabel' => 'incidents',
+            'countLabel' => $qcText('incidents'),
         ])
         @include('reports.partials.report-range')
         <div class="report-summary-grid">
             <article class="report-summary-card">
                 <span class="report-summary-icon" aria-hidden="true"><i class="fas fa-clipboard-list"></i></span>
-                <div><span class="report-summary-label">Incidents</span><strong class="report-summary-value">{{ number_format($failureLogs->count()) }}</strong></div>
+                <div><span class="report-summary-label">{{ $qcText('Incidents') }}</span><strong class="report-summary-value">{{ number_format($failureLogs->count()) }}</strong></div>
             </article>
             <article class="report-summary-card">
                 <span class="report-summary-icon" aria-hidden="true"><i class="fas fa-folder-open"></i></span>
-                <div><span class="report-summary-label">Affected cases</span><strong class="report-summary-value">{{ number_format($amountOfCases) }}</strong></div>
+                <div><span class="report-summary-label">{{ $qcText('Affected cases') }}</span><strong class="report-summary-value">{{ number_format($amountOfCases) }}</strong></div>
             </article>
             <article class="report-summary-card">
                 <span class="report-summary-icon" aria-hidden="true"><i class="fas fa-tooth"></i></span>
-                <div><span class="report-summary-label">Affected units</span><strong id="numOfUnitsFailed" class="report-summary-value">{{ number_format($counterTest) }}</strong></div>
+                <div><span class="report-summary-label">{{ $qcText('Affected units') }}</span><strong id="numOfUnitsFailed" class="report-summary-value">{{ number_format($counterTest) }}</strong></div>
             </article>
         </div>
         <div class="report-table-scroll">
@@ -239,7 +163,7 @@
 
 @push('js')
 <script src="{{asset('assets/js/tether.min.js')}}"></script>
-<script src="{{asset('assets/js/datePicker.js')}}"></script>
+<script src="{{asset(mix('assets/js/datePicker.js'))}}"></script>
 
 <script>
     $(document).ready(function () {

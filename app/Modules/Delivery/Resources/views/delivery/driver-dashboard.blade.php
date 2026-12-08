@@ -1,37 +1,8 @@
+@push('theme-scopes') delivery-delivery-driver-dashboard @endpush
 @extends('layouts.app' ,[ 'pageSlug' => 'Delivery Dashboard' ])
 
 @section('content')
-    <style>
-        .waitingBadge {background-color: indianred !important;}
-        .successBadge {background-color: #28a745 !important; }
-        .tab-pane,.col-lg-12,.col-sm-12 {padding:0 !important;}
-        td { padding-top: 0 !important; padding-top:0 !important; }
-        .btn-secondary { margin-bottom: 0 !important;}
-        h5{
-          font-size:18px !important;
-        }
-        @media (max-width: 768px) {
-            .idColumn, .dataTables_length {
-                display: none;
-            }
-            .row{padding:0px;}
-            .card{
-                padding:0px !important;
-            }
-            .stuffContainer{
-                padding-right: 5px !important;
-                padding-left: 5px !important;
-            }
-            .card-body{
-                padding-left: 0.25rem !important;
-                padding-right: 0.25rem !important;
 
-            }
-
-
-
-        }
-    </style>
     @php
     if(!isset($_COOKIE['driverEmpDBTab']))
     $_COOKIE['driverEmpDBTab']='#tab1';
@@ -57,7 +28,7 @@
                             <div class="col-lg-12 col-sm-12">
                                 <div class="card-body color-table">
                                     <div class="card-title border-b mb-4">
-                                        <h5 style="color:#28a745"><b>Delivered Cases</b></h5>
+                                        <h5  class="su-f88440b60f"><b>Delivered Cases</b></h5>
                                     </div>
                                     <table id="datatable" class="dataTable no-footer  order-column  display nowrap compact cell-border" style="width:100%">
                                         <thead>
@@ -93,7 +64,7 @@
                             <div class="col-lg-12 col-sm-12">
                                     <div class="card-body color-table">
                                         <div class="card-title border-b mb-4">
-                                            <h5 style="color:steelblue"><b>Active Cases</b></h5>
+                                            <h5  class="su-a88aa0f517"><b>Active Cases</b></h5>
                                         </div>
                                         <table id="datatable" class="dataTable no-footer  order-column  display nowrap compact cell-border" style="width:100%">
                                             <thead>
@@ -145,7 +116,7 @@
 
                                     <div class="card-body color-table">
                                         <div class="card-title border-b mb-4">
-                                            <h5 style="color:indianred"><b>Waiting Cases</b></h5>
+                                            <h5  class="su-509574f35e"><b>Waiting Cases</b></h5>
                                         </div>
                                         <table id="datatable" class="dataTable no-footer  order-column  display nowrap compact cell-border"  style="width:100%">
                                             <thead>

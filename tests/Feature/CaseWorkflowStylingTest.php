@@ -8,9 +8,9 @@ class CaseWorkflowStylingTest extends TestCase
 {
     public function test_edit_case_uses_the_shared_case_workflow_visual_system(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Cases/Resources/views/cases/edit-case.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Cases/Resources/views/cases/edit-case.blade.php'));
 
-        $this->assertStringContainsString("asset('assets/css/solent-case-workflows.css')", $view);
+        $this->assertStringContainsString("@push('theme-scopes')", $view);
         $this->assertStringContainsString('case-workflow-hero--edit', $view);
         $this->assertStringContainsString('case-workflow-form--edit', $view);
         $this->assertSame(2, substr_count($view, 'case-workflow-summary'));
@@ -25,9 +25,9 @@ class CaseWorkflowStylingTest extends TestCase
 
     public function test_repeat_case_uses_the_same_responsive_workflow_shell(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Failures/Resources/views/failures/repeat-case.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Failures/Resources/views/failures/repeat-case.blade.php'));
 
-        $this->assertStringContainsString("asset('assets/css/solent-case-workflows.css')", $view);
+        $this->assertStringContainsString("@push('theme-scopes')", $view);
         $this->assertStringContainsString('case-workflow-hero--repeat', $view);
         $this->assertStringContainsString('case-workflow-form--repeat', $view);
         $this->assertSame(2, substr_count($view, 'case-workflow-summary'));
@@ -37,9 +37,9 @@ class CaseWorkflowStylingTest extends TestCase
 
     public function test_shared_case_workflow_styles_are_mobile_first_and_rtl_safe(): void
     {
-        $css = file_get_contents(public_path('assets/css/solent-case-workflows.css'));
+        $css = \Tests\Support\ThemeSources::read(public_path('assets/css/solent-case-workflows.css'));
 
-        $this->assertStringContainsString('border-inline-start', file_get_contents(base_path('resources/views/generic/invoices-list.blade.php')));
+        $this->assertStringContainsString('border-inline-start', \Tests\Support\ThemeSources::read(base_path('resources/views/generic/invoices-list.blade.php')));
         $this->assertStringContainsString('margin-inline: auto;', $css);
         $this->assertStringContainsString('html[dir="rtl"] .case-workflow-hero', $css);
         $this->assertStringContainsString('@media (max-width: 767.98px)', $css);
@@ -59,11 +59,11 @@ class CaseWorkflowStylingTest extends TestCase
 
     public function test_invoice_filters_and_results_are_two_themed_bordered_cards(): void
     {
-        $view = file_get_contents(base_path('resources/views/generic/invoices-list.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('resources/views/generic/invoices-list.blade.php'));
 
         $this->assertStringContainsString('invoice-panel invoice-panel--filters', $view);
         $this->assertStringContainsString('invoice-panel invoice-panel--results', $view);
-        $this->assertStringContainsString('background: var(--color-card, #ffffff) !important;', $view);
+        $this->assertStringContainsString('background: var(--color-card, var(--surface)) !important;', $view);
         $this->assertStringContainsString('border-inline-start: 4px solid var(--invoice-accent);', $view);
         $this->assertStringContainsString('grid-template-columns: repeat(4, minmax(0, 1fr));', $view);
         $this->assertStringContainsString('@media (max-width: 575.98px)', $view);

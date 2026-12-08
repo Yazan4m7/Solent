@@ -28,8 +28,7 @@
                 <p class="">{{$case->patient_name}} @if ($key == "finishing")
                     @if($notReadyA) <span
                         style="float:right;margin-left: 5px; line-height: 1;color:#ffa400;font-size: 9px;">
-                        Not <br>
-                        Ready
+                        {{ __('ui.dom.Not Ready') }}
                     </span> @endif
 
                     @if(!$abutmentsReceived) <span
@@ -54,8 +53,8 @@
 
                 @foreach($case->tags as $tag)
                 <i title="{{$tag->originalTagRecord->text}}"
-                    style="color:{{$tag->originalTagRecord->color}}"
-                    class="{{$tag->originalTagRecord->icon}}  fa-lg"></i>
+                    style="--table-tag-color: {{$tag->originalTagRecord->color}}"
+                    class="solent-table-tag {{$tag->originalTagRecord->icon}}  fa-lg"></i>
                 @endforeach
             </td>
         </tr>

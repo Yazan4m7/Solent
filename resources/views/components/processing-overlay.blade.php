@@ -12,8 +12,8 @@
      aria-label="{{ $processingText }}"
      hidden>
     <div class="solent-processing-overlay__panel">
-        <span class="solent-processing-overlay__spinner" aria-hidden="true"></span>
         <strong data-solent-processing-message>{{ $processingText }}</strong>
+        <span class="solent-processing-overlay__skeleton" aria-hidden="true"><span></span><span></span><span></span></span>
     </div>
 </div>
 
@@ -29,7 +29,7 @@
                 if (!overlay) return;
 
                 var label = overlay.querySelector('[data-solent-processing-message]');
-                if (label && message) label.textContent = String(message);
+                if (label) label.textContent = message ? String(message) : overlay.getAttribute('aria-label');
                 overlay.hidden = false;
                 document.body.classList.add('solent-processing');
             },

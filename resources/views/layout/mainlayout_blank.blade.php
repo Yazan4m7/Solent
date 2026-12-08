@@ -4,10 +4,12 @@
     @include('components.i18n-assets')
     @include('layout.partials.head')
     @yield("head")
+    @brandStyles
+    @include('components.solent-theme-assets')
 
 
 </head>
-<body class="sticky-header">
+<body class="sticky-header solent-theme" data-theme-screens="@stack('theme-scopes')">
 
 <section>
 
@@ -16,7 +18,7 @@
     <div class="body-content">
         <!-- header section start-->
         @if (config('site_vars.environment') == 'testing')
-        <div style="pointer-events: none;opacity:0.2;z-index:10000;position: fixed;bottom: 30px;right:20px;color:red;font-size: 55px;font-weight: bolder"> {{strtoupper(config('site_vars.environment') . ' ' . 'environment') }}</div>
+        <div style="pointer-events: none;opacity:0.2;z-index:10000;position: fixed;bottom: 30px;right:20px;" class="su-f72203c46f"> {{strtoupper(config('site_vars.environment') . ' ' . 'environment') }}</div>
         @endif
         <div class="container-fluid">
 

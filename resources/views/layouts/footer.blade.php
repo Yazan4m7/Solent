@@ -226,7 +226,7 @@
             document.cookie = name + "=" + (value || "") + expires + "; path=/";
         }
 
-        let datePickersInPage = $('.SDTP');
+        let datePickersInPage = $('.SDTP:not(.solent-native-date)');
         $(document).ready(function () {
             $('.body-content').click(function (e) {
                 var body = jQuery('body');
@@ -331,7 +331,7 @@
         });
 
         function setDateTimePickersInPage() {
-            datePickersInPage = $('.SDTP');
+            datePickersInPage = $('.SDTP:not(.solent-native-date)');
         }
 
         function formatDateForSubmittion() {
@@ -418,6 +418,9 @@
         const navbarToggle = document.querySelector('.solent-mobile-sidebar-toggle');
         const sidebarClose = document.querySelector('.solent-sidebar-close');
         const overlay = document.getElementById('overlay');
+        const sidebar = document.getElementById('solent-sidebar');
+        const main = document.querySelector('.main-panel');
+        const mobileSidebar = window.matchMedia('(max-width: 991.98px)');
 
         const setSidebarOpen = function (isOpen) {
             document.documentElement.classList.toggle('nav-open', isOpen);
@@ -431,10 +434,24 @@
                     : (window.SolentI18n?.messages?.['Open menu'] || 'Open menu'));
             }
 
-            if (overlay) {
-                overlay.classList.toggle('active', isOpen);
+            overlay?.classList.toggle('active', isOpen);
+            if (!sidebar || !main) return;
+
+            const focusWasInSidebar = sidebar.contains(document.activeElement);
+            sidebar.inert = mobileSidebar.matches && !isOpen;
+            main.inert = isOpen;
+            if (isOpen) {
+                sidebar.setAttribute('role', 'dialog');
+                sidebar.setAttribute('aria-modal', 'true');
+                sidebarClose?.focus();
+            } else {
+                sidebar.removeAttribute('role');
+                sidebar.removeAttribute('aria-modal');
+                if (mobileSidebar.matches && focusWasInSidebar) navbarToggle?.focus();
             }
         };
+
+        if (sidebar) sidebar.inert = mobileSidebar.matches;
 
         if (navbarToggle) {
             navbarToggle.setAttribute('aria-expanded', 'false');
@@ -457,25 +474,27 @@
         }
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && document.documentElement.classList.contains('nav-open')) {
+            if (event.key === 'Escape' && document.documentElement.classList.contains('nav-open') &&
+                !sidebar?.querySelector('.solent-sidebar-account .dropdown-menu.show')) {
+                event.preventDefault();
                 setSidebarOpen(false);
                 navbarToggle?.focus();
             }
         });
 
-        window.addEventListener('resize', function () {
-            if (window.innerWidth > 991 && document.documentElement.classList.contains('nav-open')) {
+        mobileSidebar.addEventListener('change', function () {
+            if (!mobileSidebar.matches || !document.documentElement.classList.contains('nav-open')) {
                 setSidebarOpen(false);
             }
         });
     </script>
 
     <div class="copyright">
-        <span class="solent-app-release" dir="ltr" style="margin-inline-end: 12px; color: #8a8f98; font-size: 11px; white-space: nowrap;">
-            Version 1.1 &middot; Updated Aug 2026
+        <span class="su-690ecd693d solent-app-release" dir="ltr" style="margin-inline-end: 12px;white-space: nowrap;">
+            Version 1.3 &middot; Updated Nov 2026
         </span>
         {{ now()->year }}
-        <a target="_blank">©  <b style="color: var(--brand-primary, #c89b3c)"> Korvion </b></a>
+        <a target="_blank">©  <b  class="su-86d1edcf8c"> Korvion </b></a>
 
     </div>
     <script>

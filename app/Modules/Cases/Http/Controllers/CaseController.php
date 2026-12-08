@@ -160,6 +160,29 @@ class CaseController extends Controller
             'implants', 'abutments', 'materials', 'types', 'impressionTypes', 'tags', 'tagsAsArray', 'jobTypeMaterials', 'stage', 'jobs'));
     }
 
+    public function printBoxSticker($id)
+    {
+        $case = sCase::with(['client', 'jobs.jobType'])->findOrFail($id);
+        $jobLines = $case->jobs
+            ->groupBy(fn ($job) => $job->jobType->name ?? '—')
+            ->map(fn ($jobs) => $jobs->sum(function ($job) {
+                return count(array_filter(array_map('trim', explode(',', $job->unit_num ?? '')), 'strlen'));
+            }));
+
+        return response()->view('cases.box-sticker', compact('case', 'jobLines'))
+            ->header('Cache-Control', 'private, no-store')
+            ->header('X-Robots-Tag', 'noindex');
+    }
+
+    private function validateStickerFields(Request $request): array
+    {
+        return $request->validate([
+            'clinic_name' => ['nullable', 'string', 'max:160'],
+            'patient_file_number' => ['nullable', 'string', 'max:80'],
+            'received_on' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+    }
+
     // returns the view to create the case
     public function create()
     {
@@ -200,6 +223,7 @@ class CaseController extends Controller
     // takes inputs and creates a new case
     public function returnCreate(Request $request)
     {
+        $stickerFields = $this->validateStickerFields($request);
         $jobs = collect($request->input('repeat', []));
 
         if ($jobs->filter(fn ($job) => is_array($job) && filled($job['units'] ?? null))->isEmpty()) {
@@ -233,6 +257,7 @@ class CaseController extends Controller
         $case->impression_type = $request->impression_type;
         $case->initial_delivery_date = $request->delivery_date;
         $case->created_by = Auth()->user()->id;
+        $case->fill($stickerFields);
         $case->save();
 
 
@@ -382,13 +407,17 @@ class CaseController extends Controller
         if (!$doctor) {
             return back()->with('error', "Doctor not found");
         }
-        $transaction = DB::transaction(function () use ($request, $doctor) {
+        $stickerFields = $this->validateStickerFields($request);
+        $transaction = DB::transaction(function () use ($request, $stickerFields) {
             $case = sCase::where('id', $request->id)->first();
             if (!$case) {
                 return false;
             }
-            $case->case_id = $request->caseId1 . $request->caseId2 . $request->caseId3 . '_' . $request->caseId4;
+            if ($request->filled(['caseId1', 'caseId2', 'caseId3', 'caseId4'])) {
+                $case->case_id = $request->caseId1 . $request->caseId2 . $request->caseId3 . '_' . $request->caseId4;
+            }
             $case->patient_name = $request->patient_name;
+            $case->fill($stickerFields);
             $case->doctor_id = $request->doctor;
             $case->impression_type = $request->impression_type;
             $case->initial_delivery_date = $request->delivery_date;
@@ -400,17 +429,17 @@ class CaseController extends Controller
 
                     array_push($jobsLeftInTheForm, $jobId);
                     if (isset($job["material_id" . $jobId])) {
-                        $job2 = job::where('id', $jobId)->first();
+                        $job2 = $case->jobs()->findOrFail($jobId);
                         $job2->update(['unit_num' => $job["units" . $jobId], 'type' => $job["jobType" . $jobId],
-                            'color' => $job["color" . $jobId] ?? 'None', 'style' => $job["style" . $jobId] ?? 'None',
+                            'color' => $job["color" . $jobId] ?? 'None', 'style' => $job["style" . $jobId] ?? $job2->style ?? 'None',
                             'abutment' => $job["abutment" . $jobId] ?? '0', 'implant' => $job["implant" . $jobId] ?? '0',
                             'material_id' => $job["material_id" . $jobId], 'doctor_id' => $request->doctor,
                         ]);
                         $job2->unit_price = material::FindOrFail($job["material_id" . $jobId])->price - ($this->getDiscount($job2, $case) / count(explode(',', $job2->unit_num)));
                         $job2->save();
                     } else {
-                        $job2 = job::where('id', $jobId)->first();
-                        $job2->update(['unit_num' => $job["units" . $jobId], 'type' => $job["jobType" . $jobId], 'color' => $job["color" . $jobId], 'style' => $job["style" . $jobId] ?? 'None', 'abutment' => null, 'implant' => null, 'material_id' => $job["material_id" . $jobId], 'doctor_id' => $request->doctor]);
+                        $job2 = $case->jobs()->findOrFail($jobId);
+                        $job2->update(['unit_num' => $job["units" . $jobId], 'type' => $job["jobType" . $jobId], 'color' => $job["color" . $jobId], 'style' => $job["style" . $jobId] ?? $job2->style ?? 'None', 'abutment' => null, 'implant' => null, 'material_id' => $job["material_id" . $jobId], 'doctor_id' => $request->doctor]);
                         $job2->unit_price = material::FindOrFail($job["material_id" . $jobId])->price - ($this->getDiscount($job2, $case) / count(explode(',', $job2->unit_num)));
                         $job2->save();
                     }
@@ -435,7 +464,7 @@ class CaseController extends Controller
             // dd($request->repeat2);
             if ($request->repeat2)
                 foreach ($request->repeat2 as $job) {
-                    if (isset($job["units"])) {
+                    if (isset($job["units"]) && trim((string) $job["units"]) !== '') {
                         $i++;
 
                         $newJob = new job();
@@ -936,9 +965,9 @@ class CaseController extends Controller
         $executionTime = microtime(true) - $startTime;
         \Log::info("Dashboard loaded in {$executionTime} seconds");
 
-        $dashboardView = request()->query('view') === 'classic'
-            ? 'cases.admin-dashboardv2'
-            : 'cases.production-control-v2';
+        $dashboardView = request()->query('view') === 'new'
+            ? 'cases.production-control-v2'
+            : 'cases.admin-dashboardv2';
 
         return view($dashboardView, compact(
             'labs', 'wDesign', 'aDesign',
@@ -1735,7 +1764,8 @@ class CaseController extends Controller
 
     public function globalSearch(Request $request)
     {
-        $searchText = trim((string) $request->input('searchText', ''));
+        $term = $request->input('searchText');
+        $searchText = is_string($term) ? trim($term) : '';
         $isSearchResults = true;
 
         if ($searchText === '') {
@@ -1744,18 +1774,28 @@ class CaseController extends Controller
             return view('cases.index', compact('cases', 'isSearchResults'));
         }
 
-        // split on 1+ whitespace & ignore empty (eg. trailing space)
         $searchValues = preg_split('/\s+/', $searchText, -1, PREG_SPLIT_NO_EMPTY);
-        $cases = sCase::query();
-        $cases = $cases->where(function ($q) use ($searchValues) {
-            foreach ($searchValues as $value) {
-                $q->orWhere('patient_name', 'like', "%{$value}%");
+        $canViewDoctors = auth()->user()->is_admin || Cache::get('user' . auth()->id())?->contains('permission_id', 107);
+        $cases = sCase::query()->where(function ($query) use ($searchValues, $searchText, $canViewDoctors) {
+            $query->where('case_id', $searchText);
+            if (ctype_digit($searchText)) {
+                $query->orWhere('id', $searchText);
             }
-        });
 
-        $cases = $cases->orderByRaw('-`actual_delivery_date` ASC')->orderBy("initial_delivery_date", 'asc')->get();
+            foreach ($searchValues as $value) {
+                $query->orWhere('patient_name', 'like', "%{$value}%");
+            }
 
-        return view('cases.index', compact('cases', 'isSearchResults'));
+            if ($canViewDoctors) {
+                $query->orWhereHas('client', fn ($doctor) => $doctor->where('name', 'like', "%{$searchText}%"));
+            }
+        })->orderByRaw('-`actual_delivery_date` ASC')->orderBy('initial_delivery_date')->orderBy('id')->simplePaginate(25)->withQueryString();
+
+        $doctorMatches = $canViewDoctors
+            ? client::where('name', 'like', "%{$searchText}%")->orderBy('name')->limit(12)->get(['id', 'name'])
+            : collect();
+
+        return view('cases.index', compact('cases', 'isSearchResults', 'doctorMatches', 'searchText'));
     }
 
     public function rejectedCases(Request $request)

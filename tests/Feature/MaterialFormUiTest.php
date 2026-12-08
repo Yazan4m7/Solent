@@ -8,8 +8,8 @@ class MaterialFormUiTest extends TestCase
 {
     public function test_create_and_edit_material_forms_share_the_sigma_inspired_ui(): void
     {
-        $create = file_get_contents(base_path('app/Modules/Materials/Resources/views/create.blade.php'));
-        $edit = file_get_contents(base_path('app/Modules/Materials/Resources/views/edit.blade.php'));
+        $create = \Tests\Support\ThemeSources::read(base_path('app/Modules/Materials/Resources/views/create.blade.php'));
+        $edit = \Tests\Support\ThemeSources::read(base_path('app/Modules/Materials/Resources/views/edit.blade.php'));
 
         foreach ([$create, $edit] as $form) {
             $this->assertStringContainsString("@include('materials::_form-styles')", $form);
@@ -36,10 +36,10 @@ class MaterialFormUiTest extends TestCase
 
     public function test_material_form_is_mobile_first_and_uses_sigma_style_controls(): void
     {
-        $styles = file_get_contents(base_path('app/Modules/Materials/Resources/views/_form-styles.blade.php'));
-        $script = file_get_contents(base_path('app/Modules/Materials/Resources/views/_form-script.blade.php'));
+        $styles = \Tests\Support\ThemeSources::read(base_path('app/Modules/Materials/Resources/views/_form-styles.blade.php'));
+        $script = \Tests\Support\ThemeSources::read(base_path('app/Modules/Materials/Resources/views/_form-script.blade.php'));
 
-        $this->assertStringContainsString('--material-accent: #0f766e;', $styles);
+        $this->assertStringContainsString('--material-accent: var(--accent);', $styles);
         $this->assertStringContainsString('grid-template-columns: minmax(190px, 1fr)', $styles);
         $this->assertStringContainsString('@media (max-width: 767.98px)', $styles);
         $this->assertStringContainsString('grid-template-columns: minmax(0, 1fr);', $styles);
@@ -51,7 +51,7 @@ class MaterialFormUiTest extends TestCase
 
     public function test_material_controller_validates_the_fields_presented_by_both_forms(): void
     {
-        $controller = file_get_contents(base_path('app/Modules/Materials/Http/Controllers/MaterialController.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Materials/Http/Controllers/MaterialController.php'));
 
         $this->assertStringContainsString("'mat_name' => 'required|max:30'", $controller);
         $this->assertStringContainsString("'price' => 'required|numeric'", $controller);

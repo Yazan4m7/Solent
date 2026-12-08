@@ -1,14 +1,18 @@
-@extends('layouts.app', ['pageSlug' => 'Materials List'])
+@php($listPageTitle = 'Materials List')
+@extends('layouts.app', ['pageSlug' => $listPageTitle])
 @section('content')
+
+    <x-page-header :title="trans('ui.dom')[$listPageTitle] ?? $listPageTitle">
+        <div class="row">
+            <div class="col-12 solent-config-create-row"> <a href="{{ route('material-add') }}"><button
+                        type="button" class="btn btn-secondary solent-page-primary"><i class="fa fa-plus-circle"></i> Add
+                        Material</button></a> </div>
+        </div>
+    </x-page-header>
     <div class="row">
         <div class="col-lg-12 col-sm-12">
             <div class=" m-b-30">
                 <div class="">
-                    <div class="row">
-                        <div class="col-12 solent-config-create-row"> <a href="{{ route('material-add') }}"><button
-                                    type="button" class="btn btn-secondary"><i class="fa fa-plus-circle"></i> Add
-                                    Material</button></a> </div>
-                    </div>
 
                     <p class="text-muted"></p>
                     <div class="">
@@ -24,7 +28,7 @@
                                 @foreach ($materials as $material)
                                     <tr id="{{ $material->id }}" class="odd clickable" data-toggle="modal"
                                         data-target="#actionsDialog{{ $material->id }}">
-                                        <td><span class="tabledit-span tabledit-identifier">{{ $material->id }}</span><input
+                                        <td><span class="tabledit-span tabledit-identifier" dir="ltr">{{ $material->id }}</span><input
                                                 class="tabledit-input tabledit-identifier" type="hidden" name="id"
                                                 value="1" disabled=""></td>
                                         <td class="tabledit-view-mode"><span

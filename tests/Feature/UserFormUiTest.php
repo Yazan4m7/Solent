@@ -8,8 +8,8 @@ class UserFormUiTest extends TestCase
 {
     public function test_create_and_edit_user_forms_share_the_reference_ui(): void
     {
-        $create = file_get_contents(base_path('app/Modules/Users/Resources/views/users/create.blade.php'));
-        $edit = file_get_contents(base_path('app/Modules/Users/Resources/views/users/edit.blade.php'));
+        $create = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/create.blade.php'));
+        $edit = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/edit.blade.php'));
 
         foreach ([$create, $edit] as $form) {
             $this->assertStringContainsString("@include('users._form-styles')", $form);
@@ -17,7 +17,7 @@ class UserFormUiTest extends TestCase
             $this->assertStringContainsString("@include('users._access-script')", $form);
             $this->assertStringContainsString('class="kt-form user-management-form"', $form);
             $this->assertStringContainsString('id="status" name="status"', $form);
-            $this->assertStringContainsString('name="permission[]"', file_get_contents(base_path('app/Modules/Users/Resources/views/users/_permissions-box.blade.php')));
+            $this->assertStringContainsString('name="permission[]"', \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/_permissions-box.blade.php')));
         }
 
         $this->assertStringContainsString("action=\"{{ route('new-user') }}\"", $create);
@@ -25,16 +25,16 @@ class UserFormUiTest extends TestCase
         $this->assertStringContainsString('name="id" value="{{ $user->id }}"', $edit);
         $this->assertStringNotContainsString('<select', $edit);
 
-        $controller = file_get_contents(base_path('app/Modules/Users/Http/Controllers/UserController.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Http/Controllers/UserController.php'));
         $this->assertStringContainsString("'status' => \$request->has('status_control_present')", $controller);
         $this->assertStringContainsString("? (\$request->status == 'on' ? 1 : 0)", $controller);
     }
 
     public function test_permissions_panel_is_scrollable_responsive_and_uses_state_badges(): void
     {
-        $styles = file_get_contents(base_path('app/Modules/Users/Resources/views/users/_form-styles.blade.php'));
-        $permissions = file_get_contents(base_path('app/Modules/Users/Resources/views/users/_permissions-box.blade.php'));
-        $script = file_get_contents(base_path('app/Modules/Users/Resources/views/users/_access-script.blade.php'));
+        $styles = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/_form-styles.blade.php'));
+        $permissions = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/_permissions-box.blade.php'));
+        $script = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/_access-script.blade.php'));
 
         $this->assertStringContainsString('grid-template-columns: repeat(5, minmax(170px, 1fr));', $styles);
         $this->assertStringContainsString('max-height: min(420px, 55vh);', $styles);
@@ -53,8 +53,8 @@ class UserFormUiTest extends TestCase
 
     public function test_create_user_uses_one_card_and_the_profile_picker_is_scoped(): void
     {
-        $create = file_get_contents(base_path('app/Modules/Users/Resources/views/users/create.blade.php'));
-        $picker = file_get_contents(resource_path('views/components/user-image-picker.blade.php'));
+        $create = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Resources/views/users/create.blade.php'));
+        $picker = \Tests\Support\ThemeSources::read(resource_path('views/components/user-image-picker.blade.php'));
 
         $this->assertStringContainsString('class="card user-management-card"', $create);
         $this->assertStringContainsString('class="user-management-card__header"', $create);
@@ -88,7 +88,7 @@ class UserFormUiTest extends TestCase
 
     public function test_edit_password_uses_the_new_password_only_after_confirmation(): void
     {
-        $controller = file_get_contents(base_path('app/Modules/Users/Http/Controllers/UserController.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Users/Http/Controllers/UserController.php'));
         $rules = [
             'password' => 'nullable|confirmed|min:1|max:200|required_with:password_confirmation',
             'password_confirmation' => 'nullable|min:1|max:200|required_with:password',

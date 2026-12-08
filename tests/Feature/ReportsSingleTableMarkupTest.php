@@ -17,7 +17,7 @@ class ReportsSingleTableMarkupTest extends TestCase
         ];
 
         foreach ($reportViews as $reportView) {
-            $view = file_get_contents(base_path("app/Modules/Reports/Resources/views/reports/{$reportView}"));
+            $view = \Tests\Support\ThemeSources::read(base_path("app/Modules/Reports/Resources/views/reports/{$reportView}"));
 
             $this->assertSame(1, substr_count($view, '<table'), $reportView);
             $this->assertStringContainsString('data-report-consolidated="true"', $view, $reportView);
@@ -26,7 +26,7 @@ class ReportsSingleTableMarkupTest extends TestCase
             $this->assertStringContainsString('far fa-calendar', $view, $reportView);
         }
 
-        $rangePartial = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/partials/report-range.blade.php'));
+        $rangePartial = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/partials/report-range.blade.php'));
         $this->assertStringContainsString("format('Y-m-d H:i')", $rangePartial);
         $this->assertStringContainsString('class="report-applied-range"', $rangePartial);
     }
@@ -42,7 +42,7 @@ class ReportsSingleTableMarkupTest extends TestCase
         ];
 
         foreach ($reportViews as $reportView) {
-            $view = file_get_contents(base_path("app/Modules/Reports/Resources/views/reports/{$reportView}"));
+            $view = \Tests\Support\ThemeSources::read(base_path("app/Modules/Reports/Resources/views/reports/{$reportView}"));
 
             $this->assertStringContainsString('class="solent-report-page"', $view, $reportView);
             $this->assertStringContainsString("@include('reports.partials.report-header'", $view, $reportView);
@@ -50,15 +50,15 @@ class ReportsSingleTableMarkupTest extends TestCase
             $this->assertStringContainsString('Apply Filters', $view, $reportView);
         }
 
-        $header = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/partials/report-header.blade.php'));
+        $header = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/partials/report-header.blade.php'));
         $this->assertSame(5, substr_count($header, "'route' =>"));
         $this->assertStringContainsString('aria-current="page"', $header);
     }
 
     public function test_materials_usage_keeps_its_detail_table_and_matches_the_shared_theme(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/case-materials-report.blade.php'));
-        $reportUi = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/partials/report-ui.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/case-materials-report.blade.php'));
+        $reportUi = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/partials/report-ui.blade.php'));
 
         $this->assertSame(1, substr_count($view, '<table'));
         $this->assertStringContainsString('materials-usage-table', $view);
@@ -70,7 +70,7 @@ class ReportsSingleTableMarkupTest extends TestCase
 
     public function test_qc_metrics_use_the_shared_report_summary_cards(): void
     {
-        $view = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/QC.blade.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/QC.blade.php'));
 
         $this->assertStringContainsString('class="report-summary-grid"', $view);
         $this->assertSame(3, substr_count($view, 'class="report-summary-card"'));
@@ -79,7 +79,7 @@ class ReportsSingleTableMarkupTest extends TestCase
 
     public function test_qc_report_uses_chronological_range_bounds_and_filters_doctors_in_the_query(): void
     {
-        $controller = file_get_contents(base_path('app/Modules/Reports/Http/Controllers/ReportsController.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Http/Controllers/ReportsController.php'));
 
         $this->assertStringContainsString("collect(\$selectedMonths)->sort()->values()", $controller);
         $this->assertStringContainsString("->whereBetween('created_at', [\$rangeStart, \$rangeEnd])", $controller);
@@ -88,8 +88,8 @@ class ReportsSingleTableMarkupTest extends TestCase
 
     public function test_repeats_report_provides_chronological_range_bounds_to_the_view(): void
     {
-        $controller = file_get_contents(base_path('app/Modules/Reports/Http/Controllers/ReportsController.php'));
-        $view = file_get_contents(base_path('app/Modules/Reports/Resources/views/reports/repeats.blade.php'));
+        $controller = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Http/Controllers/ReportsController.php'));
+        $view = \Tests\Support\ThemeSources::read(base_path('app/Modules/Reports/Resources/views/reports/repeats.blade.php'));
 
         preg_match('/public function repeatsReport\(Request \$request\)(.*?)public function homeScreen/s', $controller, $matches);
         $repeatsMethod = $matches[1] ?? '';

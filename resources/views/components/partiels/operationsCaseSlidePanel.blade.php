@@ -31,6 +31,7 @@
 
 <x-partiels.caseActionsModal
     :case="$case"
+    :caseState="$caseState"
     :modalId="'caseActionsModal-' . $panelSuffix">
     <x-slot name="operationsActions">
         @if($stageNumber && $caseState === 'waiting')

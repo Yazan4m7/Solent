@@ -215,7 +215,7 @@ class EmployeeProductionBoardV2Test extends TestCase
         $css = $this->source(public_path('assets/css/employee-production-board-v2.css'));
 
         $this->assertStringContainsString('data-epb-root', $view);
-        $this->assertStringContainsString('employee-production-board-v2.css', $view);
+        $this->assertStringContainsString('employee-production-board-v2-page', $view);
         $this->assertStringContainsString('employeeProductionBoardV2.js', $view);
         $this->assertStringContainsString('data-epb-board-fragment', $board);
         $this->assertStringContainsString('data-epb-case-card', $card);
@@ -371,9 +371,9 @@ class EmployeeProductionBoardV2Test extends TestCase
 
     private function source(string $path): string
     {
-        $this->assertFileExists($path);
+        $this->assertFileExists(\Tests\Support\ThemeSources::currentPath($path));
 
-        $source = file_get_contents($path);
+        $source = \Tests\Support\ThemeSources::read($path);
         $this->assertIsString($source);
 
         return $source;

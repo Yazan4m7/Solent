@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'section' => 'Stock',
+    'materials' => 'Stock materials',
+    'movements' => 'Stock movements',
+    'add_material' => 'Add material',
+    'save_material' => 'Save material',
+    'material_created' => 'Material added.',
+    'no_materials' => 'No stock materials yet.',
+    'name' => 'Material name',
+    'code' => 'Item code',
+    'unit' => 'Unit',
+    'code_hint' => 'Use English letters, numbers, dots, hyphens or underscores.',
+    'on_hand' => 'On hand',
+    'record_movement' => 'Record movement',
+    'type' => 'Movement type',
+    'receive' => 'Receive',
+    'issue' => 'Issue',
+    'quantity' => 'Quantity',
+    'notes' => 'Notes (optional)',
+    'save_movement' => 'Save movement',
+    'movement_saved' => 'Stock movement recorded.',
+    'no_movements' => 'No stock movements yet.',
+    'invalid_quantity' => 'Enter a positive quantity with up to three decimal places.',
+    'insufficient_stock' => 'The issue quantity exceeds the available stock.',
+    'movement_already_saved' => 'This form has already recorded a movement. Reload the page to start another one.',
+];

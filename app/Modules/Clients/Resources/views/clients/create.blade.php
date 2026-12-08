@@ -78,7 +78,7 @@
                                         <label>Discount:</label>
                                     </div>
                                     <div class="kt-form__control">
-                                        <input type="number" class="form-control" name="discount" min="0" max="100">
+                                        <input dir="ltr" type="number" class="form-control" name="discount" min="0" max="100">
                                     </div>
                                 </div>
                                 <div class="d-md-none kt-margin-b-10"></div>

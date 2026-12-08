@@ -6,21 +6,9 @@
     <title>{{ trans('ui.dom')[$pageSlug ?? ''] ?? ($pageSlug ?? 'Print') }}</title>
     @brandStyles
     @stack('css')
-    <style>
-        html,
-        body {
-            margin: 0;
-            min-height: 100%;
-            background: #ffffff;
-            font-family: "Cairo", "Segoe UI", Arial, sans-serif;
-        }
-
-        .statement-toolbar {
-            display: none !important;
-        }
-    </style>
+    @include('components.solent-theme-assets')
 </head>
-<body class="print-document">
+<body class="print-document solent-theme" data-theme-screens="@stack('theme-scopes')">
     @yield('content')
     @stack('js')
 </body>

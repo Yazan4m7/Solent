@@ -14,13 +14,13 @@
                         <div class="kt-subheader__search" style="">
                             <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>From:</span></label>
 
-                            <input class="form-control SDTP" name="from"  type="text"   value="{{$from ?? ''}}" required readonly/>
+                            <input dir="ltr" class="form-control SDTP" name="from"  type="text"   value="{{$from ?? ''}}" required readonly/>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-3 mb-3">
                         <div class="kt-subheader__search" style="">
                             <label class="solent-filter-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>To:</span></label>
-                            <input class="form-control SDTP" name="to"  type="text"   value="{{$to ?? ''}}" required readonly/>
+                            <input dir="ltr" class="form-control SDTP" name="to"  type="text"   value="{{$to ?? ''}}" required readonly/>
 
                         </div>
                     </div>
@@ -76,7 +76,7 @@
             <div class=" m-b-30">
                 <div class=" table-responsive">
                     <h5 class="header-title">Total Amount</h5>
-                    <h2 style=""><span style="font-weight: bold;color:#a13030">{{number_format($payments->sum('amount'))}}</span> <span style="font-weight: bold;font-size:18px;">{{ $currencyLabel }}</span></h2>
+                    <h2 style=""><span class="su-ccff0e815e" dir="ltr">{{\App\View\Presenters\DisplayNumber::format($payments->sum('amount'), 3)}}</span> <span  class="su-88b4d731d5">{{ $currencyLabel }}</span></h2>
                     <p class="text-muted"></p>
                     <div class="table-odd">
                         <div id="datatable_wrapper" class=""><div class="row"><div class="col-sm-12">
@@ -99,10 +99,10 @@
                                         @endphp
                                         @foreach($payments as $payment)
                                             <tr role="row" class="odd clickable"  data-toggle="modal" data-target="#actionsDialog{{$payment->id}}">
-                                                <td class="sorting_1">{{$payment->id}}</td>
+                                                <td class="sorting_1" dir="ltr">{{$payment->id}}</td>
                                                 <td>{{$payment->collectorUserRecord->name_initials }}</td>
                                                 <td>{{$payment->client->name}}</td>
-                                                <td>{{$payment->amount}} {{ $currencyLabel }}</td>
+                                                <td class="solent-number-cell" dir="ltr">{{\App\View\Presenters\DisplayNumber::format($payment->amount, 3)}} {{ $currencyLabel }}</td>
                                                 <td>{{$payment->from_bank ? $payment->notes : "Cash"}}</td>
 
                                                 <td>{{substr($payment->created_at,0,16) }}</td>
@@ -133,7 +133,7 @@
                                                                 </div>
                                                                 <div class="form-group col-6 " style="margin-bottom: 0px">
                                                                     <label for="pat">Price: </label>
-                                                                    <h5 id="pat"><b>{{$payment->amount}}</b></h5>
+                                                                    <h5 id="pat"><b dir="ltr">{{ \App\View\Presenters\DisplayNumber::format($payment->amount, 3) }}</b></h5>
                                                                 </div>
                                                             </div>
                                                             <div class="form-group row" style="margin-bottom: 0px">

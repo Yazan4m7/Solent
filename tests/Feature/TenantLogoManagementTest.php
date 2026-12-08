@@ -35,7 +35,7 @@ class TenantLogoManagementTest extends TestCase
         $this->assertStringContainsString("$" . "extra['sidebar_mark_path'] = $" . "relativePaths['sidebar_logo']", $controller);
         $this->assertStringContainsString("$" . "extra['login_logo_force_white'] = $" . "forceWhite['login_logo']", $controller);
         $this->assertStringContainsString("$" . "extra['sidebar_logo_force_white'] = $" . "forceWhite['sidebar_logo']", $controller);
-        $this->assertStringContainsString("'logo_path' => $" . "relativePaths['login_logo']", $controller);
+        $this->assertStringContainsString("$" . "values['logo_path'] = $" . "relativePaths['login_logo']", $controller);
         $this->assertStringContainsString("Cache::forget('branding:' . $" . "brandingKey)", $controller);
         $this->assertStringContainsString("'step' => 'branding_logos'", $controller);
     }
@@ -58,10 +58,10 @@ class TenantLogoManagementTest extends TestCase
         $this->assertStringContainsString('name="sidebar_logo_force_white"', $editor);
         $this->assertSame(2, substr_count($editor, 'Make this logo completely white'));
         $this->assertStringContainsString("preview.classList.toggle('is-white', whiteToggle.checked);", $editor);
-        $this->assertSame(2, substr_count($editor, 'required data-logo-input'));
+        $this->assertSame(0, substr_count($editor, 'required data-logo-input'));
         $this->assertStringContainsString('data-logo-preview-image', $editor);
         $this->assertStringContainsString('data-logo-fallback', $editor);
-        $this->assertStringContainsString('Both files are required when saving.', $editor);
+        $this->assertStringContainsString('You can save checkbox changes without uploading images.', $editor);
         $this->assertStringContainsString('accept="image/png,image/jpeg,image/webp"', $editor);
         $this->assertStringContainsString('@media (max-width: 680px)', $editor);
         $this->assertStringContainsString('min-height: 46px;', $editor);

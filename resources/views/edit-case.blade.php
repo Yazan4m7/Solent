@@ -604,7 +604,7 @@
                 <br>
                 <div class="form-group form-group row discountPortion" style="{{$discountExists ? '' : 'display:none'}}" >
                     <div class="col-md-3 col-xs-6">
-                        <input class="form-control" type="number" name="discount_amount"
+                        <input dir="ltr" class="form-control" type="number" name="discount_amount"
                                placeholder="Amount ({{ $currencyLabel }})" value="{{$discountExists ? $case->discount->discount : ""}}"/>
                         <small>{{ $currencyLabel }}</small>
                     </div>

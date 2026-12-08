@@ -45,7 +45,7 @@
                             <label for="first_name">User first name</label>
                             <input type="text" class="form-control user-text-control" id="first_name" name="first_name" placeholder="Enter the first name" value="{{ old('first_name', $user->first_name) }}">
                             @if ($errors->has('first_name'))
-                                <span class="help-block" style="color: red">{{ $errors->first('first_name') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('first_name') }}</span>
                             @endif
                         </div>
 
@@ -53,7 +53,7 @@
                             <label for="last_name">User last name</label>
                             <input type="text" class="form-control user-text-control" id="last_name" name="last_name" placeholder="Enter the last name" value="{{ old('last_name', $user->last_name) }}">
                             @if ($errors->has('last_name'))
-                                <span class="help-block" style="color: red">{{ $errors->first('last_name') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('last_name') }}</span>
                             @endif
                         </div>
 
@@ -68,7 +68,7 @@
                             <label for="username">Username</label>
                             <input type="text" class="form-control user-text-control" id="username" name="username" placeholder="Enter the username" value="{{ $user->username }}" disabled>
                             @if ($errors->has('username'))
-                                <span class="help-block" style="color: red">{{ $errors->first('username') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('username') }}</span>
                             @endif
                         </div>
 
@@ -82,7 +82,7 @@
                                 <span class="user-toggle-panel__text">Active account</span>
                             </label>
                             @if ($errors->has('status'))
-                                <span class="help-block" style="color: red">{{ $errors->first('status') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('status') }}</span>
                             @endif
                         </div>
 
@@ -96,7 +96,7 @@
                                 <span class="user-toggle-panel__text">Grant administrator access</span>
                             </label>
                             @if ($errors->has('is_admin'))
-                                <span class="help-block" style="color: red">{{ $errors->first('is_admin') }}</span>
+                                <span class="su-43fe289185 help-block" >{{ $errors->first('is_admin') }}</span>
                             @endif
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                                 <label for="password">New Password</label>
                                 <input type="password" class="form-control user-text-control" id="password" name="password" placeholder="Leave blank to keep current" autocomplete="new-password">
                                 @if ($errors->has('password'))
-                                    <span class="help-block" style="color: red">{{ $errors->first('password') }}</span>
+                                    <span class="su-43fe289185 help-block" >{{ $errors->first('password') }}</span>
                                 @endif
                             </div>
 
@@ -116,7 +116,7 @@
                                 <label for="password_confirmation">Confirm Password</label>
                                 <input type="password" class="form-control user-text-control" id="password_confirmation" name="password_confirmation" placeholder="Confirm new password" autocomplete="new-password">
                                 @if ($errors->has('password_confirmation'))
-                                    <span class="help-block" style="color: red">{{ $errors->first('password_confirmation') }}</span>
+                                    <span class="su-43fe289185 help-block" >{{ $errors->first('password_confirmation') }}</span>
                                 @endif
                             </div>
                         </div>

@@ -1,0 +1,366 @@
+/* Shared visual ownership. Feature geometry stays in its existing stylesheet. */
+body.solent-theme {
+    background: var(--surface-raised);
+    color: var(--text-1);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+}
+body.solent-theme .wrapper,
+body.solent-theme .main-panel,
+body.solent-theme .content { background: var(--surface-raised) !important; }
+body.solent-theme, body.solent-theme input, body.solent-theme button, body.solent-theme select, body.solent-theme textarea,
+body.solent-theme label, body.solent-theme table, body.solent-theme h1, body.solent-theme h2,
+body.solent-theme h3, body.solent-theme h4, body.solent-theme h5, body.solent-theme h6 { font-family: var(--solent-font-family); }
+.solent-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block-end: var(--space-5); }
+.solent-page-header__copy { min-width: 0; }
+body.solent-theme .solent-page-header h1 { font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0; }
+.solent-page-header p { color: var(--text-2); font-size: 13px; margin: 6px 0 0; }
+.solent-eyebrow { color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+.solent-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.solent-page-actions .row { margin-inline: 0; }
+.solent-page-actions :is(.solent-config-create-row, .su-30489cbd39) { padding: 0; margin: 0; }
+[dir="ltr"] { unicode-bidi: isolate; }
+.solent-negative { --table-cell-text: var(--danger); color: var(--danger) !important; }
+body.solent-theme :is(th, td):is(.solent-number-cell, .statement-col-amount) {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: end !important;
+    font-variant-numeric: tabular-nums;
+}
+.solent-portal { min-height: 100dvh; padding: 24px 0; }
+.solent-portal .container { max-width: 1100px; }
+.solent-portal-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.solent-brand-image { height: 56px; max-width: 200px; object-fit: contain; background: var(--text-1); border-radius: var(--radius-control); padding: 6px; }
+.solent-portal .table { display: block; overflow-x: auto; max-width: 100%; }
+.solent-portal .form-check-label { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 767.98px) {
+    .solent-page-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .solent-page-actions { width: 100%; }
+}
+body.solent-theme h1, body.solent-theme h2, body.solent-theme h3, body.solent-theme h4, body.solent-theme h5, body.solent-theme h6 {
+    color: var(--text-1);
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+body.solent-theme a { color: var(--accent); }
+body.solent-theme a:hover { color: var(--accent-hover); }
+body.solent-theme :focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+body.solent-theme .text-muted, body.solent-theme .card-category, body.solent-theme .form-text, body.solent-theme .dataTables_info { color: var(--text-2) !important; }
+body.solent-theme .pageTitleContainer {
+    background: transparent;
+    border-image: none;
+    border-inline-start: 3px solid var(--accent-detail);
+}
+body.solent-theme .pageTitle {
+    color: var(--text-1);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+body.solent-theme .card,
+body.solent-theme .kt-portlet,
+body.solent-theme .portlet,
+body.solent-theme .invoice-box {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-panel) !important;
+    box-shadow: var(--panel-shadow) !important;
+    color: var(--text-1);
+    min-width: 0;
+}
+body.solent-theme .card-body, body.solent-theme .kt-portlet__body {
+    background: transparent;
+    padding: var(--space-5);
+}
+body.solent-theme .card-header, body.solent-theme .card-footer {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+    color: var(--text-1);
+}
+body.solent-theme .card-title { font-size: 15px; font-weight: 600; color: var(--text-1); }
+body.solent-theme .btn {
+    border-radius: var(--radius-control);
+    background-image: none !important;
+    box-shadow: none;
+    font-size: 14px !important;
+    font-weight: 500;
+    line-height: 1.5;
+    transition: background-color var(--ui-transition), border-color var(--ui-transition), color var(--ui-transition);
+}
+body.solent-theme .btn:not(.toggle):not(.toggle-on):not(.toggle-off):not(.toggle-handle) {
+    min-height: 40px;
+    padding: 8px 14px;
+}
+body.solent-theme .btn-sm:not(.toggle):not(.toggle-on):not(.toggle-off) { min-height: 32px; padding: 6px 11px; }
+body.solent-theme .btn-primary { background: var(--primary-fill) !important; border-color: var(--primary-fill) !important; color: var(--on-primary) !important; }
+body.solent-theme .btn-primary:not(:disabled):not(.disabled):hover,
+body.solent-theme .btn-primary:not(:disabled):not(.disabled):active { background: var(--primary-fill-hover) !important; border-color: var(--primary-fill-hover) !important; }
+body.solent-theme :is(.btn-secondary, .btn-outline-secondary, .btn-default, .btn-light, .btn-info) { background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text-1) !important; }
+body.solent-theme .btn-outline-secondary:not(:disabled, .disabled):hover { background: var(--surface-subtle) !important; }
+body.solent-theme .btn.solent-page-primary {
+    background: var(--primary-fill) !important;
+    border-color: var(--primary-fill) !important;
+    color: var(--on-primary) !important;
+}
+body.solent-theme .btn.solent-page-primary:hover { background: var(--primary-fill-hover) !important; }
+body.solent-theme .btn-success { background: var(--primary-fill) !important; border-color: var(--primary-fill) !important; color: var(--on-primary) !important; }
+body.solent-theme .btn-danger, body.solent-theme .deleteBtn { background: var(--danger-fill) !important; border-color: var(--danger-fill) !important; color: var(--on-primary) !important; }
+body.solent-theme .btn-warning, body.solent-theme .deleteBtn2 { background: var(--warning) !important; border-color: var(--warning) !important; color: var(--surface) !important; }
+body.solent-theme .btn-outline-primary { color: var(--accent); border-color: var(--accent-lt); }
+body.solent-theme .btn-outline-primary:hover { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+body.solent-theme .btn-outline-danger { color: var(--danger); border-color: var(--danger); }
+body.solent-theme .btn-outline-danger:hover { color: var(--surface); background: var(--danger); }
+body.solent-theme .btn:disabled, body.solent-theme .btn.disabled { opacity: .5; }
+body.solent-theme .form-control,
+body.solent-theme .bootstrap-select > .dropdown-toggle,
+body.solent-theme .dataTables_filter input,
+body.solent-theme .dataTables_length select {
+    background-color: var(--field-surface) !important;
+    border: 1px solid var(--field-border) !important;
+    border-radius: var(--radius-control) !important;
+    color: var(--text-1) !important;
+    font-size: 14px;
+    min-height: 40px;
+    padding: 8px 12px;
+    transition: border-color var(--ui-transition), box-shadow var(--ui-transition);
+}
+body.solent-theme :is(.form-control, .dataTables_filter input)::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+}
+body.solent-theme input[type="date"].form-control {
+    appearance: none;
+}
+body.solent-theme input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+.solent-floating-topbar #wrapp .SBF2:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+/* Bootstrap Select copies form-control onto its wrapper; only the button is a field. */
+body.solent-theme div.bootstrap-select.form-control {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    height: auto;
+}
+body.solent-theme .form-control:focus,
+body.solent-theme .bootstrap-select > .dropdown-toggle:focus,
+body.solent-theme .dataTables_filter input:focus,
+body.solent-theme .dataTables_length select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-ring) !important; }
+/* The values in a disabled field remain readable, including on iOS. */
+body.solent-theme :is(.form-control:disabled, .form-control[readonly], .bootstrap-select > .dropdown-toggle:is(:disabled, .disabled)) {
+    background-color: var(--field-surface) !important;
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+}
+body.solent-theme :is(.form-control:disabled, .bootstrap-select > .dropdown-toggle:is(:disabled, .disabled)) {
+    cursor: not-allowed;
+}
+body.solent-theme textarea.form-control { height: auto; min-height: 100px; }
+body.solent-theme label { color: var(--text-1); font-weight: 500; }
+body.solent-theme input[type="checkbox"], body.solent-theme input[type="radio"] { accent-color: var(--accent); }
+body.solent-theme .form-control.is-invalid { border-color: var(--danger) !important; }
+body.solent-theme .form-control.is-valid { border-color: var(--success) !important; }
+body.solent-theme .invalid-feedback { color: var(--danger); }
+body.solent-theme .custom-control-input:checked ~ .custom-control-label::before { background-color: var(--accent); border-color: var(--accent); }
+body.solent-theme .custom-control-input:focus ~ .custom-control-label::before { box-shadow: 0 0 0 3px var(--accent-bg); }
+/* Keep plugin popup positioning and z-index; only adapt the visual primitives. */
+body.solent-theme .dropdown-menu:not(.inner), body.solent-theme .select2-dropdown {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-control) !important;
+    box-shadow: 0 10px 24px var(--shadow-1) !important;
+    color: var(--text-1);
+}
+body.solent-theme .dropdown-item,
+body.solent-theme .bootstrap-select .dropdown-menu li a { color: var(--text-1) !important; }
+body.solent-theme .dropdown-item:hover, body.solent-theme .dropdown-item:focus, body.solent-theme .bootstrap-select .dropdown-menu li a:hover, body.solent-theme .bootstrap-select .dropdown-menu li a:focus { background: var(--accent-bg) !important; }
+body.solent-theme .nav-tabs {
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface-inner);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-inner);
+}
+body.solent-theme .nav-tabs .nav-link {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    color: var(--text-2);
+    min-height: 40px;
+}
+body.solent-theme .nav-tabs .nav-link.active,
+body.solent-theme :is(.macaw-aurora-tabs, .macaw-silk-tabs) [aria-selected="true"] {
+    background: var(--primary-fill);
+    border-color: var(--primary-fill);
+    color: var(--on-primary);
+}
+body.solent-theme :is(.macaw-aurora-tabs, .macaw-silk-tabs) [role="tab"]:not([aria-selected="true"]) {
+    background: var(--surface-inner);
+    border-color: var(--border);
+    color: var(--text-1);
+}
+/* No column hiding, reinitialization or table-wide overflow changes here. */
+body.solent-theme .dataTables_wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 12px; }
+@media screen {
+    /* Staff tables share their typography, surfaces and dividers. The table
+       plugins and individual screens still own geometry and interaction. */
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) {
+        color: var(--text-1);
+        background-color: var(--surface);
+        border: 1px solid var(--border) !important;
+        border-collapse: separate !important;
+        border-spacing: 0;
+        border-radius: var(--radius-inner);
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > :is(thead, tbody) > tr > :is(th, td) {
+        border: 0 !important;
+        border-block-end: 1px solid var(--border) !important;
+        padding: var(--table-cell-padding) !important;
+        line-height: 1.45;
+        vertical-align: middle;
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > thead > tr > :is(th, td) {
+        background-color: var(--table-header-surface) !important;
+        color: var(--text-1) !important;
+        border-block-end-color: var(--table-header-line) !important;
+        font-size: 13px !important;
+        font-weight: 600;
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > tbody > tr > :is(th, td) {
+        color: var(--table-cell-text, var(--text-1)) !important;
+        font-size: 14px !important;
+        font-weight: 400;
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > tbody > tr > :is(th, td) > p {
+        margin-block: 0;
+        color: inherit !important;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > tbody > tr:last-child > :is(th, td) {
+        border-block-end-width: 0 !important;
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > tbody > tr:not(.selected, .table-active, .table-info, .table-danger, .table-warning, .table-success) > :is(th, td) {
+        background-color: var(--surface) !important;
+        box-shadow: none;
+    }
+
+    body.white-content.solent-theme table:is(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) > tbody > tr:not(.selected, .table-active, .table-info, .table-danger, .table-warning, .table-success):hover > :is(th, td) {
+        background-color: var(--table-hover-surface) !important;
+    }
+
+    /* DataTables keeps an invisible sizing header inside its scrollable body. */
+    body.white-content.solent-theme .dataTables_scrollBody > table.dataTable > thead > tr > :is(th, td) {
+        padding-block: 0 !important;
+        border-block-end: 0 !important;
+    }
+
+    body.white-content.solent-theme .solent-table-tag {
+        color: var(--text-1);
+        color: color-mix(in srgb, var(--table-tag-color, var(--text-1)) 32%, var(--text-1));
+    }
+}
+@media screen and (min-width: 768px) {
+    body.solent-theme .dataTables_wrapper:not(:has(.dataTables_scroll)) table.dataTable > thead > tr:first-child > th,
+    body.solent-theme .statement-table > thead > tr:first-child > th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+    }
+}
+body.solent-theme :is(.dataTables_empty, .statement-empty) {
+    block-size: 132px;
+    --table-cell-text: var(--text-2);
+    color: var(--text-2);
+    text-align: center;
+    vertical-align: middle;
+}
+body.solent-theme .dataTables_empty::before {
+    content: '';
+    display: block;
+    inline-size: 17px;
+    block-size: 13px;
+    margin: 0 auto 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    opacity: .7;
+}
+body.solent-theme .dataTables_wrapper .dataTables_paginate .paginate_button,
+body.solent-theme .page-link { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius-control); color: var(--text-1) !important; }
+body.solent-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+body.solent-theme .page-item.active .page-link { background: var(--primary-fill) !important; border-color: var(--primary-fill) !important; color: var(--on-primary) !important; }
+body.solent-theme .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+body.solent-theme .page-item.disabled .page-link { color: var(--text-2) !important; opacity: .55; }
+body.solent-theme .badge, body.solent-theme .activeBadge, body.solent-theme .waitingBadge {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-badge);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    padding: 3px 8px;
+}
+body.solent-theme .badge-primary { background: var(--accent-bg) !important; border-color: var(--accent-lt) !important; color: var(--accent) !important; }
+body.solent-theme .badge-info, body.solent-theme .badge-secondary { background: var(--surface-raised) !important; color: var(--text-2) !important; }
+body.solent-theme .badge-success, body.solent-theme .activeBadge { background: var(--success-bg) !important; color: var(--success) !important; }
+body.solent-theme .badge-warning, body.solent-theme .waitingBadge { background: var(--warning-bg) !important; color: var(--warning) !important; }
+body.solent-theme .badge-danger { background: var(--danger-bg) !important; color: var(--danger) !important; }
+/* Fixed footprint retained for dense case/delivery columns; semantic classes win. */
+body.solent-theme .solent-case-status-badge {
+    align-items: center; display: flex; justify-content: center;
+    inline-size: 104px !important; max-inline-size: 104px; width: 104px !important;
+    min-block-size: 28px; margin-inline: auto; padding: 5px 9px;
+    border-radius: var(--radius-badge); text-align: center; white-space: normal;
+}
+body.solent-theme th.solent-case-status-column, body.solent-theme td.solent-case-status-column { min-inline-size: 112px; width: 112px !important; overflow: visible; }
+body.solent-theme .alert { border-radius: var(--radius-control); padding: 14px 17px; font-size: 12px; }
+body.solent-theme .alert-success {
+    background: var(--success-bg) !important;
+    border: 1px solid color-mix(in srgb, var(--success) 35%, var(--success-bg)) !important;
+    border-inline-start: 4px solid var(--success) !important;
+    color: var(--success) !important;
+    font-weight: 600;
+}
+body.solent-theme .alert-warning { background: var(--warning-bg); border-color: var(--surface-subtle); color: var(--warning); }
+body.solent-theme .alert-danger { background: var(--danger-bg); border-color: var(--surface-subtle); color: var(--danger); }
+body.solent-theme .modal-content { background: var(--surface) !important; border: 1px solid var(--border); border-radius: var(--radius-panel); box-shadow: 0 20px 60px var(--shadow-1); }
+body.solent-theme .modal-header, body.solent-theme .modal-footer { background: var(--surface); border-color: var(--border); padding: 17px 22px; }
+body.solent-theme .modal-title { color: var(--text-1); font-size: 18px; font-weight: 600; }
+body.solent-theme .modal-body { background: var(--surface); color: var(--text-1); padding: 22px; }
+@media (max-width: 991.98px) {
+    body.solent-theme .pageTitle { font-size: 24px; }
+    body.solent-theme .card-body, body.solent-theme .kt-portlet__body { padding: 17px; }
+    body.solent-theme .btn:not(.toggle):not(.toggle-on):not(.toggle-off):not(.toggle-handle),
+    body.solent-theme .form-control,
+    body.solent-theme .bootstrap-select > .dropdown-toggle,
+    body.solent-theme .dataTables_filter input,
+    body.solent-theme .dataTables_length select { min-height: 44px; }
+    body.solent-theme .form-control, body.solent-theme .bootstrap-select > .dropdown-toggle, body.solent-theme .dataTables_filter input, body.solent-theme .dataTables_length select { font-size: 16px !important; }
+    body.solent-theme .dataTables_paginate .paginate_button { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.solent-theme .btn, body.solent-theme .form-control { transition: none; }
+}
+
+/* Mirror navigation glyphs only. Status, clock, refresh and numeric symbols keep their orientation. */
+[dir="rtl"] :is(
+    .fa-arrow-left, .fa-arrow-right, .fa-long-arrow-alt-left, .fa-long-arrow-alt-right,
+    .fa-chevron-left, .fa-chevron-right, .fa-angle-left, .fa-angle-right, .fa-arrow-right-from-bracket
+) { scale: -1 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --ui-transition: 0ms; }
+}

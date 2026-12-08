@@ -17,7 +17,7 @@ class TenantDemoDatabase
     public function supports(Request $request, ?TenantContext $context): bool
     {
         return $context && $context->isResolved() && $context->isActive()
-            && ! DemoMode::isDemoRequest($request)
+            && (! DemoMode::isDemoRequest($request) || DemoMode::usesCleanDatabase($context))
             && $request->getHost() !== config('tenancy.platform_admin_host')
             && $context->database !== config('domain_context.demo.database');
     }
@@ -56,6 +56,18 @@ class TenantDemoDatabase
         }
 
         return $connection;
+    }
+
+    public function isReady(TenantContext $context): bool
+    {
+        try {
+            $this->verify($context);
+
+            return true;
+        } catch (\Throwable $exception) {
+            // An unprovisioned preview is an unavailable option, not a page failure.
+            return false;
+        }
     }
 
     public function activate(TenantContext $real): void

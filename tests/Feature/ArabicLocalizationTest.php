@@ -79,12 +79,13 @@ class ArabicLocalizationTest extends TestCase
     {
         $layout = file_get_contents(resource_path('views/layouts/app.blade.php'));
         $sidebar = file_get_contents(resource_path('views/layouts/navbars/leftsidebar.blade.php'));
+        $shell = file_get_contents(resource_path('css/solent/shell.css'));
 
         $this->assertStringContainsString('dir="{{ trans(\'ui.direction\') }}"', $layout);
-        $this->assertStringContainsString('html[dir="rtl"] .sidebar', $sidebar);
-        $this->assertStringContainsString('right: 0 !important;', $sidebar);
-        $this->assertStringContainsString('transform: translate3d(290px, 0, 0)', $sidebar);
-        $this->assertStringContainsString('html[dir="rtl"].nav-open .sidebar', $sidebar);
+        $this->assertStringContainsString('html[dir="rtl"] .sidebar', $shell);
+        $this->assertStringContainsString('right: 0 !important;', $shell);
+        $this->assertStringContainsString('transform: translate3d(290px, 0, 0)', $shell);
+        $this->assertStringContainsString('html[dir="rtl"].nav-open .sidebar', $shell);
         $this->assertStringNotContainsString('<x-language-switcher', $layout);
         $this->assertStringContainsString('solent-sidebar-language-menu-item', $sidebar);
         $this->assertStringContainsString('<x-language-switcher class="solent-sidebar-language"', $sidebar);
@@ -156,7 +157,7 @@ class ArabicLocalizationTest extends TestCase
 
     public function test_all_layout_paths_load_the_shared_cairo_typography(): void
     {
-        $typography = file_get_contents(public_path('assets/css/site-typography.css'));
+        $typography = file_get_contents(resource_path('css/solent/tokens.css'));
         $appLayout = file_get_contents(resource_path('views/layouts/app.blade.php'));
         $legacyHead = file_get_contents(resource_path('views/layout/partials/head.blade.php'));
         $portal = file_get_contents(resource_path('views/layouts/portal.blade.php'));
@@ -164,14 +165,14 @@ class ArabicLocalizationTest extends TestCase
         $i18nAssets = file_get_contents(resource_path('views/components/i18n-assets.blade.php'));
         $documentation = file_get_contents(base_path('app/Modules/Documentation/Resources/views/documentation/features.blade.php'));
 
-        $this->assertStringContainsString('--solent-font-family: "Cairo", Arial, sans-serif;', $typography);
-        $this->assertStringContainsString('body button,', $typography);
-        $this->assertStringContainsString('body input,', $typography);
-        $this->assertStringNotContainsString('body *', $typography);
+        $this->assertStringContainsString("html[lang=\"ar\"]", $typography);
+        $this->assertStringContainsString("--solent-font-family: 'Cairo', Arial, sans-serif;", $typography);
 
-        foreach ([$appLayout, $legacyHead, $portal, $login, $i18nAssets] as $layout) {
-            $this->assertStringContainsString('assets/css/site-typography.css', $layout);
+        foreach ([$appLayout, $login] as $layout) {
+            $this->assertStringContainsString('assets/css/solent-theme.css', $layout);
         }
+        $this->assertStringContainsString("font-family: 'Cairo', 'Inter', sans-serif;", $portal);
+        $this->assertStringNotContainsString('assets/css/site-typography.css', $legacyHead . $i18nAssets);
 
         $this->assertStringContainsString("font-family: 'Cairo', 'DejaVu Sans', sans-serif;", $documentation);
         $this->assertStringNotContainsString("font-family: 'Segoe UI'", $documentation);

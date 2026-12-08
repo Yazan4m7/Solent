@@ -11,10 +11,9 @@
         <script src="{{ asset('assets/js/tenant-data-context.js') }}?v=1"></script>
     @endif
     <link rel="icon" href="{{ asset($brandingFaviconPath ?? config('branding.defaults.favicon_path')) }}?v=20260603-favwhite1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
+
     @brandStyles
 
     @php($isPlatformAdminPage = !empty($platformAdminPage))
@@ -22,127 +21,6 @@
     <title>{{ trans('ui.dom')[$pageTitle] ?? $pageTitle }}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400..700&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
-        rel="stylesheet">
-    <!-- Reset/Base CSS -->
-    <style>
-        :root {
-            --font-family-sans-serif: "Cairo", sans-serif;
-            --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-
-            --accent:#6366f1;
-            --accent-lt:#818cf8;
-            --accent-bg:rgba(99,102,241,.12);
-            --success:#10b981;
-            --warning:#f59e0b;
-            --danger:#ef4444;
-            --text-1:#0f172a;
-            --text-2:#64748b;
-            --text-3:#94a3b8;
-            --surface:#ffffff;
-            --surface-raised:#f8fafc;
-            --border:rgba(0,0,0,.08);
-            --border-06:rgba(0,0,0,.06);
-            --border-07:rgba(0,0,0,.07);
-            --shadow-1:rgba(0,0,0,.1);
-            --shadow-2:rgba(0,0,0,.04);
-            --chart-grid:rgba(0,0,0,.05);
-            --sidebar-link:rgba(255,255,255,.78);
-            --sidebar-hover:rgba(255,255,255,.06);
-            --sidebar-border:rgba(216,220,227,.14);
-            --sidebar-brand-border:rgba(99,102,241,.28);
-            --sidebar-active-bg:rgba(99,102,241,.15);
-            --overlay-bg:rgba(0,0,0,.5);
-
-            /* Solent premium palette */
-            --color-main-bg: var(--surface-raised);
-            --color-sidebar: var(--text-1);
-            --color-topbar: var(--text-1);
-            --color-card: var(--surface);
-            --color-card-border: var(--border);
-            --color-text: var(--text-1);
-            --color-muted: var(--text-2);
-            --color-primary-teal: var(--accent);
-            --color-secondary-purple: var(--accent);
-            --color-brand-gold: var(--accent);
-            --color-warning-orange: var(--warning);
-            --color-danger-pink: var(--danger);
-
-            --color-shell-bg: var(--color-sidebar);
-            --color-accent-gold: var(--color-brand-gold);
-            --color-surface: var(--color-main-bg);
-            --color-surface-alt: var(--surface-raised);
-            --color-surface-soft: var(--accent-bg);
-
-            --brand-primary: var(--color-primary-teal);
-            --brand-secondary: var(--color-secondary-purple);
-            --brand-accent: var(--color-brand-gold);
-
-            /* Legacy aliases */
-            --main-blue: var(--color-primary-teal);
-            --main-orange: var(--color-warning-orange);
-            --main-green: var(--color-primary-teal);
-            --air-force-blue: var(--color-shell-bg);
-            --timber-wolf: var(--color-surface);
-            --rich-black: var(--color-shell-bg);
-            --indigo-dye: var(--color-shell-bg);
-            --cadet-gray: var(--color-surface-alt);
-            --dark-teal: var(--color-shell-bg);
-        }
-
-        @font-face {
-            font-family: SegoeUI;
-            src: local("Segoe UI Bold"),
-                url(//c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.woff2) format("woff2"),
-                url(//c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.woff) format("woff"),
-                url(//c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.ttf) format("truetype");
-            font-weight: 600;
-        }
-
-        .noto-naskh-arabic {
-            font-family: "Noto Naskh Arabic", serif;
-            font-optical-sizing: auto;
-            font-weight: 700;
-            font-style: normal;
-        }
-
-        .noto-naskh-arabic {
-            font-family: "Noto Naskh Arabic", serif;
-            font-optical-sizing: auto;
-            font-weight: 600;
-            font-style: normal;
-        }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--overlay-bg);
-            display: none;
-            z-index: 5;
-        }
-
-        .overlay.active {
-            display: flex;
-        }
-
-        .no-scroll {
-            overflow: hidden;
-        }
-    </style>
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,300" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway&family=Rubik:wght@500&display=swap" rel="stylesheet">
-    <link href="https://fonts.cdnfonts.com/css/montserrat" rel="stylesheet">
-    <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
-    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,600,700,800" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
 
     <!-- Core Framework CSS -->
@@ -162,29 +40,15 @@
 
     <!-- Theme CSS -->
     <link href="{{ asset('assets') }}/css/white-dashboard.css" rel="stylesheet" />
-    <link href="{{ asset('assets') }}/css/theme.css" rel="stylesheet" />
+
     <link href="{{ asset('assets') }}/css/nucleo-icons.css" rel="stylesheet" />
 
-    <!-- Custom CSS -->
-    <link href="{{ asset('assets') }}/css/callouts.css" rel="stylesheet" />
-    <link href="{{ asset('assets') }}/css/ysh-custom-css/dialog.css" rel="stylesheet" />
-    <link href="{{ asset('assets') }}/css/custom-styling.css" rel="stylesheet" />
-    <link href="{{ asset('assets') }}/css/sidebar-fix.css" rel="stylesheet" />
-    <link href="{{ asset('css') }}/georgia-font.css" rel="stylesheet" />
-    <link href="{{ asset('css/ysh-custom-css/machine-images.css') }}" rel="stylesheet" />
-    <link href="{{ asset('assets') }}/css/brand-overrides.css" rel="stylesheet" />
-    <link href="{{ asset('assets') }}/css/brand-overrides.css" rel="stylesheet" />
-
-    <!-- Dynamic styling -->
-    @include('layouts.dynamicStyling')
-
-    <!-- Page-specific CSS -->
-    <link href="{{ asset('assets') }}/css/solent-demo.css" rel="stylesheet" />
-
     @stack('css')
-    <link href="{{ asset('assets/css/rtl.css') }}" rel="stylesheet" />
-    <link href="{{ asset('assets/css/site-typography.css') }}?v=20260823-2" rel="stylesheet" />
-    <link href="{{ asset('assets/css/solent-quick-nav.css') }}" rel="stylesheet" />
+
+    @include('components.solent-theme-assets')
+    @auth
+        <script defer src="{{ asset(mix('assets/js/solent-workspace.js')) }}"></script>
+    @endauth
 
     <script>
         window.SolentI18n = {!! json_encode([
@@ -198,8 +62,7 @@
 </head>
 {{-- <div class="overlay" id="overlay"></div> --}}
 
-<body {{-- onload="myFunction()" --}} class="white-content{{ $class ?? '' }}{{ ($pageSlug ?? null) === 'Dashboard' ? ' solent-dashboard-page' : '' }}{{ $isPlatformAdminPage ? ' platform-admin-page' : '' }}">
-
+<body {{-- onload="myFunction()" --}} class="white-content solent-theme {{ trim($class ?? '') }}{{ ($pageSlug ?? null) === 'Dashboard' ? ' solent-dashboard-page' : '' }}{{ $isPlatformAdminPage ? ' platform-admin-page' : '' }}" data-theme-screens="layouts-app @stack('theme-scopes')">
 
     @auth()
         @include('components.processing-overlay')
@@ -223,24 +86,61 @@
             <div class="main-panel">
                 @php($ui = trans('ui.dom'))
                 <div class="solent-floating-topbar" aria-label="{{ $ui['Workspace actions'] ?? 'Workspace actions' }}">
-                    <button type="button" class="navbar-toggle solent-mobile-sidebar-toggle" aria-label="{{ $ui['Open menu'] ?? 'Open menu' }}">
+                    <button type="button" class="navbar-toggle solent-mobile-sidebar-toggle" aria-controls="solent-sidebar" aria-label="{{ $ui['Open menu'] ?? 'Open menu' }}">
                         <span class="navbar-toggler-bar bar1"></span>
                         <span class="navbar-toggler-bar bar2"></span>
                         <span class="navbar-toggler-bar bar3"></span>
                     </button>
-                    @if ($isPlatformAdminPage)
-                        <strong style="color:#0f172a;font-size:14px;">Platform Administration</strong>
-                    @else
-                        @include('layouts.navbars.quicknav', ['quickNavVariant' => 'desktop'])
+                    <details class="solent-desktop-sidebar-toggle">
+                        <summary class="solent-topbar-control" aria-label="{{ app()->getLocale() === 'ar' ? 'إظهار أو إخفاء القائمة الجانبية' : 'Toggle sidebar' }}">
+                            @include('layouts.navbars.partials.sidebar-icon', ['name' => 'menu'])
+                        </summary>
+                    </details>
+                    <nav class="solent-breadcrumb" aria-label="{{ app()->getLocale() === 'ar' ? 'مسار الصفحة' : 'Breadcrumb' }}">
+                        <span>{{ $ui['Workspace'] ?? 'Workspace' }}</span>
+                        <span aria-hidden="true">/</span>
+                        <strong class="su-231db83012" aria-current="page">{{ $ui[$pageSlug ?? $pageTitle] ?? $pageSlug ?? $pageTitle }}</strong>
+                    </nav>
+                    @unless ($isPlatformAdminPage)
+                        {{-- The mobile quick links remain available below the topbar. --}}
                         <form class="solent-floating-search" action="{{ route('global-search') }}" method="GET">
                             <div id="wrapp" class="searchBox2">
                                 <div class="SBF2">
-                                    <input id="search" name="searchText" type="text" placeholder="{{ $ui['Search cases, doctors...'] ?? 'Search cases, doctors...' }}">
+                                    <input id="search" name="searchText" type="text" value="{{ $searchText ?? '' }}" aria-keyshortcuts="Control+K Meta+K" aria-label="{{ $ui['Search cases, doctors...'] ?? 'Search cases, doctors...' }}" placeholder="{{ $ui['Search cases, doctors...'] ?? 'Search cases, doctors...' }}">
                                     <span id="search_submit" aria-hidden="true"></span>
+                                    <kbd class="solent-shortcut solent-search-shortcut" dir="ltr" aria-hidden="true">Ctrl K</kbd>
                                 </div>
                             </div>
                         </form>
-                    @endif
+                    @endunless
+                    <button type="button" class="solent-topbar-control solent-theme-toggle"
+                        aria-label="{{ app()->getLocale() === 'ar' ? 'الوضع الداكن' : 'Dark mode' }}"
+                        title="{{ app()->getLocale() === 'ar' ? 'الوضع الداكن' : 'Dark mode' }}" aria-pressed="false" hidden>
+                        <i class="fa-regular fa-moon solent-theme-icon-dark" aria-hidden="true"></i>
+                        <i class="fa-regular fa-sun solent-theme-icon-light" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown solent-topbar-notifications">
+                        <button type="button" class="solent-topbar-control dropdown-toggle" data-toggle="dropdown" aria-controls="solent-notifications-menu" aria-expanded="false" aria-label="{{ app()->getLocale() === 'ar' ? 'الإشعارات' : 'Notifications' }}">
+                            @include('layouts.navbars.partials.sidebar-icon', ['name' => 'bell'])
+                        </button>
+                        <div id="solent-notifications-menu" tabindex="-1" class="dropdown-menu dropdown-menu-right">
+                            <strong>{{ app()->getLocale() === 'ar' ? 'الإشعارات' : 'Notifications' }}</strong>
+                            @forelse (collect(session()->only(['error', 'success']))->filter() as $message)
+                                <p>{{ $ui[trim((string) $message)] ?? $message }}</p>
+                            @empty
+                                <p>{{ app()->getLocale() === 'ar' ? 'لا توجد إشعارات جديدة' : 'No new notifications' }}</p>
+                            @endforelse
+                        </div>
+                    </div>
+                    <x-language-switcher class="solent-topbar-language" compact />
+                    @unless ($isPlatformAdminPage)
+                        <a href="{{ route('help.index') }}" class="solent-topbar-control solent-topbar-help"
+                            aria-label="{{ $ui['Help'] ?? 'Help' }}" title="{{ $ui['Help'] ?? 'Help' }}"
+                            @if (request()->routeIs('help.index')) aria-current="page" @endif>
+                            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                        </a>
+                    @endunless
+                    @include('layouts.navbars.workspace-account')
                 </div>
 
                 {{-- <div id="loader"></div> --}}
@@ -248,22 +148,27 @@
                     @unless ($isPlatformAdminPage)
                         @include('layouts.navbars.quicknav', ['quickNavVariant' => 'mobile'])
                     @endunless
-                    @if (session()->has('error'))
-                        <div class="alert alert-danger" role="alert">
-                            @php($flashError = trim((string) session()->get('error')))
-                            {{ $ui[$flashError] ?? session()->get('error') }}
-                        </div>
-                    @endif
-                    @if (session()->has('success'))
-                        <div class="alert alert-success" role="alert">
-                            @php($flashSuccess = trim((string) session()->get('success')))
-                            {{ $ui[$flashSuccess] ?? session()->get('success') }}
+                    @if (session()->has('error') || session()->has('success'))
+                        <div class="solent-flash-stack">
+                            @foreach (['error' => 'danger', 'success' => 'success'] as $key => $tone)
+                                @if (session()->has($key))
+                                    @php($message = session()->get($key))
+                                    <div class="alert alert-{{ $tone }} solent-flash solent-tone-{{ $tone }}" role="{{ $key === 'error' ? 'alert' : 'status' }}">
+                                        @include('layouts.navbars.partials.sidebar-icon', ['name' => $key === 'error' ? 'alert' : 'check'])
+                                        <span>{{ $ui[trim((string) $message)] ?? $message }}</span>
+                                        <button type="button" class="solent-flash__close" data-dismiss="alert" aria-label="{{ app()->isLocale('ar') ? 'إغلاق الرسالة' : 'Dismiss message' }}">
+                                            @include('layouts.navbars.partials.sidebar-icon', ['name' => 'close'])
+                                        </button>
+                                    </div>
+                                @endif
+                            @endforeach
                         </div>
                     @endif
 
                     @yield('content')
 
                 </div>
+                @include('layouts.workspace-extras')
             </div>
 
         </div>
@@ -272,7 +177,6 @@
         </form>
     @else
         @include('layouts.navbars.navbar')
-
 
         <div class="wrapper wrapper-full-page animate-bottom" {{-- style="display:none;" --}}>
             <div class="overlay" id="overlay"></div>
@@ -290,8 +194,6 @@
     @endauth
 
 </body>
-
-
 
 @include('layouts.footer')
 

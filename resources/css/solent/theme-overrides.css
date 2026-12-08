@@ -1,0 +1,263 @@
+/* Shared theme overrides. Follow-up layout changes are scoped to requested screens.
+   Screen-only so invoices and other printed documents retain their defaults. */
+@media screen {
+    body.solent-theme :is(.card, .kt-portlet, .portlet, .invoice-box),
+    body.solent-theme :is(.pc-page-header, .pc-stage-navigator, .pc-control-deck, .pc-panel, .pc-empty-page, .epb-summary-card, .epb-section, .case-monitor-card) {
+        border-color: var(--border) !important;
+        background: var(--surface) !important;
+        box-shadow: var(--panel-shadow) !important;
+    }
+
+    body.solent-theme :is(.btn-primary, .pc-button--primary, .pc-assignment-form button, .epb-button--primary, .material-action--primary),
+    .solent-status :is(.btn.primary, button[type="submit"]),
+    body.login-page .signin-btn,
+    body.platform-login .platform-login__submit {
+        background: var(--primary-fill) !important;
+        border-color: var(--accent) !important;
+        color: #FFF !important;
+    }
+
+    body.solent-theme :is(.btn-primary, .pc-button--primary, .pc-assignment-form button, .epb-button--primary, .material-action--primary):not(:disabled):not(.disabled):is(:hover, :active),
+    .solent-status :is(.btn.primary, button[type="submit"]):not(:disabled):hover,
+    body.login-page .signin-btn:not(:disabled):hover,
+    body.platform-login .platform-login__submit:not(:disabled):is(:hover, :active) {
+        background: var(--primary-fill-hover) !important;
+        border-color: var(--primary-fill-hover) !important;
+        color: #FFF !important;
+    }
+
+    body.solent-theme :is(.btn, .pc-button, .epb-button, .epb-icon-button, .pc-stage-card, .epb-stage-card, .pc-status-toggle__button, .pc-due-toggle, .material-action, .operations-view-toggle a, .pc-assignment-form button):focus-visible,
+    .solent-status :is(.btn, button):focus-visible,
+    body.login-page .signin-btn:focus-visible,
+    body.platform-login .platform-login__submit:focus-visible {
+        box-shadow: 0 0 0 3px var(--accent-ring) !important;
+    }
+
+    /* Existing workflow statuses use the shared semantic colors. */
+    body.solent-theme :is(.badge-success, .activeBadge),
+    body.solent-theme .case-monitor-card .badge-success {
+        background: var(--success-bg) !important;
+        border-color: rgba(22, 163, 74, .3) !important;
+        color: var(--success) !important;
+    }
+
+    body.solent-theme .badge-primary,
+    body.solent-theme .case-monitor-card .badge-primary {
+        background: rgba(37, 99, 235, .12) !important;
+        border-color: rgba(37, 99, 235, .3) !important;
+        color: #2563EB !important;
+    }
+
+    body.solent-theme .badge-danger,
+    body.solent-theme .case-monitor-card .badge-danger {
+        background: var(--danger-bg) !important;
+        border-color: rgba(220, 38, 38, .3) !important;
+        color: var(--danger) !important;
+    }
+
+    body.solent-theme :is(.badge-warning, .waitingBadge),
+    body.solent-theme .case-monitor-card .badge-warning {
+        background: var(--warning-bg) !important;
+        border-color: rgba(217, 119, 6, .3) !important;
+        color: var(--warning) !important;
+    }
+
+    body.solent-theme .badge-secondary {
+        background: var(--surface-inner) !important;
+        border-color: rgba(100, 116, 139, .3) !important;
+        color: var(--text-2) !important;
+    }
+
+    /* Reuse stage-local accent variables instead of recoloring each child. */
+    :is(.pc-stage-card[data-stage="design"], .epb-stage-card[data-epb-stage="1"]) { --pc-accent: #7C3AED; --pc-accent-soft: rgba(124, 58, 237, .12); --epb-accent: #7C3AED; --epb-accent-soft: rgba(124, 58, 237, .12); }
+    :is(.pc-stage-card[data-stage="milling"], .epb-stage-card[data-epb-stage="2"]) { --pc-accent: #2563EB; --pc-accent-soft: rgba(37, 99, 235, .12); --epb-accent: #2563EB; --epb-accent-soft: rgba(37, 99, 235, .12); }
+    :is(.pc-stage-card[data-stage="3d-printing"], .epb-stage-card[data-epb-stage="3"]) { --pc-accent: #0891B2; --pc-accent-soft: rgba(8, 145, 178, .12); --epb-accent: #0891B2; --epb-accent-soft: rgba(8, 145, 178, .12); }
+    :is(.pc-stage-card[data-stage="sintering"], .epb-stage-card[data-epb-stage="4"]) { --pc-accent: #EA580C; --pc-accent-soft: rgba(234, 88, 12, .12); --epb-accent: #EA580C; --epb-accent-soft: rgba(234, 88, 12, .12); }
+    :is(.pc-stage-card[data-stage="pressing"], .epb-stage-card[data-epb-stage="5"]) { --pc-accent: #DB2777; --pc-accent-soft: rgba(219, 39, 119, .12); --epb-accent: #DB2777; --epb-accent-soft: rgba(219, 39, 119, .12); }
+    :is(.pc-stage-card[data-stage="metal-work"], .epb-stage-card[data-epb-stage="9"]) { --pc-accent: #475569; --pc-accent-soft: rgba(71, 85, 105, .12); --epb-accent: #475569; --epb-accent-soft: rgba(71, 85, 105, .12); }
+    :is(.pc-stage-card[data-stage="finishing"], .epb-stage-card[data-epb-stage="6"]) { --pc-accent: #0D9488; --pc-accent-soft: rgba(13, 148, 136, .12); --epb-accent: #0D9488; --epb-accent-soft: rgba(13, 148, 136, .12); }
+    :is(.pc-stage-card[data-stage="quality-control"], .epb-stage-card[data-epb-stage="7"]) { --pc-accent: #16A34A; --pc-accent-soft: rgba(22, 163, 74, .12); --epb-accent: #16A34A; --epb-accent-soft: rgba(22, 163, 74, .12); }
+
+    body.solent-theme .pc-stage-card,
+    body.solent-theme .epb-stage-card {
+        background: var(--surface);
+        border-color: var(--border);
+        box-shadow: var(--panel-shadow);
+    }
+
+    body.solent-theme .pc-stage-card:is(:hover, [aria-pressed="true"]) { background: var(--surface); border-color: var(--border); }
+    body.solent-theme .pc-stage-card[aria-pressed="true"] { background: var(--pc-accent-soft); box-shadow: inset 0 2px 0 var(--pc-accent), var(--panel-shadow); }
+    body.solent-theme .epb-stage-card[aria-pressed="true"] { background: var(--epb-accent-soft); box-shadow: inset 0 2px 0 var(--epb-accent), var(--panel-shadow); }
+    body.solent-theme .pc-stage-card[aria-pressed="true"]::after { background: transparent; }
+    body.solent-theme .pc-stage-card .pc-stage-card__icon { background: var(--pc-accent-soft); color: var(--pc-accent); }
+    body.solent-theme .pc-stage-card:hover { box-shadow: 0 3px 10px rgba(31, 27, 22, .13); }
+    body.solent-theme .pc-stage-card[aria-pressed="true"]:hover { box-shadow: inset 0 2px 0 var(--pc-accent), 0 3px 10px rgba(31, 27, 22, .13); }
+    body.solent-theme .epb-stage-card:hover { box-shadow: 0 3px 10px rgba(31, 27, 22, .13); }
+    body.solent-theme .epb-stage-card[aria-pressed="true"]:hover { box-shadow: inset 0 2px 0 var(--epb-accent), 0 3px 10px rgba(31, 27, 22, .13); }
+
+    .pc-stage-card__metrics span:first-child { background: var(--success-bg); color: var(--success); }
+    .pc-stage-card__metrics span:last-child { background: rgba(37, 99, 235, .12); color: #2563EB; }
+    .pc-stage-card__metrics b { color: inherit; }
+
+    body.solent-theme .pc-status-toggle__button--ready strong { background: var(--success-bg); color: var(--success); }
+    body.solent-theme .pc-status-toggle__button--active strong { background: rgba(37, 99, 235, .12); color: #2563EB; }
+    body.solent-theme :is(.pc-status-toggle__button[aria-pressed="true"], .operations-view-toggle a[aria-current="page"], .macaw-aurora-tabs [role="tab"][aria-selected="true"], .macaw-silk-tabs [role="tab"][aria-selected="true"]) {
+        background: var(--primary-fill) !important;
+        color: var(--on-primary) !important;
+    }
+    body.solent-theme .pc-status-toggle__button[aria-pressed="true"] strong { background: rgba(255, 255, 255, .16); color: #FFF; }
+
+    /* Zero counters are identifiable through existing stage data attributes. */
+    .pc-stage-card[data-ready="0"] .pc-stage-card__metrics span:first-child,
+    .pc-stage-card[data-active="0"] .pc-stage-card__metrics span:last-child,
+    .pc-board:has(.pc-stage-card[aria-pressed="true"][data-ready="0"]) [data-pc-summary="ready"],
+    .pc-board:has(.pc-stage-card[aria-pressed="true"][data-active="0"]) [data-pc-summary="active"],
+    .pc-board:has(.pc-stage-card[aria-pressed="true"][data-due="0"]) .pc-due-toggle,
+    .pc-board:has(.pc-stage-card[aria-pressed="true"][data-due="0"]) [data-pc-summary="due"] {
+        background: var(--surface-subtle) !important;
+        color: var(--text-3) !important;
+        border-color: var(--border) !important;
+    }
+
+    body.solent-theme .sidebar {
+        --surface-subtle: var(--surface);
+    }
+
+    /* Queue bars/rings are paint only; no new borders, pseudo elements or widths. */
+    .pc-case-card-wrap[data-state="waiting"] { --pc-success: #16A34A; }
+    .pc-case-card-wrap[data-state="active"] { --pc-success: #2563EB; }
+    .epb-case-card[data-epb-group="queue"] { --epb-success: #16A34A; }
+    .epb-case-card[data-epb-group="active"] { --epb-success: #2563EB; }
+    body.solent-theme .pc-case-card { border-color: var(--border) var(--border) var(--border) var(--pc-success); box-shadow: inset 3px 0 0 var(--pc-success), var(--panel-shadow); }
+    body.solent-theme .epb-case-card { border-color: var(--border) var(--border) var(--border) var(--epb-success); box-shadow: inset 3px 0 0 var(--epb-success), var(--panel-shadow); }
+    body.solent-theme .pc-case-card:hover { border-color: var(--border) var(--border) var(--border) var(--pc-success); box-shadow: inset 3px 0 0 var(--pc-success), 0 3px 10px rgba(31, 27, 22, .13); }
+    body.solent-theme .epb-case-card:hover { box-shadow: inset 3px 0 0 var(--epb-success), 0 3px 10px rgba(31, 27, 22, .13); }
+    body.solent-theme .pc-case-card[aria-current="true"] { border-color: var(--border) var(--border) var(--border) var(--pc-success); box-shadow: inset 3px 0 0 var(--pc-success), 0 0 0 2px var(--accent), var(--panel-shadow); }
+    body.solent-theme .pc-case-card[aria-current="true"]:hover { box-shadow: inset 3px 0 0 var(--pc-success), 0 0 0 2px var(--accent), 0 3px 10px rgba(31, 27, 22, .13); }
+    body.solent-theme .pc-case-card[aria-current="true"]::before { background: transparent; }
+    body.solent-theme .epb-case-card:focus-within { box-shadow: inset 3px 0 0 var(--epb-success), 0 0 0 2px var(--accent), var(--panel-shadow); }
+    [dir="rtl"] body.solent-theme .pc-case-card { border-color: var(--border) var(--pc-success) var(--border) var(--border); box-shadow: inset -3px 0 0 var(--pc-success), var(--panel-shadow); }
+    [dir="rtl"] body.solent-theme .epb-case-card { border-color: var(--border) var(--epb-success) var(--border) var(--border); box-shadow: inset -3px 0 0 var(--epb-success), var(--panel-shadow); }
+    [dir="rtl"] body.solent-theme .pc-case-card:hover { border-color: var(--border) var(--pc-success) var(--border) var(--border); box-shadow: inset -3px 0 0 var(--pc-success), 0 3px 10px rgba(31, 27, 22, .13); }
+    [dir="rtl"] body.solent-theme .epb-case-card:hover { box-shadow: inset -3px 0 0 var(--epb-success), 0 3px 10px rgba(31, 27, 22, .13); }
+    [dir="rtl"] body.solent-theme .pc-case-card[aria-current="true"] { border-color: var(--border) var(--pc-success) var(--border) var(--border); box-shadow: inset -3px 0 0 var(--pc-success), 0 0 0 2px var(--accent), var(--panel-shadow); }
+    [dir="rtl"] body.solent-theme .pc-case-card[aria-current="true"]:hover { box-shadow: inset -3px 0 0 var(--pc-success), 0 0 0 2px var(--accent), 0 3px 10px rgba(31, 27, 22, .13); }
+    [dir="rtl"] body.solent-theme .epb-case-card:focus-within { box-shadow: inset -3px 0 0 var(--epb-success), 0 0 0 2px var(--accent), var(--panel-shadow); }
+
+    body.solent-theme :is(.pc-due-badge, .delivery-date-pill) { background: var(--warning-bg); color: var(--warning); }
+    body.solent-theme .delivery-date-pill--late { background: var(--danger-bg); color: var(--danger); }
+    body.solent-theme .delivery-status--success { background: var(--success-bg); color: var(--success); }
+    body.solent-theme .delivery-status--active { background: var(--success-bg); color: var(--success); }
+    /* The delivery view uses its existing danger class for Waiting. */
+    body.solent-theme .delivery-status--danger { background: var(--success-bg); color: var(--success); }
+    .pc-detail-stage--waiting strong { color: var(--success); }
+    .pc-detail-stage--waiting strong i { background: var(--success); }
+    .pc-detail-stage--active strong { color: #2563EB; }
+    .pc-detail-stage--active strong i { background: #2563EB; }
+
+    /* Combined job labels cannot be split into separate chips by CSS. */
+    .pc-case-jobs > span { background: rgba(8, 145, 178, .12); color: #0E7490; border-color: rgba(8, 145, 178, .25); }
+    body.solent-theme .alsolent-job-type { background: rgba(124, 58, 237, .12); color: #7C3AED; }
+    body.solent-theme .alsolent-job-units { background: rgba(37, 99, 235, .12); color: #2563EB; }
+    body.solent-theme .delivery-units-pill { background: rgba(37, 99, 235, .12); color: #2563EB; }
+
+    body.solent-theme :is(input.form-control, select.form-control, textarea.form-control, .bootstrap-select > .dropdown-toggle, .dataTables_filter input, .dataTables_length select, .pc-search input, .pc-assignment-form select, .pc-note-composer textarea, .epb-note-form textarea, .material-input) {
+        background-color: var(--field-surface) !important;
+        border-color: var(--control-border, var(--border-07)) !important;
+    }
+    body.solent-theme :is(input.form-control, select.form-control, textarea.form-control, .bootstrap-select > .dropdown-toggle, .dataTables_filter input, .dataTables_length select, .pc-search input, .pc-assignment-form select, .pc-note-composer textarea, .epb-note-form textarea, .material-input):focus {
+        border-color: var(--control-focus, var(--accent)) !important;
+        box-shadow: 0 0 0 3px var(--accent-ring) !important;
+    }
+    body.solent-theme .form-control.is-invalid { border-color: var(--danger) !important; }
+    body.solent-theme .form-control.is-valid { border-color: var(--success) !important; }
+    body.login-page .input-wrapper input,
+    body.platform-login .platform-login__input input { border-color: var(--control-border, var(--border-07)); }
+    body.login-page .input-wrapper input:focus,
+    body.platform-login .platform-login__input input:focus { border-color: var(--control-focus, var(--accent)); box-shadow: 0 0 0 3px var(--accent-ring); }
+
+    body.solent-theme :is(.alert-success, .epb-toast[data-epb-tone="success"]) { background: var(--success-bg) !important; color: var(--success) !important; border-color: var(--success) !important; box-shadow: inset 4px 0 0 var(--success); }
+    body.solent-theme .alert-warning { background: var(--warning-bg) !important; color: var(--warning) !important; border-color: var(--warning) !important; box-shadow: inset 4px 0 0 var(--warning); }
+    body.solent-theme :is(.alert-danger, .epb-toast[data-epb-tone="error"]) { background: var(--danger-bg) !important; color: var(--danger) !important; border-color: var(--danger) !important; box-shadow: inset 4px 0 0 var(--danger); }
+    body.solent-theme :is(.alert-info, .epb-toast:not([data-epb-tone])) { background: rgba(37, 99, 235, .12) !important; color: #2563EB !important; border-color: #2563EB !important; box-shadow: inset 4px 0 0 #2563EB; }
+    [dir="rtl"] body.solent-theme :is(.alert-success, .epb-toast[data-epb-tone="success"]) { box-shadow: inset -4px 0 0 var(--success); }
+    [dir="rtl"] body.solent-theme .alert-warning { box-shadow: inset -4px 0 0 var(--warning); }
+    [dir="rtl"] body.solent-theme :is(.alert-danger, .epb-toast[data-epb-tone="error"]) { box-shadow: inset -4px 0 0 var(--danger); }
+    [dir="rtl"] body.solent-theme :is(.alert-info, .epb-toast:not([data-epb-tone])) { box-shadow: inset -4px 0 0 #2563EB; }
+
+    body.solent-theme table:not(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) :is(thead th, thead td) { background: var(--table-heading-bg, var(--surface-subtle)) !important; color: var(--text-1) !important; border-color: var(--table-heading-border, var(--border)) !important; }
+    body.solent-theme table:not(.table, .dataTable, .sunriseTable, .solent-monitor-table, .report-table) tbody tr:not(.selected):not(.table-danger):not(.table-warning):not(.table-success):hover > * { background-color: var(--surface-subtle) !important; }
+
+    /* Requested workspace sizing, branding and typography refinements. */
+    body, body :is(input, button, select, textarea, table, th, td, a, p, label, h1, h2, h3, h4, h5, h6, small, strong, dt, dd, div),
+    body span:not([class*="fa"]):not([class*="icon"]) { font-family: var(--solent-font-family, 'Cairo', Arial, sans-serif) !important; }
+    body.solent-theme .case-monitor-card .card-header,
+    body.solent-theme .case-monitor-card .portlet-heading {
+        background-color: var(--table-heading-bg, var(--surface-subtle)) !important;
+        color: var(--text-1) !important;
+        border-color: var(--table-heading-border, var(--border)) !important;
+    }
+    body.solent-theme .case-monitor-header {
+        background: transparent !important;
+    }
+    body.solent-theme table.dataTable thead th {
+        background-repeat: no-repeat !important;
+        background-position: right 12px center !important;
+        background-size: 16px !important;
+    }
+    [dir="rtl"] body.solent-theme table.dataTable thead th { background-position: left 12px center !important; }
+    body.solent-theme .m-b-30:has(.solent-config-create-row),
+    body.solent-theme .m-b-30:has(a[href$="/users/new"]) {
+        height: 620px;
+        overflow-y: auto;
+        background: var(--surface);
+        border-color: var(--border);
+    }
+    body.solent-theme .pc-search > :is(i, svg) {
+        position: absolute !important;
+        inset-inline-start: 14px;
+        inset-inline-end: auto;
+        width: 16px;
+        height: 16px;
+        flex: none;
+        margin: 0;
+    }
+    body.solent-theme .pc-search input { padding-inline-start: 42px; }
+    body.solent-theme .pc-due-toggle strong {
+        min-width: 28px;
+        height: 28px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+    }
+    body.solent-theme .pc-due-toggle[aria-pressed="true"] strong { background: var(--surface); color: var(--warning); }
+    body.solent-theme .pc-queue-panel { border-color: var(--border) !important; }
+    body.solent-theme .pc-case-list { background: var(--surface-inner); }
+    body.solent-theme .pc-stage-strip {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        grid-auto-columns: auto;
+        overflow-x: hidden;
+    }
+    @media (min-width: 920px) {
+        body.solent-theme .pc-stage-strip {
+            grid-auto-flow: column;
+            grid-template-columns: none;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 6px;
+            overflow-x: hidden;
+        }
+        body.solent-theme .pc-stage-card {
+            grid-template-columns: 28px minmax(0, 1fr);
+            min-width: 0;
+            gap: 6px;
+            padding: 9px 7px;
+        }
+        body.solent-theme .pc-stage-card__icon { width: 28px; height: 28px; font-size: 13px; }
+        body.solent-theme .pc-stage-card__copy strong { font-size: 11px; white-space: normal; }
+        body.solent-theme .pc-stage-card__metrics { gap: 3px; }
+        body.solent-theme .pc-stage-card__metrics span { padding-inline: 2px; white-space: normal; flex-wrap: wrap; }
+        body.solent-theme :is(.pc-queue-panel, .pc-detail-panel) { height: clamp(680px, 78vh, 1000px); }
+        body.solent-theme .pc-detail-placeholder { padding: 0; place-items: stretch; }
+    }
+}

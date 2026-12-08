@@ -22,6 +22,29 @@
 
 @section('content')
 
+    @php
+        $doctorTone = $user->active ? 'success' : 'neutral';
+        $doctorStatus = __('workspace.' . ($user->active ? 'enabled' : 'disabled'));
+        $doctorCurrency = $currencyContext['display'] ?? $currencyContext['code'] ?? 'JOD';
+        $doctorDetails = [
+            ['icon' => 'fa-regular fa-calendar', 'label' => __('workspace.client_since'), 'value' => $user->created_at?->toDateString(), 'ltr' => true],
+            ['icon' => 'fa-solid fa-hashtag', 'label' => __('workspace.doctor_id'), 'value' => $user->id, 'ltr' => true],
+            ['icon' => 'fa-solid fa-phone', 'label' => __('workspace.personal_phone'), 'value' => $user->phone, 'ltr' => true],
+            ['icon' => 'fa-solid fa-building', 'label' => __('workspace.clinic_phone'), 'value' => $user->clinic_phone, 'ltr' => true],
+            ['icon' => 'fa-regular fa-calendar', 'label' => __('workspace.balance_as_of', ['date' => now()->toDateString()]), 'value' => \App\View\Presenters\DisplayNumber::format((float) $doctorBalance, 3) . ' ' . $doctorCurrency, 'ltr' => true],
+        ];
+    @endphp
+    <x-detail-heading icon="fa-solid fa-user-doctor" :label="__('workspace.doctor')" :title="$user->name"
+        :status="$doctorStatus" :tone="$doctorTone" :facts="array_slice($doctorDetails, 0, 3)">
+        <a class="btn btn-secondary" href="{{ route('clients-index') }}">{{ __('workspace.doctors') }}</a>
+    </x-detail-heading>
+    @if ($doctorBalance > 0)
+        <x-record-alert :title="__('workspace.unpaid_balance')" :message="__('workspace.unpaid_hint')" tone="warning">
+            <a class="btn btn-secondary" href="{{ route('client-statement-admin', $user->id) }}">{{ __('workspace.statement') }}</a>
+        </x-record-alert>
+    @endif
+    <div class="solent-detail-layout">
+        <div class="solent-detail-main">
     <!--begin::Portlet-->
     <div class="kt-portlet card " style="padding:15px">
         <div class="kt-portlet__head">
@@ -43,7 +66,7 @@
                         <input type="text" class="form-control" id="name" name="name" placeholder="Enter the doctors full name" value="{{$user->name}}">
                     </div>
                     @if ($errors->has('first_name'))
-                        <span class="help-block" style="color: red">{{ $errors->first('name') }}</span>
+                        <span class="su-43fe289185 help-block" >{{ $errors->first('name') }}</span>
                     @endif
                 </div>
                 <div class="form-group row">
@@ -52,19 +75,19 @@
                         <input type="text" class="form-control" id="address" name="address" placeholder="Enter the doctors address" value="{{$user->address}}">
                     </div>
                     @if ($errors->has('address'))
-                        <span class="help-block" style="color: red">{{ $errors->first('address') }}</span>
+                        <span class="su-43fe289185 help-block" >{{ $errors->first('address') }}</span>
                     @endif
                 </div>
                 <div class="form-group row">
                     <label for="example-tel-input" class="col-2 col-form-label">Personal Phone</label>
                     <div class="col-10">
-                        <input class="form-control" type="tel" name="phone" id="example-tel-input" value="{{$user->phone}}">
+                        <input dir="ltr" class="form-control" type="tel" name="phone" id="example-tel-input" value="{{$user->phone}}">
                     </div>
                 </div>
                 <div class="form-group row">
                     <label for="example-tel-input" class="col-2 col-form-label">Clinic Phone</label>
                     <div class="col-10">
-                        <input class="form-control" type="tel" name="clinic_phone" id="example-tel-input" value="{{$user->clinic_phone}}">
+                        <input dir="ltr" class="form-control" type="tel" name="clinic_phone" id="example-tel-input" value="{{$user->clinic_phone}}">
                     </div>
                 </div>
 
@@ -97,7 +120,7 @@
                                                 <label>Discount:</label>
                                             </div>
                                             <div class="kt-form__control">
-                                                <input type="number" class="form-control" name="old_discount_{{$dis->id}}[]" min="0" value="{{$dis->discount}}">
+                                                <input dir="ltr" type="number" class="form-control" name="old_discount_{{$dis->id}}[]" min="0" value="{{$dis->discount}}">
                                             </div>
                                         </div>
                                         <div class="d-md-none kt-margin-b-10"></div>
@@ -154,7 +177,7 @@
                                                 <label>Discount:</label>
                                             </div>
                                             <div class="kt-form__control">
-                                                <input type="number" class="form-control" name="discount" min="0">
+                                                <input dir="ltr" type="number" class="form-control" name="discount" min="0">
                                             </div>
                                         </div>
                                         <div class="d-md-none kt-margin-b-10"></div>
@@ -200,14 +223,30 @@
                 <div class="kt-form__actions">
                     <button type="submit" class="btn btn-primary">Submit</button>
                     <button type="reset" class="btn btn-danger">Reset</button>
-                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#openingBalanceModal">
-                        Insert/Modify Opening Balance
-                    </button>
+
                 </div>
             </div>
         </form>
 
         <!--end::Form-->
+    </div>
+
+        </div>
+        <x-detail-rail :status="$doctorStatus" :tone="$doctorTone" :rows="$doctorDetails">
+            <div class="solent-action-tiles">
+                <a href="{{ route('client-statement-admin', $user->id) }}"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>{{ __('workspace.statement') }}</a>
+                <button type="button" class="btn btn-info" data-toggle="modal" data-target="#openingBalanceModal">
+                        <i class="fa-solid fa-wallet" aria-hidden="true"></i>{{ __('workspace.edit_opening') }}
+                    </button>
+            </div>
+            @if (auth()->user()->is_admin)
+                <div class="solent-action-rows">
+                    <a href="{{ route('dentist-cases', $user->id) }}"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>{{ __('workspace.doctor_cases') }}</a>
+                    <a href="{{ route('dentist-invoices', $user->id) }}"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>{{ __('workspace.invoices') }}</a>
+                    <a href="{{ route('dentist-payments', $user->id) }}"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>{{ __('workspace.payments') }}</a>
+                </div>
+            @endif
+        </x-detail-rail>
     </div>
 
     <!-- Opening Balance Modal -->
@@ -226,11 +265,11 @@
                         <input type="hidden" name="client_id" value="{{ $user->id }}">
                         <div class="form-group">
                             <label for="opening_balance">Opening Balance</label>
-                            <input type="number" class="form-control" id="opening_balance" name="opening_balance" value="{{ $openingBalanceInvoice->amount ?? '' }}">
+                            <input dir="ltr" type="number" class="form-control" id="opening_balance" name="opening_balance" value="{{ $openingBalanceInvoice->amount ?? '' }}">
                         </div>
                         <div class="form-group">
                             <label for="opening_balance_date">Date</label>
-                            <input type="date" class="form-control" id="opening_balance_date" name="opening_balance_date" value="{{ $openingBalanceInvoice ? \Carbon\Carbon::parse($openingBalanceInvoice->date_applied)->format('Y-m-d') : '' }}">
+                            <input dir="ltr" type="date" class="form-control" id="opening_balance_date" name="opening_balance_date" value="{{ $openingBalanceInvoice ? \Carbon\Carbon::parse($openingBalanceInvoice->date_applied)->format('Y-m-d') : '' }}">
                         </div>
                     </div>
                     <div class="modal-footer">

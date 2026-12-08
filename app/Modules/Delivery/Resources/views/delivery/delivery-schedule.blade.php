@@ -55,6 +55,19 @@
                 <h1>{{ $deliveryUi['Delivery Schedule'] ?? 'Delivery Schedule' }}</h1>
             </div>
 
+        </section>
+
+        <section class="delivery-summary-grid delivery-summary-grid--standalone solent-metrics"
+            aria-label="{{ $deliveryUi['Delivery summary'] ?? 'Delivery summary' }}">
+            <x-metric-box :label="__('workspace.total_deliveries')" :value="$totalCases" icon="fa-solid fa-truck" />
+            <x-metric-box :label="__('workspace.overdue')" :value="$overdue" icon="fa-regular fa-clock" :bad="$overdue > 0" />
+            <x-metric-box :label="$deliveryUi['Due today'] ?? 'Due today'" :value="$dueToday" icon="fa-regular fa-calendar-check" />
+            <x-metric-box :label="$deliveryUi['Due tomorrow'] ?? 'Due tomorrow'" :value="$dueTomorrow" icon="fa-regular fa-calendar" />
+            <x-metric-box :label="$deliveryUi['Next 7 days'] ?? 'Next 7 days'" :value="$dueThisWeek" icon="fa-solid fa-calendar-days" />
+            <x-metric-box :label="__('workspace.units')" :value="$numOfUnits" icon="fa-solid fa-layer-group" />
+        </section>
+
+        <section class="delivery-hero solent-delivery-filters">
             <form class="kt-form delivery-filter-card" method="GET" action="{{ route('delivery-schedule') }}">
                 @csrf
                 <div class="delivery-filter-card__grid">
@@ -86,36 +99,10 @@
             </form>
         </section>
 
-        <section class="delivery-summary-grid delivery-summary-grid--standalone"
-            aria-label="{{ $deliveryUi['Delivery summary'] ?? 'Delivery summary' }}">
-            <article class="delivery-summary-card delivery-summary-card--primary">
-                <span class="delivery-summary-card__label">{{ $deliveryUi['Total deliveries'] ?? 'Total deliveries' }}</span>
-                <strong class="delivery-summary-card__value">{{ $totalCases }}</strong>
-            </article>
-            <article class="delivery-summary-card delivery-summary-card--danger">
-                <span class="delivery-summary-card__label">{{ $deliveryUi['Overdue'] ?? 'Overdue' }}</span>
-                <strong class="delivery-summary-card__value">{{ $overdue }}</strong>
-            </article>
-            <article class="delivery-summary-card">
-                <span class="delivery-summary-card__label">{{ $deliveryUi['Due today'] ?? 'Due today' }}</span>
-                <strong class="delivery-summary-card__value">{{ $dueToday }}</strong>
-            </article>
-            <article class="delivery-summary-card">
-                <span class="delivery-summary-card__label">{{ $deliveryUi['Due tomorrow'] ?? 'Due tomorrow' }}</span>
-                <strong class="delivery-summary-card__value">{{ $dueTomorrow }}</strong>
-            </article>
-            <article class="delivery-summary-card">
-                <span class="delivery-summary-card__label">{{ $deliveryUi['Next 7 days'] ?? 'Next 7 days' }}</span>
-                <strong class="delivery-summary-card__value">{{ $dueThisWeek }}</strong>
-            </article>
-            <article class="delivery-summary-card">
-                <span class="delivery-summary-card__label">{{ $deliveryUi['Units'] ?? 'Units' }}</span>
-                <strong class="delivery-summary-card__value">{{ $numOfUnits }}</strong>
-            </article>
-        </section>
+
 
         <section class="list-results-shell delivery-results-shell solent-table-frame">
-            <div class="delivery-results-shell__header">
+            <div class="delivery-results-shell__header" id="solent-delivery-results">
                 <span class="delivery-results-shell__range">
                     <bdi dir="ltr">{{ $rangeFrom ? str_replace('T', ' ', $rangeFrom) : ($deliveryUi['Open range'] ?? 'Open range') }}</bdi>
                     <span>→</span>
@@ -273,7 +260,7 @@
                 "lengthChange": true,
                 "responsive": false,
                 "autoWidth": false,
-                "dom": "<'solent-datatable-toolbar'Bfl>r<'solent-table-scroll't><'solent-datatable-foot'ip>",
+                "dom": "<'solent-datatable-toolbar'Bf>r<'solent-table-scroll't><'solent-datatable-foot'lip>",
                 "columnDefs": [
                     { "targets": [0, 1], "className": "solent-table-name" },
                     { "width": "18%", "targets": 5 }

@@ -1,29 +1,30 @@
+@push('theme-scopes') dashboard @endpush
 @extends('layouts.app', ['pageSlug' => 'Dashboard'])
 
-@push('css')
-    <style>
-        .solent-dash {
-            position: relative;
-        }
-    </style>
-@endpush
 
 @section('content')
     @php
-        $currencyLabel = (string) ($currencyContext['display'] ?? $currencyContext['code'] ?? 'JOD');
-        $dashboardSampleDataMode = (bool) ($dashboardSampleDataMode ?? config('features.dashboard.sample_data', false));
+        $currencyCode = strtoupper((string) ($currencyContext['code'] ?? $currencyContext['display'] ?? 'JOD'));
+        $currencyLabel = $currencyCode === 'JOD' ? 'JOD' : (string) ($currencyContext['display'] ?? $currencyCode);
+        $currencyDecimals = $currencyCode === 'JOD' ? 3 : 2;
+        $formatAmount = static fn ($amount): string => \App\View\Presenters\DisplayNumber::format((float) $amount, $currencyDecimals);
         $tenantDemoSupported = (bool) ($tenantDemoSupported ?? false);
+        $demoWebsite = (bool) ($demoWebsite ?? \App\Support\DemoMode::isDemoRequest(request()));
+        $dashboardSampleDataMode = (bool) ($dashboardSampleDataMode ?? ($demoWebsite || config('features.dashboard.sample_data', false)));
+        $tenantDemoAvailable = (bool) ($tenantDemoAvailable ?? false);
         $demoToggleActive = $tenantDemoSupported ? (bool) ($tenantDemoActive ?? false) : $dashboardSampleDataMode;
+        $demoToggleDisabled = $tenantDemoSupported && !$tenantDemoAvailable && !$demoToggleActive;
+        $demoToggleTitle = $demoToggleDisabled ? 'Sample preview is unavailable for this website'
+            : ($demoToggleActive ? ($demoWebsite ? 'Show demo database records' : 'Return to real data') : 'Explore sample data');
 
         $paymentsReceivedToday = $paymentsReceivedToday ?? [];
         $DeliveriesToday = $DeliveriesToday ?? [];
         $dashboardUi = trans('ui.dom');
         $deliveryScheduleDays = collect($deliveryScheduleDays ?? []);
         if ($deliveryScheduleDays->isEmpty()) {
-            $deliveryScheduleDays = collect(range(0, 1))->map(function (int $offset) use ($DeliveriesToday) {
+            $deliveryScheduleDays = collect(['today', 'tomorrow', 'following', 'third'])->map(function (string $key, int $offset) use ($DeliveriesToday) {
                 return [
-                    'key' => ['today', 'tomorrow'][$offset],
-                    'label' => ['Today', 'Tomorrow'][$offset],
+                    'key' => $key,
                     'date' => now()->copy()->addDays($offset)->toDateString(),
                     'cases' => $offset === 0 ? collect($DeliveriesToday) : collect(),
                 ];
@@ -38,6 +39,27 @@
                     : $case->initial_delivery_date;
             })
             ->values();
+        $deliveryChartDays = $deliveryScheduleDays->values()->map(function (array $day): array {
+            return [
+                'date' => $day['date'],
+                'pending' => collect($day['cases'] ?? [])->count(),
+                'delivered' => $day['delivered'] ?? 0,
+            ];
+        });
+        $showDeliveryExamples = $dashboardSampleDataMode && $deliveryChartDays->every(
+            fn (array $day): bool => $day['pending'] === 0 && $day['delivered'] === 0
+        );
+        if ($showDeliveryExamples) {
+            $deliveryChartDays = $deliveryChartDays->map(fn (array $day, int $index): array => [
+                'date' => $day['date'],
+                'pending' => [8, 11, 7, 4][$index],
+                'delivered' => [6, 1, 0, 0][$index],
+            ]);
+        }
+        $largestDeliveryTotal = (int) $deliveryChartDays->max(fn (array $day): int => $day['pending'] + $day['delivered']);
+        $deliveryChartStep = max(1, (int) ceil($largestDeliveryTotal / 4));
+        $deliveryChartMax = $deliveryChartStep * 4;
+        $deliveryChartLabels = ['Today', 'Tomorrow', 'In 2 days', 'In 3 days'];
         $compUnitsCount7Days = $compUnitsCount7Days ?? [];
         $compCasesCount7Days = $compCasesCount7Days ?? [];
         $collectionsInLast30Days = $collectionsInLast30Days ?? [];
@@ -47,8 +69,6 @@
         $last7DaysLabels = count($last7DaysLabels ?? []) ? $last7DaysLabels : collect(range(6, 0))->map(fn ($day) => now()->subDays($day)->format('Y-m-d'))->values()->all();
         $last30DaysLabels = count($last30DaysLabels ?? []) ? $last30DaysLabels : collect(range(29, 0))->map(fn ($day) => now()->subDays($day)->format('Y-m-d'))->values()->all();
 
-        $paymentsCount = collect($paymentsReceivedToday)->count();
-        $deliveriesTodayCount = collect($DeliveriesToday)->count();
         $completedUnits = (int) ($CompletedJobsToday ?? 0);
         $activeUnits = (int) ($ActiveJobsToday ?? 0);
         $waitingUnits = (int) ($waitingJobsToday ?? 0);
@@ -138,16 +158,6 @@
         ]))->values();
         $productionLoadHighlights = $productionLoadRows->sortByDesc('jobs')->values();
 
-        $dashboardMetrics = [
-            'clientCountries' => $dashboardSampleDataMode ? [
-                ['name' => 'Amman', 'value' => max(842, $ordersTotal + 220), 'width' => 96],
-                ['name' => 'Irbid', 'value' => max(312, $ordersTotal + 80), 'width' => 62],
-                ['name' => 'Zarqa', 'value' => max(221, $ordersTotal + 44), 'width' => 48],
-                ['name' => 'Aqaba', 'value' => max(198, $deliveriesTodayCount + 120), 'width' => 38],
-                ['name' => 'Salt', 'value' => max(152, $paymentsCount + 95), 'width' => 30],
-            ] : [],
-        ];
-
         $revenueTrendLabels = collect($last30DaysLabels)->take(-7)->values()->all();
         $revenueTrendValues = collect($collectionsInLast30Days)->take(-7)->values();
         if ($dashboardSampleDataMode && $revenueTrendValues->sum() <= 0) {
@@ -171,7 +181,7 @@
         foreach ($paymentsReceivedToday as $payment) {
             $activityItems->push([
                 'title' => 'Payment received from ' . ($payment->client->name ?? 'Doctor'),
-                'meta' => number_format((float) $payment->amount, 2) . ' ' . $currencyLabel,
+                'meta' => $currencyLabel . ' ' . $formatAmount($payment->amount),
                 'time' => optional($payment->created_at)->diffForHumans() ?? 'Today',
                 'icon' => 'fa-money-bill-wave',
                 'tone' => 'success',
@@ -191,20 +201,23 @@
         if ($dashboardSampleDataMode && $activityItems->isEmpty()) {
             $activityItems = collect([
                 ['title' => 'New dental case #CASE-1256', 'meta' => 'Implant crown | Dr. Lina Haddad', 'time' => '2m ago', 'icon' => 'fa-clipboard-list', 'tone' => 'accent', 'modal' => null],
-                ['title' => 'Clinic payment received', 'meta' => '850.00 ' . $currencyLabel . ' | Abdoun Dental Center', 'time' => '15m ago', 'icon' => 'fa-money-bill-wave', 'tone' => 'success', 'modal' => null],
+                ['title' => 'Clinic payment received', 'meta' => $currencyLabel . ' ' . $formatAmount(850) . ' | Abdoun Dental Center', 'time' => '15m ago', 'icon' => 'fa-money-bill-wave', 'tone' => 'success', 'modal' => null],
                 ['title' => 'Case ready for delivery', 'meta' => 'Zirconia bridge | Sweifieh Clinic', 'time' => '1h ago', 'icon' => 'fa-truck-fast', 'tone' => 'warning', 'modal' => null],
             ]);
         }
 
         $kpiCards = [
-            ['label' => 'Total Revenue', 'prefix' => $currencyLabel, 'number' => number_format($displayRevenueTotal, 0)],
+            ['label' => 'Total Revenue', 'prefix' => $currencyLabel, 'number' => $formatAmount($displayRevenueTotal)],
             ['label' => 'Orders', 'prefix' => null, 'number' => number_format($displayOrdersTotal)],
             ['label' => 'Customers', 'prefix' => null, 'number' => number_format($displayNewCustomers)],
         ];
 
     @endphp
 
-    <link href="{{ asset('assets/css/elegant-dashboard.css') }}" rel="stylesheet">
+
+
+    <x-page-header :title="trans('ui.dom')['Dashboard'] ?? 'Dashboard'"
+        :subtitle="app()->getLocale() === 'ar' ? 'نشاط الحالات والتسليمات القادمة وأداء المختبر.' : 'Case activity, upcoming deliveries, and lab performance.'" />
 
     <div class="solent-dash" data-dashboard-sample-mode="{{ $demoToggleActive ? 'on' : 'off' }}">
         <main class="solent-dash-shell">
@@ -214,7 +227,7 @@
                         <div class="solent-dash-kpi-head">
                             <div>
                                 <span class="solent-dash-label">{{ $card['label'] }}</span>
-                                <strong class="solent-dash-value" aria-label="{{ trim(($card['prefix'] ? $card['prefix'] . ' ' : '') . $card['number']) }}">
+                                <strong class="solent-dash-value" dir="{{ $card['prefix'] ? 'ltr' : 'auto' }}" aria-label="{{ trim(($card['prefix'] ? $card['prefix'] . ' ' : '') . $card['number']) }}">
                                     @if ($card['prefix'])
                                         <span class="solent-dash-value-prefix">{{ $card['prefix'] }}</span>
                                     @endif
@@ -230,9 +243,9 @@
                             @csrf
                         @endif
                         <div>
-                            <span class="solent-dash-label">Demo Data</span>
+                            <span class="solent-dash-label">{{ $dashboardUi['Demo Data'] ?? (app()->getLocale() === 'ar' ? 'بيانات تجريبية' : 'Demo data') }}</span>
                             <strong class="solent-dash-sample-status">
-                                {{ $demoToggleActive ? 'On' : 'Off' }}
+                                {{ app()->getLocale() === 'ar' ? ($demoToggleActive ? 'مفعّلة' : 'متوقفة') : ($demoToggleActive ? 'On' : 'Off') }}
                             </strong>
                         </div>
                         <button
@@ -242,9 +255,10 @@
                             value="{{ $demoToggleActive ? '0' : '1' }}"
                             role="switch"
                             aria-checked="{{ $demoToggleActive ? 'true' : 'false' }}"
-                            title="{{ $demoToggleActive ? 'Return to real data' : 'Explore sample data' }}"
+                            title="{{ $demoToggleTitle }}"
+                            {{ $demoToggleDisabled ? 'disabled' : '' }}
                         >
-                            <span class="sr-only">{{ $demoToggleActive ? 'Return to real data' : 'Explore sample data' }}</span>
+                            <span class="sr-only">{{ $demoToggleTitle }}</span>
                             <span class="solent-dash-switch__track" aria-hidden="true"></span>
                         </button>
                     </form>
@@ -252,30 +266,59 @@
             </section>
 
             <section class="solent-dash-layout">
-                <article class="solent-dash-panel solent-dash-customer-panel card-2">
+                <article class="solent-dash-panel solent-dash-delivery-chart card-2">
                     <div class="solent-dash-panel-head">
-                        <div class="solent-dash-map-card-copy">
-                            <span class="solent-dash-map-card-kicker">{{ $dashboardUi['Geographic activity'] ?? 'Geographic activity' }}</span>
-                            <h2 class="solent-dash-panel-title">{{ $dashboardUi['Case Activity by Governorate'] ?? 'Case Activity by Governorate' }}</h2>
-                            <p class="solent-dash-map-card-summary">Explore how active cases are distributed across Jordan.</p>
-                        </div>
-                        <button class="solent-dash-map-card-action" type="button" data-toggle="modal" data-target="#solentJordanMapModal" aria-label="Explore case activity by Jordan governorate">
-                            <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                            <span>Explore</span>
-                        </button>
+                        <h2 class="solent-dash-panel-title" id="delivery-chart-title">{{ $dashboardUi['Deliveries by Day'] ?? 'Deliveries by Day' }}</h2>
+                        @if ($showDeliveryExamples)
+                            <span class="solent-dash-delivery-chart__sample">{{ $dashboardUi['Sample data'] ?? 'Sample data' }}</span>
+                        @endif
                     </div>
-                    <div class="solent-dash-client-panel">
-                        <div class="solent-dash-map-stage" aria-hidden="true" inert>
-                            @include('partials.jordan-dashboard-map')
-                        </div>
+                    <div class="solent-dash-delivery-chart__legend">
+                        <span><i aria-hidden="true"></i>{{ $dashboardUi['Still to deliver'] ?? 'Still to deliver' }}</span>
+                        <span><i aria-hidden="true"></i>{{ $dashboardUi['Delivered'] ?? 'Delivered' }}</span>
                     </div>
+                    <ul class="solent-dash-delivery-chart__days" aria-labelledby="delivery-chart-title" style="--delivery-total-width: {{ strlen((string) $largestDeliveryTotal) + 1 }}ch">
+                        @foreach ($deliveryChartDays as $index => $day)
+                            @php
+                                $dayLabel = $deliveryChartLabels[$index];
+                                $total = $day['pending'] + $day['delivered'];
+                            @endphp
+                            <li class="solent-dash-delivery-chart__day">
+                                <time datetime="{{ $day['date'] }}">{{ $dashboardUi[$dayLabel] ?? $dayLabel }}</time>
+                                <span class="sr-only">
+                                    {{ $dashboardUi['Still to deliver'] ?? 'Still to deliver' }} {{ $day['pending'] }},
+                                    {{ $dashboardUi['Delivered'] ?? 'Delivered' }} {{ $day['delivered'] }}
+                                </span>
+                                <div class="solent-dash-delivery-chart__track">
+                                    @foreach (['pending' => 'Still to deliver', 'delivered' => 'Delivered'] as $status => $label)
+                                        @if ($day[$status] > 0)
+                                            <div class="solent-dash-delivery-chart__segment solent-dash-delivery-chart__segment--{{ $status }}"
+                                                 style="width: {{ $day[$status] / $deliveryChartMax * 100 }}%"
+                                                 title="{{ $dashboardUi[$label] ?? $label }} {{ $day[$status] }}"
+                                                 aria-hidden="true">
+                                                <span>{{ $day[$status] }}</span>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                    <strong><span class="sr-only">{{ $dashboardUi['Total'] ?? 'Total' }}</span>{{ $total }}</strong>
+                                </div>
+                            </li>
+                        @endforeach
+                        <li class="solent-dash-delivery-chart__axis" aria-hidden="true">
+                            <div class="solent-dash-delivery-chart__ticks">
+                                @foreach (range(0, $deliveryChartMax, $deliveryChartStep) as $tick)
+                                    <span>{{ $tick }}</span>
+                                @endforeach
+                            </div>
+                        </li>
+                    </ul>
                 </article>
 
                 <article class="solent-dash-panel solent-dash-panel-large card-2">
                     <div class="solent-dash-panel-head">
                         <div>
                             <h2 class="solent-dash-panel-title">Revenue Overview</h2>
-                            <p class="solent-dash-panel-value">{{ $currencyLabel }} {{ number_format($displayRevenueTotal, 0) }}</p>
+                            <p class="solent-dash-panel-value"><bdi dir="ltr">{{ $currencyLabel }} {{ $formatAmount($displayRevenueTotal) }}</bdi></p>
                         </div>
                     </div>
                     <div class="solent-dash-chart-tall"><canvas id="solentDashRevenueOverview"></canvas></div>
@@ -330,14 +373,14 @@
                     </div>
                     <div class="solent-dash-service-total">
                         <span>This month</span>
-                        <strong>{{ $currencyLabel }} {{ number_format($serviceRevenueTotal, 0) }}</strong>
+                        <strong><bdi dir="ltr">{{ $currencyLabel }} {{ $formatAmount($serviceRevenueTotal) }}</bdi></strong>
                     </div>
                     <div class="solent-dash-service-bars">
                         @forelse ($serviceRevenueRows as $serviceRevenueRow)
                             <div class="solent-dash-service-row">
                                 <div class="solent-dash-service-line">
                                     <span>{{ $serviceRevenueRow['label'] }}</span>
-                                    <strong>{{ $currencyLabel }} {{ number_format($serviceRevenueRow['value'], 0) }}</strong>
+                                    <strong><bdi dir="ltr">{{ $currencyLabel }} {{ $formatAmount($serviceRevenueRow['value']) }}</bdi></strong>
                                 </div>
                                 <div class="solent-dash-service-track">
                                     <span style="width: {{ $serviceRevenueRow['width'] }}%"></span>
@@ -416,46 +459,6 @@
         </main>
     </div>
 
-    <div class="modal fade solent-dash-map-modal" id="solentJordanMapModal" tabindex="-1" role="dialog" aria-labelledby="solentJordanMapModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="solent-dash-map-modal-copy">
-                        <span class="solent-dash-map-modal-eyebrow">Regional overview</span>
-                        <h5 class="modal-title" id="solentJordanMapModalTitle">Case Activity Across Jordan</h5>
-                        <p class="solent-dash-map-modal-summary">Select a governorate to inspect its case activity in more detail.</p>
-                    </div>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <div class="solent-dash-map-stage">
-                        @include('partials.jordan-dashboard-map', ['expanded' => true, 'drilldown' => true])
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade solent-dash-map-detail-modal" id="solentJordanGovernorateModal" tabindex="-1" role="dialog" aria-labelledby="solentJordanGovernorateModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="solent-dash-map-modal-copy">
-                        <span class="solent-dash-map-modal-eyebrow">Governorate detail</span>
-                        <h5 class="modal-title" id="solentJordanGovernorateModalTitle">Governorate Detail</h5>
-                        <p class="solent-dash-map-detail-meta" id="solentJordanGovernorateModalMeta">0 cases in this governorate</p>
-                    </div>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <div class="solent-dash-map-stage">
-                        @include('partials.jordan-dashboard-map', ['expanded' => true, 'focusRegion' => ''])
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     @foreach ($paymentsReceivedToday as $payment)
         <div class="modal fade" id="receivePaymentModal{{ $payment->id }}" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="exampleModalLabelform">
             <div class="modal-dialog modal-dialog-centered" role="document">
@@ -469,7 +472,7 @@
                         <hr class="noMargin lightGrayTopBorder">
                         <div class="container"><div class="row"><div class="col-md-6"><strong>Collected from doctor by: </strong></div><div class="col-md-6">{{ $payment->collectorFullName() }}</div></div></div>
                         <hr class="noMargin lightGrayTopBorder">
-                        <div class="container"><div class="row"><div class="col-md-6"><strong>Payment Amount:</strong></div><div class="col-md-6">{{ $payment->amount }} {{ $currencyLabel }}</div></div></div>
+                        <div class="container"><div class="row"><div class="col-md-6"><strong>Payment Amount:</strong></div><div class="col-md-6"><bdi dir="ltr">{{ $currencyLabel }} {{ $formatAmount($payment->amount) }}</bdi></div></div></div>
                         <hr class="noMargin lightGrayTopBorder">
                         <div class="container"><div class="row"><div class="col-md-6"><strong>Collected On:</strong></div><div class="col-md-6">{{ $payment->created_at }}</div></div></div>
                         @if ($payment->isCollected())
@@ -491,7 +494,7 @@
                             <a href="{{ route('receive-payment', $payment->id) }}"><button type="button" class="btn btn-danger">Receive</button></a>
                         @endif
                     </div>
-                    <small style="text-align:center;font-size: 60%;color: var(--text-2);">PAYMENT ID : {{ $payment->id }}</small>
+                    <small  class="su-94d4af84f7">PAYMENT ID : {{ $payment->id }}</small>
                 </div>
             </div>
         </div>
@@ -522,7 +525,7 @@
                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                             <button type="submit" class="btn btn-danger">UPDATE</button>
                         </div>
-                        <small style="text-align:center;font-size: 60%;color: var(--text-2);">CASE ID : {{ $case->id }}</small>
+                        <small  class="su-94d4af84f7">CASE ID : {{ $case->id }}</small>
                     </form>
                 </div>
             </div>
@@ -537,19 +540,25 @@
         const solentDashCss = function (name) {
             return solentDashStyles.getPropertyValue(name).trim();
         };
-        const solentDashPalette = {
-            accent: solentDashCss('--accent'),
-            accentLt: solentDashCss('--accent-lt'),
-            accentBg: solentDashCss('--accent-bg'),
-            success: solentDashCss('--success'),
-            warning: solentDashCss('--warning'),
-            danger: solentDashCss('--danger'),
-            text1: solentDashCss('--text-1'),
-            text2: solentDashCss('--text-2'),
-            surface: solentDashCss('--surface'),
-            grid: solentDashCss('--chart-grid')
-        };
-        solentDashPalette.stageAccent = '#6366f1';
+        function solentDashReadPalette() {
+            return {
+                accent: solentDashCss('--accent'),
+                accentLt: solentDashCss('--accent-lt'),
+                accentBg: solentDashCss('--accent-bg'),
+                success: solentDashCss('--success'),
+                warning: solentDashCss('--warning'),
+                danger: solentDashCss('--danger'),
+                text1: solentDashCss('--text-1'),
+                text2: solentDashCss('--text-2'),
+                surface: solentDashCss('--surface'),
+                axis: solentDashCss('--chart-axis') || 'rgba(0, 0, 0, 0.25)',
+                grid: solentDashCss('--chart-grid'),
+                stageAccent: solentDashCss('--accent')
+            };
+        }
+
+        let solentDashPalette;
+        let solentDashCharts = [];
 
         const solentDashData = {
             revenueLabels: {!! json_encode($revenueTrendLabels) !!},
@@ -564,61 +573,16 @@
             }
         };
 
-        document.addEventListener('DOMContentLoaded', function () {
-            solentDashInitJordanMapDrilldown();
-            solentDashInitRevenue();
-            solentDashInitOrders();
-        });
-
-        function solentDashInitJordanMapDrilldown() {
-            const sourceModal = document.getElementById('solentJordanMapModal');
-            const targetModal = document.getElementById('solentJordanGovernorateModal');
-            const targetTitle = document.getElementById('solentJordanGovernorateModalTitle');
-            const targetMeta = document.getElementById('solentJordanGovernorateModalMeta');
-            const targetMap = targetModal ? targetModal.querySelector('[data-solent-jordan-map]') : null;
-
-            if (!sourceModal || !targetModal || !targetMap) return;
-
-            function formatCaseCount(value) {
-                const caseCount = Number(value) || 0;
-                return caseCount.toLocaleString() + (caseCount === 1 ? ' case' : ' cases') + ' in this governorate';
-            }
-
-            document.addEventListener('solent:jordan-region-selected', function (event) {
-                if (!sourceModal.contains(event.target)) return;
-
-                const detail = event.detail || {};
-                targetMap.dataset.focusRegion = detail.normalizedName || '';
-                targetTitle.textContent = (detail.name || 'Governorate') + ' Governorate';
-                targetMeta.textContent = formatCaseCount(detail.cases);
-
-                if (typeof window.solentJordanMapRerender === 'function') {
-                    window.solentJordanMapRerender(targetMap, false);
-                }
-
-                if (window.jQuery) {
-                    window.jQuery(targetModal).modal({ backdrop: false, keyboard: true, show: true });
-                }
-            });
-
-            if (window.jQuery) {
-                const $sourceModal = window.jQuery(sourceModal);
-                const $targetModal = window.jQuery(targetModal);
-
-                $targetModal
-                    .on('show.bs.modal', function () {
-                        sourceModal.setAttribute('aria-hidden', 'true');
-                    })
-                    .on('hidden.bs.modal', function () {
-                        if ($sourceModal.hasClass('show')) {
-                            document.body.classList.add('modal-open');
-                            sourceModal.setAttribute('aria-hidden', 'false');
-                            const sourceCloseButton = sourceModal.querySelector('.modal-header .close');
-                            if (sourceCloseButton) sourceCloseButton.focus();
-                        }
-                    });
-            }
+        function solentDashRenderCharts() {
+            solentDashCharts.forEach(chart => chart?.destroy());
+            solentDashPalette = solentDashReadPalette();
+            solentDashCharts = [solentDashInitRevenue(), solentDashInitOrders()];
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            solentDashRenderCharts();
+            document.addEventListener('solent:theme-changed', solentDashRenderCharts);
+        });
 
         function solentDashGradient(ctx, color, height, topOpacity) {
             const gradient = ctx.createLinearGradient(0, 0, 0, height);
@@ -659,7 +623,7 @@
                     const context = chart.ctx;
 
                     context.save();
-                    context.fillStyle = '#312e81';
+                    context.fillStyle = solentDashPalette.text1;
                     context.font = '600 11px Inter, Arial, sans-serif';
                     context.textAlign = 'center';
                     context.textBaseline = 'bottom';
@@ -680,11 +644,15 @@
             const canvas = document.getElementById('solentDashRevenueOverview');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const revenueAccent = '#6366f1';
-            const revenueGradient = ctx.createLinearGradient(0, 0, 0, 240);
-            revenueGradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
-            revenueGradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
-            new Chart(ctx, {
+            const revenueAccent = solentDashPalette.accent;
+            const revenueGradient = solentDashGradient(ctx, revenueAccent, 240, 0.4);
+            const currencyLabel = @json($currencyLabel);
+            const amountFormat = new Intl.NumberFormat('en', {
+                minimumFractionDigits: @json($currencyDecimals),
+                maximumFractionDigits: @json($currencyDecimals)
+            });
+            const formatAmount = value => amountFormat.format(value).replace(/\.0+$/, '');
+            return new Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: solentDashData.revenueLabels,
@@ -708,10 +676,7 @@
                         yAxes: [{
                             ticks: {
                                 beginAtZero: true,
-                                callback: function (value) {
-                                    const roundedValue = Number(Number(value).toFixed(1));
-                                    return roundedValue === 0 ? '0' : roundedValue + 'K';
-                                },
+                                callback: formatAmount,
                                 fontColor: solentDashPalette.text2,
                                 fontSize: 11
                             },
@@ -720,9 +685,7 @@
                     },
                     tooltips: {
                         callbacks: {
-                            label: function (tooltipItem) {
-                                return 'JOD ' + Number(tooltipItem.yLabel || 0).toLocaleString();
-                            }
+                            label: tooltipItem => currencyLabel + ' ' + formatAmount(tooltipItem.yLabel)
                         }
                     }
                 })
@@ -739,10 +702,10 @@
             const orderAxisMax = Math.max.apply(null, orderValues.concat([0]));
             const orderTickStep = orderAxisMax >= 500 ? 200 : (orderAxisMax >= 100 ? 50 : (orderAxisMax >= 20 ? 10 : 1));
             const orderGradient = ctx.createLinearGradient(0, 0, 0, 280);
-            orderGradient.addColorStop(0, 'rgba(99, 102, 241, 0.92)');
-            orderGradient.addColorStop(0.62, 'rgba(129, 140, 248, 0.56)');
-            orderGradient.addColorStop(1, 'rgba(199, 210, 254, 0.22)');
-            new Chart(ctx, {
+            orderGradient.addColorStop(0, Chart.helpers.color(solentDashPalette.accent).alpha(0.92).rgbString());
+            orderGradient.addColorStop(0.62, Chart.helpers.color(solentDashPalette.accentLt).alpha(0.56).rgbString());
+            orderGradient.addColorStop(1, Chart.helpers.color(solentDashPalette.accentLt).alpha(0.22).rgbString());
+            return new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: solentDashData.orderLabels,
@@ -751,8 +714,8 @@
                             label: 'Orders',
                             data: orderValues,
                             backgroundColor: orderGradient,
-                            hoverBackgroundColor: '#4f46e5',
-                            borderColor: 'rgba(99, 102, 241, 0.7)',
+                            hoverBackgroundColor: solentDashPalette.accent,
+                            borderColor: solentDashPalette.accent,
                             borderWidth: 1,
                             barPercentage: 0.56,
                             categoryPercentage: 0.72,
@@ -762,11 +725,11 @@
                             type: 'line',
                             label: 'Order trend',
                             data: orderValues,
-                            borderColor: '#312e81',
+                            borderColor: solentDashPalette.accent,
                             backgroundColor: 'transparent',
                             borderWidth: 2,
-                            pointBackgroundColor: '#ffffff',
-                            pointBorderColor: '#4f46e5',
+                            pointBackgroundColor: solentDashPalette.surface,
+                            pointBorderColor: solentDashPalette.accent,
                             pointBorderWidth: 2,
                             pointRadius: 2.5,
                             pointHoverRadius: 4,
@@ -793,7 +756,7 @@
                                     return Number.isInteger(value) ? value.toLocaleString() : '';
                                 }
                             },
-                            gridLines: { color: solentDashPalette.grid, drawBorder: false }
+                            gridLines: { color: solentDashPalette.grid, zeroLineColor: solentDashPalette.axis, drawBorder: false }
                         }]
                     },
                     tooltips: {

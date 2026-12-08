@@ -26,72 +26,54 @@ use Illuminate\Support\Facades\Hash;
 class ClientsController extends Controller
 {
     use helperTrait;
-//    public function index(Request $request)
-//    {
-//
-//
-//        if ($request->doctor &&  !in_array( "all",$request->doctor) ) {
-//            $clients = client::whereIn('id', $request->doctor)->get();
-//            $selectedClients =  $request->doctor ;
-//
-//        } else {
-//
-//        $clients = client::all();
-//        $selectedClients = null;
-//        }
-//        if ($request->from)
-//            $from = $request->from;
-//         else
-//            $from = now()->toDateString() . ' 23:59';
-//        $status = $request->active  == 1 ? 1: 0 ;
-//       $clients =   $clients->where('active',$status) ;
-//        $totalBalance=0;
-//            foreach($clients as $client)
-//            $totalBalance = $totalBalance + $client->balanceAt($from);
-//
-//         //dd($from);
-//        $allClients = client::all();
-//        $banks = bank::all();
-//        return view('clients.index',compact('allClients',"clients",'banks','selectedClients','from','totalBalance'))->with('status', $status);
-//    }
     public function index(Request $request)
     {
-        $from = $request->from ?? now()->toDateString() . ' 23:59';
+        $request->validate([
+            'from' => ['nullable', 'date'],
+            'to' => array_merge(['nullable', 'date'], $request->filled('from') ? ['after_or_equal:from'] : []),
+        ]);
+
+        // Older links use "from" as an as-of cutoff. A supplied "to" enables the date range.
+        $rangeEnd = $request->filled('to') ? \Carbon\Carbon::parse($request->input('to'))->endOfDay() : null;
+        $rangeStart = $rangeEnd && $request->filled('from') ? \Carbon\Carbon::parse($request->input('from'))->startOfDay() : null;
+        $cutoff = $rangeEnd ?? ($request->filled('from') ? \Carbon\Carbon::parse($request->input('from')) : now()->endOfDay());
+        $from = $rangeStart?->toDateString();
+        $to = $cutoff->toDateString();
         $status = $request->has('active') ? (int) $request->active : 1;
 
-// Start query
-        $query = Client::query();
+        $query = Client::query()->where('active', $status);
+        $selectedClients = $request->doctor && !in_array('all', $request->doctor) ? $request->doctor : null;
 
-// Filter by active status only (no soft deletes)
-        $query->where('active', $status);
-
-// Filter by doctors
-        if ($request->doctor && !in_array('all', $request->doctor)) {
-            $query->whereIn('id', $request->doctor);
-            $selectedClients = $request->doctor;
-        } else {
-            $selectedClients = null;
+        if ($selectedClients !== null) {
+            $query->whereIn('id', $selectedClients);
         }
 
         $clients = $query->get();
-
-// Balance logic
-        $from = $request->from ?? now()->toDateString() . ' 23:59';
-        $totalBalance = $clients->sum(fn($client) => $client->balanceAt($from));
-
-// Supporting data
+        $balances = $this->listBalances($clients->modelKeys(), $cutoff);
+        $totalBalance = $balances->sum();
+        $openingTotal = $rangeStart ? $this->listBalances($clients->modelKeys(), $rangeStart->copy()->subSecond())->sum() : null;
         $allClients = Client::all();
         $banks = Bank::all();
 
         return view('clients.index', compact(
-            'allClients',
-            'clients',
-            'banks',
-            'selectedClients',
-            'from',
-            'totalBalance'
-        ))->with('status', $status);
+            'allClients', 'clients', 'banks', 'selectedClients', 'from', 'to',
+            'balances', 'totalBalance', 'openingTotal', 'status'
+        ));
+    }
 
+    private function listBalances(array $doctorIds, \Carbon\Carbon $cutoff): \Illuminate\Support\Collection
+    {
+        if ($doctorIds === []) {
+            return collect();
+        }
+
+        $invoices = invoice::query()->whereIn('doctor_id', $doctorIds)->where('status', 1)
+            ->where('date_applied', '<=', $cutoff)
+            ->groupBy('doctor_id')->selectRaw('doctor_id, SUM(amount) AS total')->pluck('total', 'doctor_id');
+        $payments = payment::query()->whereIn('doctor_id', $doctorIds)->where('created_at', '<=', $cutoff)
+            ->groupBy('doctor_id')->selectRaw('doctor_id, SUM(amount) AS total')->pluck('total', 'doctor_id');
+
+        return collect($doctorIds)->mapWithKeys(fn ($id) => [$id => ($invoices[$id] ?? 0) - ($payments[$id] ?? 0)]);
     }
 
     public function returnCreate()
@@ -186,7 +168,7 @@ class ClientsController extends Controller
         }
         $materials = material::all();
         $openingBalanceInvoice = invoice::where('doctor_id', $id)->where('discount_title', 'Opening Balance')->first();
-        return view('clients.view-edit')->with('user', $user)->with('materials', $materials)->with('openingBalanceInvoice', $openingBalanceInvoice);
+        return view('clients.view-edit', ['doctorBalance' => $user->balanceAt(now())] + compact('user', 'materials', 'openingBalanceInvoice'));
     }
     public function statementOfAccount($id =-1, Request $request)
         {
